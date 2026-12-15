@@ -9,6 +9,17 @@ analyses/                  앱별 분석 결과 (앱마다 폴더 하나, 같은
   google-ai-glasses/       Google AI 안경: Glasses Core + Gemini(Google 앱) + Bixby 호출·오디오·카메라 흐름 (정적 분석, 실기기 검증 전)
 ```
 
+## 새 컴퓨터에서 처음부터 (저장소만 받으면 됩니다)
+1. Codex(또는 Claude Code)를 설치하고 로그인합니다. macOS면 Homebrew도 설치합니다.
+2. 저장소를 받습니다: `git clone https://github.com/harryyyyy29-web/app-flow-analysis.git && cd app-flow-analysis`
+3. 도구와 스킬을 설치합니다: `skill/app-flow-analysis/scripts/setup_tools.sh --install --skill`
+   - 설치 목록을 보여 주고 묻습니다. Android SDK 라이선스 동의와 REA 등록도 이때 묻습니다.
+4. 분석할 때는 `source ~/app-flow-kit/env.sh && codex`로 시작합니다.
+   - Codex는 저장소의 `AGENTS.md`를 자동으로 읽습니다(Claude Code는 `CLAUDE.md`를 통해 같은 내용을 읽음). 그래서 규칙과 시작점을 따로 설명하지 않아도 됩니다.
+5. 이어서 하던 분석은 `analyses/<폴더>/HANDOFF.md 먼저 읽고 이어서 해줘`라고 말하면 됩니다.
+
+APK와 디컴파일 결과는 저장소에 없습니다. 폰에서 다시 받는 방법이 각 `HANDOFF.md`에 있습니다.
+
 ## 스킬 설치
 ```
 skill/app-flow-analysis/scripts/setup_tools.sh            # 도구 점검만 (아무것도 설치 안 함)
