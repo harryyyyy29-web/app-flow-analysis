@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="1737" viewBox="0 0 2040 1737" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
-<rect width="2040" height="1737" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="1965" viewBox="0 0 2040 1965" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<rect width="2040" height="1965" fill="#ffffff"/>
 <text x="30" y="30" font-size="20" font-weight="bold" fill="#212121">Meta AI 앱: 안경이 생겼을 때의 확인 체크리스트 — 아직 못 찾은 것을 logcat으로 확인하는 방법</text>
 <text x="30" y="52" font-size="12" fill="#555">com.facebook.stella 303.0.0.32.161 · 이 도면은 R7에서 신규(R10에서 'E 도면 위치' 열 추가) · 아래 로그 문자열은 앱 안에서 모두 존재를 확인한 것(실제 태그·로그 레벨은 미확인) · '분석에서 못 찾음'과 '서버에서 내려오는 값'을 나눠 적음</text>
 <rect x="1330" y="14" width="30" height="16" rx="3" fill="#ffee58" stroke="#f9a825"/>
-<text x="1368" y="26" font-size="11.5" fill="#333">형광펜 진한 노랑: 이번 수정 R10 (2026-12-15)</text>
+<text x="1368" y="26" font-size="11.5" fill="#333">형광펜 진한 노랑: 이번 수정 R11 (2026-12-15)</text>
 <rect x="1660" y="14" width="30" height="16" rx="3" fill="#fff9c4" stroke="#f9a825"/>
-<text x="1698" y="26" font-size="11.5" fill="#333">연한 노랑: 직전 수정 R9</text>
+<text x="1698" y="26" font-size="11.5" fill="#333">연한 노랑: 직전 수정 R10</text>
 <rect x="30" y="76" width="1970" height="211" rx="8" fill="#f3f6f8" stroke="#b0bec5"/>
 <rect x="40" y="84" width="250" height="20" rx="3" fill="#ffffff"/>
 <text x="44" y="99" font-size="13" font-weight="bold" fill="#212121">안경으로 해 볼 시나리오 (S0~S9)</text>
@@ -58,7 +58,7 @@
 <text x="1500" y="545" font-size="11.5" fill="#263238">두 줄의 시각 차이와 {} 안의 값이 6000인지 봅니다. 값이 다르면</text>
 <text x="1500" y="560" font-size="11.5" fill="#263238">설정이 덮어쓰는 것입니다.</text>
 <rect x="1890" y="525" width="110" height="46" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="532" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="532" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="545" font-size="13" font-weight="bold" fill="#212121">⑳</text>
 <rect x="30" y="571" width="260" height="91" fill="#ffffff" stroke="#cfd8dc"/>
 <rect x="37" y="578" width="212" height="17" rx="3" fill="#ffffff"/>
@@ -80,7 +80,7 @@
 <text x="1500" y="591" font-size="11.5" fill="#263238">TtsControl 줄 뒤에 Arming 줄이 나오는지, 나온다면 몇 ms</text>
 <text x="1500" y="606" font-size="11.5" fill="#263238">뒤이고 값이 얼마인지 봅니다.</text>
 <rect x="1890" y="571" width="110" height="91" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="578" width="33" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="578" width="33" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="591" font-size="13" font-weight="bold" fill="#212121">⑯ ⑳</text>
 <rect x="30" y="662" width="260" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
 <rect x="37" y="669" width="248" height="17" rx="3" fill="#ffffff"/>
@@ -98,7 +98,7 @@
 <text x="1500" y="682" font-size="11.5" fill="#263238">Cancelling 줄 직전의 count 값이 기준입니다. 정상 대화를</text>
 <text x="1500" y="697" font-size="11.5" fill="#263238">끼웠을 때 reset 줄이 나오는지도 봅니다.</text>
 <rect x="1890" y="662" width="110" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="669" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="669" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="682" font-size="13" font-weight="bold" fill="#212121">⑱</text>
 <rect x="30" y="723" width="260" height="61" fill="#ffffff" stroke="#cfd8dc"/>
 <rect x="37" y="730" width="248" height="17" rx="3" fill="#ffffff"/>
@@ -116,7 +116,7 @@
 <text x="1500" y="743" font-size="11.5" fill="#263238">끊긴 답변이 이어서 들리는지 직접 듣고 확인하고, 오탐 줄 뒤에</text>
 <text x="1500" y="758" font-size="11.5" fill="#263238">TTS 재생·완료 줄이 다시 나오는지 시각을 맞춰 봅니다.</text>
 <rect x="1890" y="723" width="110" height="61" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="730" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="730" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="743" font-size="13" font-weight="bold" fill="#212121">⑱</text>
 <rect x="30" y="784" width="260" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
 <rect x="37" y="791" width="207" height="17" rx="3" fill="#ffffff"/>
@@ -134,7 +134,7 @@
 <text x="1500" y="804" font-size="11.5" fill="#263238">{} 안의 값이 제한 시간입니다. 줄이 안 나오면 이 시나리오로는</text>
 <text x="1500" y="819" font-size="11.5" fill="#263238">타임아웃에 안 걸린 것입니다.</text>
 <rect x="1890" y="784" width="110" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="791" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="791" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="804" font-size="13" font-weight="bold" fill="#212121">⑦</text>
 <rect x="30" y="845" width="260" height="76" fill="#ffffff" stroke="#cfd8dc"/>
 <rect x="37" y="852" width="248" height="17" rx="3" fill="#ffffff"/>
@@ -155,7 +155,7 @@
 <text x="1500" y="880" font-size="11.5" fill="#263238">봅니다. 'not enabled'가 나오면 이 언어에서는 감지기가 꺼져</text>
 <text x="1500" y="895" font-size="11.5" fill="#263238">있는 것입니다.</text>
 <rect x="1890" y="845" width="110" height="76" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="852" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="852" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="865" font-size="13" font-weight="bold" fill="#212121">⑮</text>
 <rect x="30" y="921" width="260" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
 <rect x="37" y="928" width="225" height="17" rx="3" fill="#ffffff"/>
@@ -175,7 +175,7 @@
 <text x="1500" y="941" font-size="11.5" fill="#263238">턴 종류(짧은 답, 긴 답, 처리 중)별로 Gating·Passing 줄이</text>
 <text x="1500" y="956" font-size="11.5" fill="#263238">나오는지 표로 기록합니다.</text>
 <rect x="1890" y="921" width="110" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="928" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="928" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="941" font-size="13" font-weight="bold" fill="#212121">⑯</text>
 <rect x="30" y="982" width="260" height="76" fill="#ffffff" stroke="#cfd8dc"/>
 <rect x="37" y="989" width="246" height="17" rx="3" fill="#ffffff"/>
@@ -195,7 +195,7 @@
 <text x="1500" y="1002" font-size="11.5" fill="#263238">두 경우에 어떤 줄이 나오는지 비교합니다. send가 Received보다</text>
 <text x="1500" y="1017" font-size="11.5" fill="#263238">먼저 나오면 폰이 보내고 폰이 받는 구조입니다.</text>
 <rect x="1890" y="982" width="110" height="76" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="989" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="989" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1002" font-size="13" font-weight="bold" fill="#212121">⑯</text>
 <rect x="30" y="1058" width="260" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
 <rect x="37" y="1065" width="193" height="17" rx="3" fill="#ffffff"/>
@@ -214,7 +214,7 @@
 <text x="1500" y="1078" font-size="11.5" fill="#263238">requested의 {} 값과 starts~ended의 시각 차를 비교합니다. 이</text>
 <text x="1500" y="1093" font-size="11.5" fill="#263238">값이 서버가 실제로 내려준 값입니다.</text>
 <rect x="1890" y="1058" width="110" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="1065" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1065" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1078" font-size="13" font-weight="bold" fill="#212121">⑲</text>
 <rect x="30" y="1134" width="260" height="46" fill="#ffffff" stroke="#cfd8dc"/>
 <rect x="37" y="1141" width="226" height="17" rx="3" fill="#ffffff"/>
@@ -231,7 +231,7 @@
 <text x="1500" y="1154" font-size="11.5" fill="#263238">lease와 cap 값이 서버가 내려준 값입니다. 긴 답변에서 cap에</text>
 <text x="1500" y="1169" font-size="11.5" fill="#263238">닿는지 ended 사유로 봅니다.</text>
 <rect x="1890" y="1134" width="110" height="46" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="1141" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1141" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1154" font-size="13" font-weight="bold" fill="#212121">⑭</text>
 <rect x="30" y="1180" width="260" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
 <rect x="37" y="1187" width="236" height="17" rx="3" fill="#ffffff"/>
@@ -250,7 +250,7 @@
 <text x="1500" y="1200" font-size="11.5" fill="#263238">reason별 timeout 값을 모읍니다. 처리가 오래 걸리는 질문에서</text>
 <text x="1500" y="1215" font-size="11.5" fill="#263238">timed out이 나오는지도 봅니다.</text>
 <rect x="1890" y="1180" width="110" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="1187" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1187" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1200" font-size="13" font-weight="bold" fill="#212121">⑭</text>
 <rect x="30" y="1256" width="260" height="61" fill="#ffffff" stroke="#cfd8dc"/>
 <rect x="37" y="1263" width="248" height="17" rx="3" fill="#ffffff"/>
@@ -270,7 +270,7 @@
 <text x="1500" y="1276" font-size="11.5" fill="#263238">질문 종류와 언어별로 어떤 줄이 나오는지 기록하면 '언제 폰</text>
 <text x="1500" y="1291" font-size="11.5" fill="#263238">TTS를 타나'에 대한 실제 표가 됩니다.</text>
 <rect x="1890" y="1256" width="110" height="61" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="1263" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1263" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1276" font-size="13" font-weight="bold" fill="#212121">⑬</text>
 <rect x="30" y="1317" width="260" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
 <rect x="37" y="1324" width="245" height="17" rx="3" fill="#ffffff"/>
@@ -288,7 +288,7 @@
 <text x="1500" y="1367" font-size="11.5" fill="#263238">클래스 이름 StellaAssistantStreamManager가 로그 태그로 쓰이는</text>
 <text x="1500" y="1382" font-size="11.5" fill="#263238">것으로 보여 태그로 걸러 볼 수 있습니다(추정).</text>
 <rect x="1890" y="1317" width="110" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="1324" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1324" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1337" font-size="13" font-weight="bold" fill="#212121">②</text>
 <rect x="30" y="1393" width="260" height="61" fill="#ffffff" stroke="#cfd8dc"/>
 <rect x="37" y="1400" width="180" height="17" rx="3" fill="#ffffff"/>
@@ -306,7 +306,7 @@
 <text x="1500" y="1413" font-size="11.5" fill="#263238">errorType·errorSource 값이 종료 사유 열거형(SESSION_TIMEOUT,</text>
 <text x="1500" y="1428" font-size="11.5" fill="#263238">SILENCE_TRIGGERED 등)의 이름과 맞는지 대조합니다.</text>
 <rect x="1890" y="1393" width="110" height="61" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="1400" width="24" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1400" width="24" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1413" font-size="13" font-weight="bold" fill="#212121">㉑</text>
 <rect x="30" y="1454" width="260" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
 <rect x="37" y="1461" width="248" height="17" rx="3" fill="#ffffff"/>
@@ -326,14 +326,14 @@
 <text x="1500" y="1474" font-size="11.5" fill="#263238">한 발화에서 이 줄들이 나오는 순서와 시각을 적어 두면 시간</text>
 <text x="1500" y="1489" font-size="11.5" fill="#263238">순서도의 ⑧ 단계를 실측으로 바꿀 수 있습니다.</text>
 <rect x="1890" y="1454" width="110" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="1461" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1461" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1474" font-size="13" font-weight="bold" fill="#212121">⑧</text>
 <rect x="30" y="1515" width="260" height="106" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="37" y="1522" width="137" height="17" rx="3" fill="#fff9c4"/>
+<rect x="37" y="1522" width="137" height="17" rx="3" fill="#ffffff"/>
 <text x="40" y="1535" font-size="12" font-weight="bold" fill="#212121">Q16  Live AI 영상의</text>
-<rect x="37" y="1537" width="248" height="17" rx="3" fill="#fff9c4"/>
+<rect x="37" y="1537" width="248" height="17" rx="3" fill="#ffffff"/>
 <text x="40" y="1550" font-size="12" font-weight="bold" fill="#212121">해상도·fps·비트레이트는 얼마이고 말할</text>
-<rect x="37" y="1552" width="80" height="17" rx="3" fill="#fff9c4"/>
+<rect x="37" y="1552" width="80" height="17" rx="3" fill="#ffffff"/>
 <text x="40" y="1565" font-size="12" font-weight="bold" fill="#212121">때 올라가나</text>
 <rect x="290" y="1515" width="370" height="106" fill="#ffffff" stroke="#cfd8dc"/>
 <text x="300" y="1535" font-size="11.5" fill="#263238">폰이 안경에 영상</text>
@@ -358,12 +358,12 @@
 <text x="1500" y="1595" font-size="11.5" fill="#263238">미확인이고, 안 찍히면 다른 방법(화면 녹화 분석 등)이</text>
 <text x="1500" y="1610" font-size="11.5" fill="#263238">필요합니다. 이 항목의 문자열은 자바(dex) 쪽에서 확인했습니다.</text>
 <rect x="1890" y="1515" width="110" height="106" fill="#ffffff" stroke="#cfd8dc"/>
-<rect x="1897" y="1522" width="24" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1522" width="24" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1535" font-size="13" font-weight="bold" fill="#212121">㉔</text>
 <rect x="30" y="1621" width="260" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="37" y="1628" width="180" height="17" rx="3" fill="#fff9c4"/>
+<rect x="37" y="1628" width="180" height="17" rx="3" fill="#ffffff"/>
 <text x="40" y="1641" font-size="12" font-weight="bold" fill="#212121">Q17  단발 질문 사진은 어떤</text>
-<rect x="37" y="1643" width="126" height="17" rx="3" fill="#fff9c4"/>
+<rect x="37" y="1643" width="126" height="17" rx="3" fill="#ffffff"/>
 <text x="40" y="1656" font-size="12" font-weight="bold" fill="#212121">크기·방식으로 오나</text>
 <rect x="290" y="1621" width="370" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
 <text x="300" y="1641" font-size="11.5" fill="#263238">요청에 mid-res·high-res 플래그가 있고 사진 해상도는</text>
@@ -380,6 +380,77 @@
 <text x="1500" y="1656" font-size="11.5" fill="#263238">크기는 로그에 찍히지 않으면 앱 밖 방법이 필요합니다. 서버가</text>
 <text x="1500" y="1671" font-size="11.5" fill="#263238">캡처를 소유한 경우는 폰 시각 이해를 건너뜁니다.</text>
 <rect x="1890" y="1621" width="110" height="76" fill="#f7fbf7" stroke="#cfd8dc"/>
-<rect x="1897" y="1628" width="16" height="17" rx="3" fill="#ffee58"/>
+<rect x="1897" y="1628" width="16" height="17" rx="3" fill="#fff9c4"/>
 <text x="1900" y="1641" font-size="13" font-weight="bold" fill="#212121">⑩</text>
+<rect x="30" y="1697" width="260" height="76" fill="#ffffff" stroke="#cfd8dc"/>
+<rect x="37" y="1704" width="219" height="17" rx="3" fill="#ffee58"/>
+<text x="40" y="1717" font-size="12" font-weight="bold" fill="#212121">Q18  안경이 보내는 마이크 소리의</text>
+<rect x="37" y="1719" width="210" height="17" rx="3" fill="#ffee58"/>
+<text x="40" y="1732" font-size="12" font-weight="bold" fill="#212121">샘플레이트·채널·코덱은 무엇인가</text>
+<rect x="290" y="1697" width="370" height="76" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="300" y="1717" font-size="11.5" fill="#263238">형식 이름(Opus 멀티스트림, 코 마이크+raw, 말한 사람</text>
+<text x="300" y="1732" font-size="11.5" fill="#263238">표시)만 확인. 샘플레이트·채널 수는 스트림 시작 때 오는</text>
+<text x="300" y="1747" font-size="11.5" fill="#263238">헤더 값이라 앱 코드에 없음.</text>
+<rect x="660" y="1697" width="110" height="76" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="670" y="1717" font-size="11.5" fill="#263238">S1</text>
+<rect x="770" y="1697" width="720" height="76" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="780" y="1717" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ Getting AudioInputStreamDesc: type {} and sampling rate {} and streamId {}</text>
+<text x="780" y="1732" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ received streamDesc, encoding: {}, sampleRate: {}</text>
+<text x="780" y="1747" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ ServerAudioSink created. sampleRate: {}, numChannels: {}, kFrameTime: {}ms</text>
+<text x="780" y="1762" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ SessionConnectionHub: Setting up audio stream handler. Sampling rate: {}, Encoding: {}</text>
+<rect x="1490" y="1697" width="400" height="76" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="1500" y="1717" font-size="11.5" fill="#263238">앞 두 줄이 안경이 보내는 형식, 세 번째 줄이 서버로 보내는 채널</text>
+<text x="1500" y="1732" font-size="11.5" fill="#263238">수와 프레임 길이입니다. type 값이 앱 안 형식</text>
+<text x="1500" y="1747" font-size="11.5" fill="#263238">이름(opus-multistream 등) 중 무엇인지 적어 두세요. 로그가 안</text>
+<text x="1500" y="1762" font-size="11.5" fill="#263238">나오면 릴리스 빌드에서 꺼진 것일 수 있습니다.</text>
+<rect x="1890" y="1697" width="110" height="76" fill="#ffffff" stroke="#cfd8dc"/>
+<rect x="1897" y="1704" width="50" height="17" rx="3" fill="#fff9c4"/>
+<text x="1900" y="1717" font-size="13" font-weight="bold" fill="#212121">③ ④ ⑤</text>
+<rect x="30" y="1773" width="260" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
+<rect x="37" y="1780" width="248" height="17" rx="3" fill="#ffee58"/>
+<text x="40" y="1793" font-size="12" font-weight="bold" fill="#212121">Q19  노이즈 제거와 '말한 사람' 판별이</text>
+<rect x="37" y="1795" width="223" height="17" rx="3" fill="#ffee58"/>
+<text x="40" y="1808" font-size="12" font-weight="bold" fill="#212121">어시스턴트 소리에 실제로 적용되나</text>
+<rect x="290" y="1773" width="370" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
+<text x="300" y="1793" font-size="11.5" fill="#263238">폰 앱에 노이즈 억제 모델 로더와 말한 사람 판별 모듈이</text>
+<text x="300" y="1808" font-size="11.5" fill="#263238">있으나 어시스턴트 경로에서 도는지는 분석에서 못 찾음.</text>
+<text x="300" y="1823" font-size="11.5" fill="#263238">판별 조건은 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<rect x="660" y="1773" width="110" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
+<text x="670" y="1793" font-size="11.5" fill="#263238">S1 S4</text>
+<rect x="770" y="1773" width="720" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
+<text x="780" y="1793" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ Loaded Noise Suppression Lib</text>
+<text x="780" y="1808" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ Side talk enabled, using active speaker input type</text>
+<text x="780" y="1823" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ ActiveSpeaker NOT_VERIFIED: spvad REJECT (silence too short)</text>
+<rect x="1490" y="1773" width="400" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
+<text x="1500" y="1793" font-size="11.5" fill="#263238">첫 줄은 모델이 로드됐다는 뜻일 뿐 적용 여부는 아닙니다. 질문</text>
+<text x="1500" y="1808" font-size="11.5" fill="#263238">한 번 동안 이 줄들이 나오는지 보고, 주변 소음 환경과 함께 적어</text>
+<text x="1500" y="1823" font-size="11.5" fill="#263238">두세요.</text>
+<rect x="1890" y="1773" width="110" height="61" fill="#f7fbf7" stroke="#cfd8dc"/>
+<rect x="1897" y="1780" width="33" height="17" rx="3" fill="#fff9c4"/>
+<text x="1900" y="1793" font-size="13" font-weight="bold" fill="#212121">④ ⑥</text>
+<rect x="30" y="1834" width="260" height="91" fill="#ffffff" stroke="#cfd8dc"/>
+<rect x="37" y="1841" width="227" height="17" rx="3" fill="#ffee58"/>
+<text x="40" y="1854" font-size="12" font-weight="bold" fill="#212121">Q20  소리·영상이 블루투스와 Wi-Fi</text>
+<rect x="37" y="1856" width="168" height="17" rx="3" fill="#ffee58"/>
+<text x="40" y="1869" font-size="12" font-weight="bold" fill="#212121">Direct 중 어느 길로 가나</text>
+<rect x="290" y="1834" width="370" height="91" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="300" y="1854" font-size="11.5" fill="#263238">BLE→L2CAP·블루투스 클래식 소켓 위의 DataX와, 대역이</text>
+<text x="300" y="1869" font-size="11.5" fill="#263238">필요할 때 Wi-Fi Direct로 옮기는 링크 전환 코드가 있음.</text>
+<text x="300" y="1884" font-size="11.5" fill="#263238">어느 데이터가 어느 길인지는 못 찾음.</text>
+<rect x="660" y="1834" width="110" height="91" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="670" y="1854" font-size="11.5" fill="#263238">S1 S10</text>
+<rect x="770" y="1834" width="720" height="91" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="780" y="1854" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ Creating L2CAP socket (secure=</text>
+<text x="780" y="1869" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ requestConnection: resolved psm=</text>
+<text x="780" y="1884" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ Requesting switch to wifi direct</text>
+<text x="780" y="1899" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ Wifi Direct not enabled for Live AI.</text>
+<text x="780" y="1914" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">▸ LIVE_AI_WIFI_DIRECT_SWITCH_SUCCESSFUL</text>
+<rect x="1490" y="1834" width="400" height="91" fill="#ffffff" stroke="#cfd8dc"/>
+<text x="1500" y="1854" font-size="11.5" fill="#263238">일반 질문 중에는 L2CAP 줄만, Live AI를 켠 뒤에는 Wi-Fi Direct</text>
+<text x="1500" y="1869" font-size="11.5" fill="#263238">전환 줄이 나오는지 비교합니다. 안 나오면 이 문구가 로그로 안</text>
+<text x="1500" y="1884" font-size="11.5" fill="#263238">찍히는 것일 수 있어 폰의 Wi-Fi Direct 연결 상태(설정 화면)도</text>
+<text x="1500" y="1899" font-size="11.5" fill="#263238">같이 봅니다.</text>
+<rect x="1890" y="1834" width="110" height="91" fill="#ffffff" stroke="#cfd8dc"/>
+<rect x="1897" y="1841" width="40" height="17" rx="3" fill="#fff9c4"/>
+<text x="1900" y="1854" font-size="13" font-weight="bold" fill="#212121">③ ㉔</text>
 </svg>

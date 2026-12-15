@@ -1,12 +1,12 @@
 """Shared revision/highlight helpers for the Meta AI flow diagrams.
 REV = newest revision (strong yellow highlighter), PREV = previous revision (pale yellow).
 Mark changed text with H("...", rev) (a str subclass), new nodes with node(..., new=rev)."""
-REV = 10
-PREV = 9
-REV_DATE = {10: "2026-12-15", 9: "2026-12-15", 8: "2026-12-15", 7: "2026-12-15", 6: "2026-12-15", 5: "2026-12-15", 4: "2026-12-15", 3: "2026-12-15", 2: "2026-12-15"}
-REV_NAME = {10: "R10", 9: "R9", 8: "R8", 7: "R7", 6: "R6", 5: "R5", 4: "R4", 3: "R3", 2: "R2"}
-FILL = {10: "#ffee58", 9: "#fff9c4", 8: "#ffffff", 7: "#ffffff", 6: "#ffffff", 5: "#ffffff", 4: "#ffffff", 3: "#ffffff", 2: "#ffffff"}      # SVG fill / drawio background
-CSS = {10: "background-color:#ffee58;", 9: "background-color:#fff9c4;", 8: "", 7: "", 6: "", 5: "", 4: "", 3: "", 2: ""}
+REV = 11
+PREV = 10
+REV_DATE = {11: "2026-12-15", 10: "2026-12-15", 9: "2026-12-15", 8: "2026-12-15", 7: "2026-12-15", 6: "2026-12-15", 5: "2026-12-15", 4: "2026-12-15", 3: "2026-12-15", 2: "2026-12-15"}
+REV_NAME = {11: "R11", 10: "R10", 9: "R9", 8: "R8", 7: "R7", 6: "R6", 5: "R5", 4: "R4", 3: "R3", 2: "R2"}
+FILL = {11: "#ffee58", 10: "#fff9c4", 9: "#ffffff", 8: "#ffffff", 7: "#ffffff", 6: "#ffffff", 5: "#ffffff", 4: "#ffffff", 3: "#ffffff", 2: "#ffffff"}      # SVG fill / drawio background
+CSS = {11: "background-color:#ffee58;", 10: "background-color:#fff9c4;", 9: "", 8: "", 7: "", 6: "", 5: "", 4: "", 3: "", 2: ""}
 
 def norm(r):
     """revisions older than PREV lose their highlight"""
@@ -21,6 +21,10 @@ def rev_of(p):
 
 # ---- change log (written to CHANGELOG.md by make_diagram.py) ----
 LOG = {
+ 11: ["마이크·소리·카메라 스펙과 안경↔폰 전송 경로·안경 하드웨어 단서를 새로 조사해 반영(근거 E32·E33). E 시간 순서도 위쪽에 '스펙 카드' 12장 추가 — 마이크 개수·위치, 안경→폰 소리 형식, 채널 수, 폰→안경 소리(TTS), 노이즈·에코 제거, 사진·영상 녹화·Live AI 영상 숫자, 전송 길(BLE·L2CAP·Wi-Fi Direct), gRPC 여부, 안경 하드웨어",
+      "E의 ③ ④ ⑩ ⑬ ㉔ 박스에 해당 내용을 짧게 추가. F 체크리스트에 Q18(소리 형식), Q19(노이즈 제거·말한 사람 판별), Q20(전송 길) 추가",
+      "정정: ㉔ 'Wi-Fi Direct 등으로 보냄(추정)'을 '전환하는 코드가 있음(실제 사용은 로그로 확인)'으로 표현 변경 — 전환 요청·성공 문구가 앱에 있음",
+      "형광펜 단계 이동: R10은 연한 노랑, R9 표시는 해제(R10에서 전부 다시 쓴 박스도 이번에 안 바뀐 것은 표시 해제)"],
  10: ["구조 정리: 겹치는 설명을 합치고 중요하지 않은 것은 삭제. 흐름도 A(meta-ai-glasses-flow)는 통합 도면에서 제외하고 archive/로 이동(A의 내용은 E에 합침, 근거 표는 evidence.md만 유지). 통합 도면 순서는 E → B → C → D → F",
       "E 시간 순서도: 모든 박스를 쉬운 말로 다시 씀(약어는 도면 위쪽 '용어 카드'에서 한 번만 풀이, 이 도면만 봐도 이해되게). 위쪽에 4갈래 경로 요약 띠와 용어 카드 16개를 추가, 박스 아래에 '▶ 자세히: B/C/D 도면' 연결 표시, 함수 이름·세부 플래그 등 사람이 한눈에 알기 어려운 내용은 삭제",
       "B: 처리 결과 갈래(O1~O5, ③ 그룹)를 삭제 — E ⑪과 같은 내용. C: 지터 측정(I2)·드롭 기록(B3b) 삭제. D: 이름만 확인한 항목(X5) 삭제",

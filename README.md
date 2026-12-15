@@ -20,7 +20,7 @@ skill/app-flow-analysis/scripts/setup_tools.sh --skill    # ~/.claude/skills 로
 ## 분석 목록
 | 폴더 | 대상 | 상태 | 시작점 |
 |---|---|---|---|
-| `analyses/meta-ai-glasses/` | Meta AI 앱 303.0.0.32.161, "Hey Meta"→질문→응답, Start Live AI | 정적 분석 완료(R10), 안경 연결 후 logcat 확인 필요 | `HANDOFF.md`, `meta-ai-all-in-one.png` |
+| `analyses/meta-ai-glasses/` | Meta AI 앱 303.0.0.32.161, "Hey Meta"→질문→응답, Start Live AI | 정적 분석 완료(R11), 안경 연결 후 logcat 확인 필요 | `HANDOFF.md`, `meta-ai-all-in-one.png` |
 | `analyses/google-ai-glasses/` | Glasses Core 300403276 · Google 앱 17.84.12 · bixby.wakeup 4.1.50.0 · bixby.agent 4.1.30.2 · ARManager · Google 번역 — "Hey Google"/"Hi Bixby"/터치패드 → 마이크 → 서버 → 답변 소리 · 카메라 | 정적 분석 완료(R1), 안경 연결 후 Q1~Q9 확인 필요 | `HANDOFF.md`, `pages/google-ai-glasses-1-core.png` |
 
 ## 프롬프트 가이드

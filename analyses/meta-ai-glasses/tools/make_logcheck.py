@@ -11,6 +11,7 @@ OUT = sys.argv[1]
 FONT = "Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif"
 NEWREV = 7
 NEW9 = {"Q16", "Q17"}
+NEW11 = {"Q18", "Q19", "Q20"}
 W = 2040
 TITLE = "Meta AI 앱: 안경이 생겼을 때의 확인 체크리스트 — 아직 못 찾은 것을 logcat으로 확인하는 방법"
 SUB = ("com.facebook.stella 303.0.0.32.161 · 이 도면은 R7에서 신규(R10에서 'E 도면 위치' 열 추가) · 아래 로그 문자열은 앱 안에서 모두 존재를 확인한 것(실제 태그·로그 레벨은 미확인) · "
@@ -128,7 +129,7 @@ def svg():
                     if li == 0:
                         pass
                     tw = min(sum(cw(c) * 1.08 for c in ln) + 8, w - 12)
-                    o.append(f'<rect x="{cx+7}" y="{yy-13}" width="{tw:.0f}" height="17" rx="3" fill="{R.FILL[9 if D.ROWS[ri][0] in NEW9 else NEWREV]}"/>')
+                    o.append(f'<rect x="{cx+7}" y="{yy-13}" width="{tw:.0f}" height="17" rx="3" fill="{R.FILL[11 if D.ROWS[ri][0] in NEW11 else (9 if D.ROWS[ri][0] in NEW9 else NEWREV)]}"/>')
                     o.append(f'<text x="{cx+10}" y="{yy}" font-size="12" font-weight="bold" fill="#212121">{escape(ln)}</text>')
                 elif ci == 3:
                     o.append(f'<text x="{cx+10}" y="{yy}" font-size="11" fill="#1b5e20" font-family="Menlo, Consolas, monospace">{escape(ln)}</text>')
@@ -156,6 +157,7 @@ def drawio():
         vert(f"hllb{k}", lab, "text;html=1;align=left;verticalAlign=middle;fontSize=11.5;", bx + 38, 11, 290, 22)
     hl = f"background-color:{R.FILL[NEWREV]};"
     hl9 = f"background-color:{R.FILL[9]};"
+    hl11 = f"background-color:{R.FILL[11]};"
     sc_html = f'<span style="{hl}"><b>안경으로 해 볼 시나리오 (S0~S9)</b></span><br>' + "<br>".join(escape(f"{sid}  {name} — {desc}") for sid, name, desc in D.SCENARIOS)
     vert("scen", sc_html, "rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#f3f6f8;strokeColor=#b0bec5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11.5;", X0, SC_Y, TABLE_W, SC_H)
     set_html = (f'<span style="{hl}"><b>로그 보는 방법과 주의</b></span><br><font color="#1b5e20" face="Courier New">' + "<br>".join(escape(s) for s in D.SETUP)
@@ -167,7 +169,7 @@ def drawio():
         qid, q, known, sc, logs, how = row
         fill = "#f7fbf7" if ri % 2 == 0 else "#ffffff"
         base = f"rounded=0;html=1;whiteSpace=wrap;fillColor={fill};strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;"
-        vert(f"r{ri}c0", f'<span style="{hl9 if qid in NEW9 else hl}"><b>{escape(qid + "  " + q)}</b></span>', base, colx[0], ry, COLS[0][1], rh)
+        vert(f"r{ri}c0", f'<span style="{hl11 if qid in NEW11 else (hl9 if qid in NEW9 else hl)}"><b>{escape(qid + "  " + q)}</b></span>', base, colx[0], ry, COLS[0][1], rh)
         vert(f"r{ri}c1", known, base, colx[1], ry, COLS[1][1], rh)
         vert(f"r{ri}c2", sc, base, colx[2], ry, COLS[2][1], rh)
         vert(f"r{ri}c3", "<br>".join("▸ " + escape(s) for s in logs), base.replace("fontSize=11.5;", "fontSize=11;fontColor=#1b5e20;fontFamily=Courier New;"), colx[3], ry, COLS[3][1], rh)

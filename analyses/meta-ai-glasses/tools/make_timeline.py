@@ -16,7 +16,7 @@ STYLE = {
     "unk": dict(fill="#eeeeee", stroke="#757575", dash=True),
     "user": dict(fill="#e3f2fd", stroke="#1565c0", dash=False),
 }
-NEWREV = 10
+NEWREV = 9   # unchanged boxes are not highlighted; boxes changed this round get rev=11
 TITLE = "Meta AI 앱: 한 번의 호출을 시간 순서로 — 안경 질문 → 응답 → 끼어들기 → 후속 질문·종료"
 SUB = ("com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 위에서 아래로 시간이 흐름 · "
        "안경 쪽 동작과 서버 내부는 앱에서 안 보여 추정 · ▶ 표시가 있는 박스는 B·C·D 도면에서 확대")
@@ -29,8 +29,9 @@ BAR_X0, BAR_PITCH, BAR_W = 1760, 36, 30
 W = 2080
 STRIP_Y, STRIP_H = 84, 104
 TERM_Y, TERM_H = 200, 238
-HEAD_Y, HEAD_H = 454, 40
-ROW_Y0, GAP = 518, 66
+SPEC_Y, SPEC_H, SPEC_PITCH, SPEC_CH = 454, 292, 84, 78
+HEAD_Y, HEAD_H = SPEC_Y + SPEC_H + 16, 40
+ROW_Y0, GAP = HEAD_Y + 64, 66
 
 N = {}
 def step(i, lane, kind, title, body, tags=""):
@@ -42,8 +43,8 @@ def step(i, lane, kind, title, body, tags=""):
 
 step("A1", "A", "inf", "① 호출 — 안경이 먼저 알아들음", "안경이 'Hey Meta'를 1차로 감지함(안경 안의 동작이라 앱에서는 안 보임, 추정). 감지되면 폰에 연결을 열고 소리를 보내기 시작함. 폰에는 상시 호출어 감지가 없음.", "E2 E11")
 step("B1", "B", "obs", "② 폰이 호출어를 다시 확인", "안경이 보낸 첫 소리를 폰의 작은 ASR이 다시 들어 호출어가 맞는지 확인함. 없으면 'Wake word not found'로 연결을 닫음. 확인 결과는 서버에도 알림.", "E2 E11 E27")
-step("A2", "A", "obs", "③ 소리를 폰으로 전송", "안경 마이크 소리를 압축(Opus)해서 폰으로 계속 보냄.", "E14")
-step("C1", "C", "obs", "④ 폰이 소리로 복원", "조각난 압축 데이터를 모아 소리(PCM)로 풀어 줌. 이후 ASR·VAD·판별이 모두 이 소리를 씀.", "E14 E29 >C")
+step("A2", "A", "obs", "③ 소리를 폰으로 전송", "안경 마이크 소리를 압축(Opus)해서 폰으로 계속 보냄. 마이크 개수·채널·압축·전송 길 숫자는 위 '스펙 카드' 참고(샘플레이트·채널은 스트림 시작 때 오는 헤더 값이라 앱 코드에 없음).", "E14 E32 E33")
+step("C1", "C", "obs", "④ 폰이 소리로 복원", "조각난 압축 데이터를 모아 소리(PCM)로 풀어 줌. 스트림 설명(헤더)이 오기 전 조각은 버림. 이후 ASR·VAD·판별이 모두 이 소리를 씀.", "E14 E29 E32 >C")
 step("B2", "B", "obs", "⑤ 서버에도 원본 소리 복사", "서버 중심 세션에서는 원본 소리를 서버에도 보냄. 호출어 확인이 끝나기 전에는 잠시 쥐고 있다가, 통과하면 한꺼번에 보냄.", "E24 E27 E29 >C")
 step("C2", "C", "obs", "⑥ 말 시작 잡기 → 폰 ASR", "최근 소리를 계속 보관(프리롤)해 말 첫머리가 잘리지 않게 함. VAD가 말 시작을 잡으면 폰 ASR이 받아쓰기를 시작함. 폰 ASR은 지원 언어이고 리소스가 받아져 있을 때만 켜짐.", "E3 E19 E29 >C")
 step("SV1", "E", "inf", "서버도 같은 소리로 받아쓰기", "서버 ASR·서버 모델이 같은 소리로 병행함(추정). 폰과 서버 중 먼저 끝난 쪽 결과를 쓰는 것으로 보임(추정). 서버 내부는 앱에서 안 보임.", "E19 E22 E24")
@@ -61,7 +62,7 @@ step("D2", "D", "obs", "⑨ 사진이 필요한 질문인지 미리 판단", [
     "'지금 보이는 게 뭐야'처럼 보는 것에 대한 질문인지를 말이 끝나기 전의 부분 글로 미리 판단함.",
     "별도 시각 전용 모델이 아니라 ⑧의 판별기들이 함(온디바이스 NLU를 먼저 돌려 보는 등). 어느 모델이 낸 판단인지는 분석에서 못 찾음.",
     "맞으면 확정 전에 안경에 촬영을 요청함."], "E18 E20 E31")
-step("A3", "A", "inf", "⑩ 안경이 사진 촬영", "사진을 찍어 폰으로 보냄. 사진은 '중간 해상도'와 '고해상도' 두 방식이 있는 것으로 보임. 실제 가로·세로 크기는 서버 설정이거나 안경 쪽이라 앱에서 확인 불가.", "E5 E18 E31")
+step("A3", "A", "inf", "⑩ 안경이 사진 촬영", "사진을 찍어 폰으로 보냄. 사진은 '중간 해상도'와 '고해상도' 두 방식이 있는 것으로 보임. 실제 가로·세로 크기는 서버 설정이거나 안경 쪽이라 앱에서 확인 불가(스펙 카드: 공개 사양 3024×4032 세로).", "E5 E18 E31 E32")
 step("D3", "D", "obs", "⑪ 누가 처리할지 정하기", [
     "⑧의 결과로 처리 담당을 고름(정확한 분기식은 분석에서 못 찾음).",
     "정해진 기능(볼륨 등) → 폰이 바로 실행(⑪-가).",
@@ -71,7 +72,7 @@ step("D3", "D", "obs", "⑪ 누가 처리할지 정하기", [
 step("LT", "C", "obs", "⑪-가 로컬 도구로 처리", "모델 없이 폰이 정해진 기능을 바로 실행함. 예: 볼륨 올리기·내리기·확인. '지금 보이는 게 뭐야'에는 해당하지 않을 것으로 추정. 답 문구는 폰 TTS로 읽는 것으로 보임(추정).", "E10 E21")
 step("LL", "B", "obs", "⑪-나 폰 안의 큰 모델로 처리", "폰 안의 큰 모델이 답을 직접 만듦. 찍은 사진을 설명하거나(Omni VLM) 범위 밖 대화에 답함(온디바이스 챗봇). 네트워크 상태와 '온디바이스 전용' 설정에 따라 고름. 모델 파일은 APK에 없고 설치 후 받는 구조로 보여, 이 폰에 있는지는 확인 못함.", "E15 E16")
 step("SV2", "E", "inf", "⑫ 서버가 답 만들기", "서버 모델이 사진·소리를 보고 답(텍스트 또는 음성)을 만듦. 폰이 못 하거나 실패하면 서버가 이어받음. 서버 내부는 앱에서 안 보임.", "E7 E8 E24")
-step("F1", "F", "obs", "⑬ 답을 소리로 준비", "서버가 보낸 음성(Opus)을 그대로 쓰거나, 텍스트를 폰 TTS(NGTTS·Kotoba)로 합성함. 어느 쪽인지는 서버에서 내려오는 값이라 앱에서 확인 불가.", "E9")
+step("F1", "F", "obs", "⑬ 답을 소리로 준비", "서버가 보낸 음성(Opus)을 그대로 쓰거나, 텍스트를 폰 TTS(NGTTS·Kotoba)로 합성함. 어느 쪽인지는 서버에서 내려오는 값이라 앱에서 확인 불가. 폰 합성음은 24kHz 모노 PCM이며 Opus CELT로 압축해 안경에 보냄(비트레이트는 안경이 알려 줌).", "E9 E32")
 step("A4", "A", "obs", "⑭ 안경에서 재생", "폰이 보낸 음성을 안경 스피커로 재생함. 처리·재생 중에는 안경이 세션을 닫지 않도록 폰이 '유지' 신호(keep-alive)를 보냄.", "E9 E30 >D")
 step("C4", "C", "obs", "⑮ AI가 말하는 중에도 마이크는 계속", "재생 중에도 마이크 소리가 계속 들어오고, 끼어들기 감지기가 사용자 말소리를 찾음. 확신이 낮으면 ASR로 한 번 더 확인함.", "E28 E29 >C")
 step("F2", "F", "obs", "⑯ 끼어들기 허용 확인 → 재생 중지", "일부 턴은 호출어로 시작해야만 끼어들 수 있음(나머지 턴 규칙은 분석에서 못 찾음). 통과하면 'TtsControl'로 재생을 끊고 새 턴을 엶. 서버가 말하는 턴은 다른 입구(StartOfUserSpeech)로 들어옴.", "E28 >C")
@@ -85,12 +86,16 @@ step("L1", "D", "obs", "㉒ Live AI 시작 판단", [
     "시작 전에 지원 조건을 확인함: 지역, 자격, 언어(이 빌드는 영어), 기기. 하나라도 안 맞으면 시작하지 않음. 지역 목록은 서버 설정이라 앱에서 확인 불가."], "E12 E17")
 step("L2", "B", "obs", "㉓ Live AI 전용 세션 열기", "일반 호출과 다른 별도 세션임. 마이크 스트림이 필요하고, 서버 연결(RP)에 Live AI용 연결을 붙여 영상을 계속 보냄. 연결이 멈췄는지 지켜보는 타이머가 있음(값은 서버에서 내려오는 값이라 앱에서 확인 불가).", "E6 E12 E30")
 step("A6", "A", "inf", "㉔ 안경: 카메라·마이크 계속 사용", [
-    "세션 내내 카메라와 마이크를 씀. 영상은 Wi-Fi Direct 등으로 폰에 보냄(추정).",
+    "세션 내내 카메라와 마이크를 씀. 영상은 Wi-Fi Direct로 옮겨 보내는 코드가 있음(전환 요청·성공 문구가 앱에 있음, 실제 사용은 로그로 확인).",
     "영상 형식(가로·세로·프레임레이트·비트레이트)은 폰이 안경에 지정함. 기본값과 품질 단계표는 서버에서 내려오는 값이라 앱에서 확인 불가.",
-    "사용자가 말을 시작하면 영상 품질을 올리는 상수(720·960)가 있음(조건은 추정)."], "E12 E31")
+    "사용자가 말을 시작하면 영상 품질을 올리는 상수(720·960)가 있음(조건은 추정).",
+    "안경은 보내기 대기열을 보고 품질을 스스로 올리고 내리는 설정 항목(ABR)이 있음. 숫자는 스펙 카드 참고."], "E12 E31 E32 E33")
 step("L3", "E", "inf", "㉕ 서버: 영상·소리로 응답", "서버가 영상 프레임과 소리를 함께 보고 답함(추정). 서버가 폰에 직접 동작을 지시하는 길도 있음. 서버 내부는 앱에서 안 보임.", "E6 E7 E12")
 step("L4", "F", "obs", "㉖ 응답 재생", "응답이 오면 ⑬·⑭처럼 안경에서 재생함. 재생 뒤 세션을 끝내는 경로가 있으나 조건은 분석에서 못 찾음. Live AI 중 끼어들기·침묵 규칙이 일반 호출과 같은지도 분석에서 못 찾음.", "E9 E12 E28")
 step("L5", "B", "obs", "㉗ 일시정지·종료", "터치패드 탭으로 일시정지·재개. 종료: 'Stop Live AI' 말, 다른 세션 시작, 배터리 부족·과열, 서버 사유(복구 불가 오류·응답 정체 등), 연결 정체. 시간 값은 서버에서 내려오는 값이라 앱에서 확인 불가.", "E12 E30 >D")
+
+for _i in ("A2", "C1", "A3", "F1", "A6"):
+    N[_i]["rev"] = 11; N[_i]["hlbody"] = True
 
 ROWS = [["A1"], ["B1"], ["A2", "C1"], ["B2", "C2", "SV1"], ["C3", "D1"], ["D2", "A3"], ["LL", "LT", "D3", "SV2"],
         ["F1", "A4"], ["C4", "F2"], ["F3", "A5"], ["F4", "B3"], ["B4"],
@@ -202,6 +207,24 @@ TERMS = [("웨이크워드", "'Hey Meta' 같은 호출어. 1차 감지는 안경
 for _, _d in PATHS + TERMS:
     assert len(wrap(_d, 470)) <= 2, _d
 
+SPEC_TITLE = "스펙 카드 — 마이크·소리·카메라·전송 (안경 안쪽은 앱에서 안 보여 이름·문구 근거만. '외부'는 앱이 아니라 공개 자료)"
+SPECS = [
+ ("마이크 개수·위치", "앱 안 소개 문구에 '5-mic system'(5개). 코드엔 개수 상수 없음. 위치 이름 21종(코·관자놀이 등)은 여러 기종 공통 목록이라 개수가 아님. 외부: 제품 페이지도 5-mic 배열 [E32]"),
+ ("안경 → 폰 소리 형식", "Opus로 압축(멀티스트림 계열). 형식 이름: raw / 코 마이크+raw / sain 다채널, 모두 '말한 사람 표시' 포함(이름만 확인). 샘플레이트·비트레이트는 코드에 없음 [E32]"),
+ ("폰에 들어온 뒤 채널 수", "일반 질문 경로는 코드에 고정값 없음(스트림 헤더로 정해짐). 실시간 통역만 3채널 옵션과 채널별 마이크 위치. 서버행 RTC는 일부 용도에서 채널 2개 이상이면 multiopus [E32]"),
+ ("폰 → 안경 소리 (TTS)", "폰 합성: 24kHz·모노·16bit → Opus CELT CBR(지원 8·12·16·24·48kHz). 서버 음성은 Opus 모노. 비트레이트는 안경이 알려 줌(값은 안경이 보냄) [E32]"),
+ ("노이즈·에코 제거", "폰 앱에 노이즈 억제 모델 로더 있음(모델은 받는 구조, 어시스턴트 소리에 쓰는지는 못 찾음). 도구 옵션 이름이 'AEC 후 → Opus 인코딩 후'라 안경에서 AEC→Opus 순(추정). 안경 기능: 대화 집중·마이크 자동 조정 [E32]"),
+ ("카메라: 사진 (단발)", "코드엔 중간·고해상도 플래그만 있고 숫자 없음. 앱 안 사진 후처리 모델 파일명에 3024x4032. 외부: 12MP 초광각, 3024×4032 세로 전용 [E31 E32]"),
+ ("카메라: 영상 녹화 설정", "앱 설정 선택지: 1080p 30·60fps, 1920x1440 30, 2K 30, 3K 30(세로 전용 포함), 24·25fps. 기종별 대응은 앱에서 못 봄. Live AI 스트림과는 별개 [E32]"),
+ ("카메라: Live AI 영상", "폰이 코덱·가로·세로·fps·비트레이트를 지정, 안경이 대기열 보고 품질 자동 조절(ABR). 기본 숫자는 서버 값. 말 시작 시 720·960·200000. 외부: 개발자 툴킷 최대 720x1280, 2~30fps [E31 E32]"),
+ ("전송 길: 블루투스", "BLE로 검색·연결·설정값(PSM) 읽기 → L2CAP 소켓(기본 보안) 또는 블루투스 클래식 소켓 위에 Meta 자체 DataX를 흘림. 통화·음악만 표준 HFP·A2DP. 질문 소리가 어느 길인지는 못 찾음 [E33]"),
+ ("전송 길: Wi-Fi Direct", "대역이 필요하면 링크 전환으로 Wi-Fi Direct(SoftAP 소켓 경로도 있음)로 옮김. Live AI는 전환 요청·성공 문구가 앱에 있음. 로그 전송·영상 통화도 사용. 실제 사용은 로그로 확인 [E33]"),
+ ("gRPC? 프로토콜·암호화", "gRPC는 앱에 없음(분석에서 못 찾음). 자체 DataX(protobuf·FlatBuffers 메시지, 품질 측정) 위에 airshield 암호 스트림. 서버 쪽은 Meta RTC(rsys) 기반 RP 연결 [E33]"),
+ ("안경 하드웨어·DSP", "SoC와 MCU 펌웨어가 따로 있고 웨이크워드 모델을 안경에 내려보냄. 칩 모델·DSP 사용은 앱에 없음. 외부: Qualcomm Snapdragon AR1 플랫폼으로 소개됨. 퀄컴 DSP 함수 이름은 앱에 있으나 용도 미확인 [E33]"),
+]
+for _t, _b in SPECS:
+    assert len(wrap(_b, 470)) <= 4, (_t, len(wrap(_b, 470)), _b)
+
 # ---------------------------------------------------------------- layout
 y = ROW_Y0
 ROWBOX = {}
@@ -297,6 +320,16 @@ def build_svg():
         o.append(f'<text x="{cx+8}" y="{cy+15}" font-size="12.5" font-weight="bold" fill="#3e2723">{escape(t)}</text>')
         for li, ln in enumerate(wrap(b, 470)):
             o.append(f'<text x="{cx+8}" y="{cy+29+li*13}" font-size="11" fill="#333">{escape(ln)}</text>')
+    o.append(f'<rect x="20" y="{SPEC_Y}" width="{W-40}" height="{SPEC_H}" rx="8" fill="#e3f2fd" stroke="#90caf9"/>')
+    o.append(f'<rect x="30" y="{SPEC_Y+6}" width="{min(W-60, sum(cw(c) * 1.08 for c in SPEC_TITLE) + 8):.0f}" height="20" rx="3" fill="{R.FILL[11]}"/>')
+    o.append(f'<text x="34" y="{SPEC_Y+21}" font-size="13" font-weight="bold" fill="#0d47a1">{escape(SPEC_TITLE)}</text>')
+    for k, (t, b) in enumerate(SPECS):
+        cx = 30 + (k % 4) * (cwid + 10); cy = SPEC_Y + 34 + (k // 4) * SPEC_PITCH
+        o.append(f'<rect x="{cx}" y="{cy}" width="{cwid}" height="{SPEC_CH}" rx="5" fill="#ffffff" stroke="#90a4ae"/>')
+        o.append(f'<rect x="{cx+5}" y="{cy+3}" width="{sum(cw(c) * 1.05 for c in t) + 8:.0f}" height="16" rx="3" fill="{R.FILL[11]}"/>')
+        o.append(f'<text x="{cx+8}" y="{cy+15}" font-size="12.5" font-weight="bold" fill="#0d3c61">{escape(t)}</text>')
+        for li, ln in enumerate(wrap(b, 470)):
+            o.append(f'<text x="{cx+8}" y="{cy+31+li*13}" font-size="11" fill="#333">{escape(ln)}</text>')
     # phase bands
     for i, (name, r0, r1) in enumerate(PHASES):
         y0 = ROWBOX[r0][0] - GAP / 2; y1 = ROWBOX[r1][1] + GAP / 2
@@ -403,6 +436,11 @@ def build_drawio():
     for k, (t, b) in enumerate(TERMS):
         cx = 30 + (k % 4) * (cwid + 10); cy = TERM_Y + 34 + (k // 4) * 50
         cells.append(f'<mxCell id="term{k}" value="{hx("<b>"+escape(t)+"</b><br>"+escape(b))}" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#e0d8a0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="{cx}" y="{cy}" width="{cwid}" height="46" as="geometry"/></mxCell>')
+    hl11 = R.FILL[11]
+    cells.append(f'<mxCell id="specs" value="{hx("<span style=&quot;background-color:"+hl11+";&quot;><b>"+escape(SPEC_TITLE)+"</b></span>")}" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#e3f2fd;strokeColor=#90caf9;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#0d47a1;" vertex="1" parent="1"><mxGeometry x="20" y="{SPEC_Y}" width="{W-40}" height="{SPEC_H}" as="geometry"/></mxCell>')
+    for k, (t, b) in enumerate(SPECS):
+        cx = 30 + (k % 4) * (cwid + 10); cy = SPEC_Y + 34 + (k // 4) * SPEC_PITCH
+        cells.append(f'<mxCell id="spec{k}" value="{hx("<span style=&quot;background-color:"+hl11+";&quot;><b>"+escape(t)+"</b></span><br>"+escape(b))}" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1"><mxGeometry x="{cx}" y="{cy}" width="{cwid}" height="{SPEC_CH}" as="geometry"/></mxCell>')
     for i, (name, r0, r1) in enumerate(PHASES):
         y0 = ROWBOX[r0][0] - GAP / 2; y1 = ROWBOX[r1][1] + GAP / 2
         cells.append(f'<mxCell id="ph{i}" value="{hx("<b>"+escape(name)+"</b>")}" style="rounded=0;html=1;whiteSpace=wrap;fillColor={"#f3f6f8" if i % 2 == 0 else "#fbfcfd"};strokeColor=#e0e6ea;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#37474f;" vertex="1" parent="1"><mxGeometry x="20" y="{y0}" width="{W-40}" height="{y1-y0}" as="geometry"/></mxCell>')

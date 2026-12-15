@@ -224,3 +224,39 @@ adb logcat --pid=$(adb shell pidof com.facebook.stella)   # 앱 프로세스만 
   - `Skipping on-device visual understanding because capture is server-owned`
 - 읽는 법: 사진 수신 줄의 시각과 앞뒤 줄 사이 간격으로 전송 시간을 재고, 크기는 로그에 찍히지 않으면 앱 밖 방법이 필요합니다. 서버가 캡처를 소유한 경우는 폰 시각 이해를 건너뜁니다.
 - 결과: (여기에 기록)
+
+### Q18. 안경이 보내는 마이크 소리의 샘플레이트·채널·코덱은 무엇인가
+
+- 지금까지 아는 것: 형식 이름(Opus 멀티스트림, 코 마이크+raw, 말한 사람 표시)만 확인. 샘플레이트·채널 수는 스트림 시작 때 오는 헤더 값이라 앱 코드에 없음.
+- 시나리오: S1
+- 볼 로그:
+  - `Getting AudioInputStreamDesc: type {} and sampling rate {} and streamId {}`
+  - `received streamDesc, encoding: {}, sampleRate: {}`
+  - `ServerAudioSink created. sampleRate: {}, numChannels: {}, kFrameTime: {}ms`
+  - `SessionConnectionHub: Setting up audio stream handler. Sampling rate: {}, Encoding: {}`
+- 읽는 법: 앞 두 줄이 안경이 보내는 형식, 세 번째 줄이 서버로 보내는 채널 수와 프레임 길이입니다. type 값이 앱 안 형식 이름(opus-multistream 등) 중 무엇인지 적어 두세요. 로그가 안 나오면 릴리스 빌드에서 꺼진 것일 수 있습니다.
+- 결과: (여기에 기록)
+
+### Q19. 노이즈 제거와 '말한 사람' 판별이 어시스턴트 소리에 실제로 적용되나
+
+- 지금까지 아는 것: 폰 앱에 노이즈 억제 모델 로더와 말한 사람 판별 모듈이 있으나 어시스턴트 경로에서 도는지는 분석에서 못 찾음. 판별 조건은 서버에서 내려오는 값이라 앱에서 확인 불가.
+- 시나리오: S1 S4
+- 볼 로그:
+  - `Loaded Noise Suppression Lib`
+  - `Side talk enabled, using active speaker input type`
+  - `ActiveSpeaker NOT_VERIFIED: spvad REJECT (silence too short)`
+- 읽는 법: 첫 줄은 모델이 로드됐다는 뜻일 뿐 적용 여부는 아닙니다. 질문 한 번 동안 이 줄들이 나오는지 보고, 주변 소음 환경과 함께 적어 두세요.
+- 결과: (여기에 기록)
+
+### Q20. 소리·영상이 블루투스와 Wi-Fi Direct 중 어느 길로 가나
+
+- 지금까지 아는 것: BLE→L2CAP·블루투스 클래식 소켓 위의 DataX와, 대역이 필요할 때 Wi-Fi Direct로 옮기는 링크 전환 코드가 있음. 어느 데이터가 어느 길인지는 못 찾음.
+- 시나리오: S1 S10
+- 볼 로그:
+  - `Creating L2CAP socket (secure=`
+  - `requestConnection: resolved psm=`
+  - `Requesting switch to wifi direct`
+  - `Wifi Direct not enabled for Live AI.`
+  - `LIVE_AI_WIFI_DIRECT_SWITCH_SUCCESSFUL`
+- 읽는 법: 일반 질문 중에는 L2CAP 줄만, Live AI를 켠 뒤에는 Wi-Fi Direct 전환 줄이 나오는지 비교합니다. 안 나오면 이 문구가 로그로 안 찍히는 것일 수 있어 폰의 Wi-Fi Direct 연결 상태(설정 화면)도 같이 봅니다.
+- 결과: (여기에 기록)

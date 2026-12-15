@@ -4,9 +4,9 @@
 <text x="30" y="30" font-size="20" font-weight="bold" fill="#212121">Meta AI 앱: 세션 유지·종료·타임아웃 조건</text>
 <text x="30" y="52" font-size="12" fill="#555">com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 이 도면은 R4에서 신규(R5에서 ⑬ 추가·②③ 수정) · 시간 값은 대부분 서버에서 내려오는 값이라 앱에서 확인 불가</text>
 <rect x="1010" y="14" width="30" height="16" rx="3" fill="#ffee58" stroke="#f9a825"/>
-<text x="1048" y="27" font-size="11.5" fill="#333">형광펜 진한 노랑: 이번 수정 R10 (2026-12-15)</text>
+<text x="1048" y="27" font-size="11.5" fill="#333">형광펜 진한 노랑: 이번 수정 R11 (2026-12-15)</text>
 <rect x="1340" y="14" width="30" height="16" rx="3" fill="#fff9c4" stroke="#f9a825"/>
-<text x="1378" y="27" font-size="11.5" fill="#333">연한 노랑: 직전 수정 R9</text>
+<text x="1378" y="27" font-size="11.5" fill="#333">연한 노랑: 직전 수정 R10</text>
 <rect x="20" y="80" width="660" height="698" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="32" y="102" font-size="13" font-weight="bold" fill="#546e7a">폰이 직접 거는 시계 (폰 안)</text>
 <rect x="690" y="80" width="660" height="698" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 4"/>
