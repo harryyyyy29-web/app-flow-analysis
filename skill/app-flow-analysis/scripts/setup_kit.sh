@@ -12,7 +12,7 @@
 # 사용: bash setup_kit.sh [--yes] [--accept-android-licenses] [--with-ghidra] [--client=codex|claude_code|both] [--no-rea-register] [--plan]
 #   --yes                       확인 없이 진행
 #   --accept-android-licenses   Android SDK 라이선스에 동의(직접 읽어 본 뒤). 없으면 실행 중에 묻는다
-#   --with-ghidra               Ghidra 12.1.4 도 설치(네이티브 .so 깊은 분석용, Apple Silicon + macOS 26 이상만)
+#   --with-ghidra               Ghidra 12.1.4 도 설치(네이티브 .so 깊은 분석용. macOS 는 Apple Silicon + macOS 26 이상, Linux 는 공식 배포본)
 #   --client=<codex|claude_code|both>  REA 를 MCP 로 등록할 AI 도구. 생략하면 설치된 것(codex, claude)을 모두
 #   --no-rea-register           REA MCP 등록 단계를 건너뜀
 #   --plan                      무엇을 받을지 보여 주기만 함
@@ -23,7 +23,7 @@ main() {
   for a in "$@"; do
     case "$a" in
       --yes) YES=1 ;; --accept-android-licenses) LIC=1 ;; --with-ghidra) GHIDRA_ON=1 ;;
-      --no-rea-register) NO_REG=1 ;; --plan) PLAN=1 ;;
+      --no-rea-register|--no-register) NO_REG=1 ;; --plan) PLAN=1 ;;
       --client=*) CLIENT_OPT=${a#--client=} ;;
       -h|--help) sed -n '2,22p' "$0"; return 0 ;;
       *) echo "모르는 옵션: $a (도움말: -h)"; return 2 ;;
@@ -79,6 +79,8 @@ main() {
   # Ghidra: Homebrew 가 빌드한 12.1.4 병(Apple Silicon, macOS 26 이상용). REA 는 12.1.x 만 받는다
   local GHIDRA_URL=https://ghcr.io/v2/homebrew/core/ghidra/blobs/sha256:d2a6222389d18d32d48e55079407c1d877d90f86d692911b0399a6ff5e440a9a
   local GHIDRA_SHA=d2a6222389d18d32d48e55079407c1d877d90f86d692911b0399a6ff5e440a9a
+  local GHIDRA_LINUX_URL=https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1.4_build/ghidra_12.1.4_PUBLIC_20260921.zip
+  local GHIDRA_LINUX_SHA=ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db
   local REA_VERSION=6.8.0 BTV=36.1.0
 
   # ---------------- 경로 ----------------
@@ -214,9 +216,13 @@ EOS
 
   if [ "$GHIDRA_ON" = 1 ]; then
     step 'Ghidra 12.1.4'
-    if [ "$OS" != Darwin ] || [ "$ARCH" != arm64 ] || [ "$MAJOR_OS" -lt 26 ]; then
-      say "  건너뜀: 고정된 Ghidra 병은 Apple Silicon + macOS 26 이상용입니다. 다른 환경은 Ghidra 12.1.x 를 직접 설치하고 GHIDRA_INSTALL_DIR 를 지정하세요."
-    elif [ -x "$GHIDRA/Ghidra/Features/Decompiler/os/mac_arm_64/decompile" ]; then say '  이미 있음'
+    if [ -x "$GHIDRA/support/analyzeHeadless" ]; then say '  이미 있음'
+    elif [ "$OS" = Linux ]; then
+      fetch "$GHIDRA_LINUX_URL" 256 "$GHIDRA_LINUX_SHA" ghidra_12.1.4_PUBLIC.zip
+      rm -rf "$GHIDRA.tmp"; mkdir -p "$GHIDRA.tmp"; unzip -q "$GOT" -d "$GHIDRA.tmp" || die 'Ghidra 압축 풀기'
+      rm -rf "$GHIDRA"; mv "$GHIDRA.tmp/ghidra_12.1.4_PUBLIC" "$GHIDRA"; rm -rf "$GHIDRA.tmp"
+    elif [ "$ARCH" != arm64 ] || [ "$MAJOR_OS" -lt 26 ]; then
+      say "  건너뜀: 고정된 맥용 Ghidra 병은 Apple Silicon + macOS 26 이상용입니다. Ghidra 12.1.x 를 직접 설치하고 GHIDRA_INSTALL_DIR 를 지정하세요."
     else
       fetch "$GHIDRA_URL" 256 "$GHIDRA_SHA" ghidra-12.1.4.arm64_tahoe.bottle.tar.gz 'Authorization: Bearer QQ=='
       rm -rf "$GHIDRA.tmp"; mkdir -p "$GHIDRA.tmp"; tar -xzf "$GOT" -C "$GHIDRA.tmp" || die 'Ghidra 압축 풀기'

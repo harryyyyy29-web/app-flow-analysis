@@ -9,7 +9,7 @@
 #
 # 옵션
 #   --accept-android-licenses  Android SDK 라이선스에 동의 (직접 읽어 본 뒤에만 사용)
-#   --with-ghidra              Ghidra 12.1.4 도 설치 (네이티브 .so 깊은 분석용, Apple Silicon + macOS 26 이상)
+#   --with-ghidra              Ghidra 12.1.4 도 설치 (네이티브 .so 깊은 분석용. macOS 는 Apple Silicon + macOS 26 이상, Linux 는 공식 배포본)
 #   --client=<codex|claude_code|both>  REA 등록·스킬 복사 대상. 생략하면 설치된 것(codex, claude) 모두
 #   --no-rea-register          REA MCP 등록 단계를 건너뜀
 #   --skill                    이 스킬을 복사: Codex → ~/.agents/skills, Claude Code → ~/.claude/skills (이미 있으면 건너뜀)
@@ -31,7 +31,7 @@ for a in "$@"; do
     --yes) YES=1 ;;
     --accept-android-licenses) ACCEPT_LIC=1 ;;
     --with-ghidra) GHIDRA=1 ;;
-    --no-rea-register) NO_REG=1 ;;
+    --no-rea-register|--no-register) NO_REG=1 ;;
     --client=*) CLIENT_OPT="${a#--client=}" ;;
     --extras) ;;  # 예전 옵션: 이제 jadx·apktool·JDK 는 기본 설치 대상
     --skill) SKILL=1 ;;

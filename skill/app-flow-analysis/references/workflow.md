@@ -3,7 +3,7 @@
 각 단계 끝에서 사용자에게 한두 줄로 진행 상황을 알린다. 오래 걸리는 분석은 "지금 무엇을 하는 중인지"를 알려 준다.
 
 ## 0. 도구 점검
-`scripts/setup_tools.sh`(점검만). 빠진 게 있으면 목록을 보여 주고 사용자가 동의하면 `--install`. REA(리버스 엔지니어링 MCP)는 설치 스크립트가 못 깐다. 등록돼 있는지만 확인하고, 없으면 사용자에게 알린다. REA가 없어도 dexdump + strings + llvm-objdump + 아래 보조 스크립트로 같은 분석을 할 수 있다(느리고 수동).
+`scripts/setup_tools.sh`(점검만). 빠진 게 있으면 목록을 보여 주고 사용자가 동의하면 `--install`. 분석 키트(`setup_kit.sh`: JDK 21, adb, dexdump, jadx 엔진·`jadx-dex`, apktool, Node, REA, 선택 Ghidra)를 `~/app-flow-kit` 에 설치하고, REA 를 Codex·Claude Code 에 MCP 로 등록한다(등록 전 `rea setup --dry-run` 계획을 보여 주고 묻는다, `--no-rea-register` 로 뺄 수 있음). 셸 명령 전에 `source ~/app-flow-kit/env.sh`. REA가 없어도 dexdump + strings + llvm-objdump + 아래 보조 스크립트로 같은 분석을 할 수 있다(느리고 수동).
 
 ## 1. 작업 폴더 준비
 `scripts/prepare_workspace.sh <패키지> <작업폴더> [시리얼]` → APK, dex 디스어셈블리, .so, 네이티브 문자열 목록, 패키지 정보.

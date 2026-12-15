@@ -82,12 +82,12 @@ source ~/app-flow-kit/env.sh && codex                     # 분석할 때: 키�
 4. `sudo` 비밀번호 입력, Android SDK 라이선스 동의 (adb·dexdump 는 `setup_tools.sh --install` 이 `~/app-flow-kit` 에 받아 줍니다)
 5. 안경을 쓰고 **말하기·동작하기**, "끝"이라고 입력하기
 6. 로그에 계정·토큰이 섞였는지 확인, 커밋·푸시 승인
-7. REA 등록 확인 (`--install` 중에 묻습니다) → Codex 다시 열기
+7. REA 등록 확인 (`--install` 중에 묻습니다) → Codex 다시 열기 (Codex 가 먼저 설치돼 있어야 등록됩니다)
 
 ### 🤖 AI에게 프롬프트로 (이 순서대로)
 | 목적 | 프롬프트 |
 |---|---|
-| 도구 점검·설치 | `skill/app-flow-analysis/SKILL.md 읽고 scripts/setup_tools.sh 로 도구 점검해줘. 빠진 건 목록만 보여줘.` |
+| 도구 점검·설치 | `skill/app-flow-analysis/SKILL.md 읽고 scripts/setup_tools.sh 로 도구 점검해줘. 빠진 건 목록만 보여줘.` → 확인 후 `setup_tools.sh --install` (분석 키트·REA 포함 전부 설치) |
 | 폰 연결 확인 | `analyses/meta-ai-glasses/HANDOFF.md 읽고, 폰 연결과 앱 버전이 분석한 버전과 같은지 확인해줘.` |
 | 로그 나오는지 (S0) | `logcat-checklist.md 의 S0 하자. 로그 수집 시작해줘. "끝"이라고 하면 멈추고 결과 알려줘.` |
 | 시나리오 진행 (S1~S10) | `S1 하자` … `S10 하자` (하나씩, 매번 동작 후 `끝`) |
