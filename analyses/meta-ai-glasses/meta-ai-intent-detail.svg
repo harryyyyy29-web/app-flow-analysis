@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1180" viewBox="0 0 1680 1180" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<defs><marker id="a_obs" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker><marker id="a_inf" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#ef6c00"/></marker><marker id="a_unk" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#757575"/></marker><marker id="a_user" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1565c0"/></marker><marker id="a_note" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#f9a825"/></marker></defs>
+<rect width="1680" height="1180" fill="#ffffff"/>
+<text x="30" y="30" font-size="20" font-weight="bold" fill="#212121">Meta AI 앱: 폰 안 의도 판별기(RBC·FLLM·PLLM·NLU·STITO) 호출 구조</text>
+<text x="30" y="52" font-size="12" fill="#555">com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 입력 종류별 구분: ① 오디오 그대로 / ② ASR 텍스트 · 처리 결과가 답으로 이어지는 갈래는 E 도면(⑪)에서 설명</text>
+<rect x="1010" y="14" width="30" height="16" rx="3" fill="#ffee58" stroke="#f9a825"/>
+<text x="1048" y="27" font-size="11.5" fill="#333">형광펜 진한 노랑: 이번 수정 R10 (2026-12-15)</text>
+<rect x="1340" y="14" width="30" height="16" rx="3" fill="#fff9c4" stroke="#f9a825"/>
+<text x="1378" y="27" font-size="11.5" fill="#333">연한 노랑: 직전 수정 R9</text>
+<rect x="262" y="80" width="368" height="820" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="274" y="102" font-size="13" font-weight="bold" fill="#546e7a">① 오디오를 입력으로 받는 처리</text>
+<rect x="940" y="80" width="350" height="656" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="952" y="102" font-size="13" font-weight="bold" fill="#546e7a">② ASR 텍스트를 입력으로 받는 판별기</text>
+<polyline points="240,468 255,468 255,180 280,180" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="240,468 255,468 255,313 280,313" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="240,468 255,468 255,466 280,466" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="240,468 255,468 255,635 280,635" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="240,468 255,468 255,807 280,807" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="610,466 655,466" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="610,635 632,635 632,558 655,558" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a_inf)"/>
+<polyline points="780,920 780,580" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="694" y="829" width="171" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="780" y="840" font-size="10.5" text-anchor="middle" fill="#2e7d32">서버 ASR 결과(서버 중심 세션)</text>
+<polyline points="905,505 922,505 922,179 960,179" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="905,505 922,505 922,320 960,320" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="905,505 922,505 922,476 960,476" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="905,505 922,505 922,640 960,640" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1270,179 1300,179 1300,235 1330,235" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1270,320 1300,320 1300,235 1330,235" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1270,476 1300,476 1300,235 1330,235" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1270,640 1300,640 1300,235 1330,235" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="610,692 630,692 630,765 1300,765 1300,235 1330,235" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="861" y="768" width="198" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="960" y="779" font-size="10.5" text-anchor="middle" fill="#2e7d32">의도 프레임·툴콜 (오디오에서 직접)</text>
+<polyline points="1480,360 1480,382" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="445,890 445,970 650,970" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="496" y="953" width="104" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="548" y="964" font-size="10.5" text-anchor="middle" fill="#2e7d32">원본 오디오(Opus)</text>
+<polyline points="1605,514 1605,920" fill="none" stroke="#2e7d32" stroke-width="2" marker-start="url(#a_obs)" marker-end="url(#a_obs)"/>
+<rect x="1523" y="891" width="114" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="1580" y="902" font-size="10.5" text-anchor="middle" fill="#2e7d32">서버 턴과 경쟁·위임</text>
+<rect x="30" y="400" width="210" height="135" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="42" y="422" font-size="13" font-weight="bold" fill="#212121">마이크 오디오</text>
+<text x="42" y="442" font-size="11.5" fill="#333">안경 마이크 소리가 Opus로 폰에</text>
+<text x="42" y="457" font-size="11.5" fill="#333">도착해 PCM으로 풀림. 아래 모든</text>
+<text x="42" y="472" font-size="11.5" fill="#333">처리의 출발점</text>
+<text x="230" y="527" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E14]</text>
+<rect x="280" y="120" width="330" height="120" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="292" y="142" font-size="13" font-weight="bold" fill="#212121">VAD · 끝점 판정</text>
+<text x="292" y="162" font-size="11.5" fill="#333">무음 길이와 신경망 점수로 말 시작과 끝을</text>
+<text x="292" y="177" font-size="11.5" fill="#333">판단(언어별 임계값). 확정 전 '추측성 끝점'이</text>
+<text x="292" y="192" font-size="11.5" fill="#333">나오면 시각 의도 선판단(⑧)이 시작됨</text>
+<text x="600" y="232" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E3] [E19] [E20]</text>
+<rect x="280" y="254" width="330" height="118" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="292" y="276" font-size="13" font-weight="bold" fill="#212121">웨이크워드 재검증 (미니 ASR)</text>
+<text x="292" y="296" font-size="11.5" fill="#333">상시 감지가 아니라 세션마다 확인(없으면 종료).</text>
+<text x="292" y="311" font-size="11.5" fill="#333">응답 중 끼어들기 감지는 따로 돌고, 웨이크워드를</text>
+<text x="292" y="326" font-size="11.5" fill="#333">요구하는 건 일부 턴만</text>
+<text x="600" y="364" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E2] [E11] [E27] [E28]</text>
+<rect x="280" y="386" width="330" height="160" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="292" y="408" font-size="13" font-weight="bold" fill="#212121">로컬 ASR (오디오 → 텍스트)</text>
+<text x="292" y="428" font-size="11.5" fill="#333">ExecuTorch 모델이 받아쓰기. 컴패니언 처리가 켜진</text>
+<text x="292" y="443" font-size="11.5" fill="#333">언어(서버 설정 목록)이고 언어 리소스가 받아져 있을</text>
+<text x="292" y="458" font-size="11.5" fill="#333">때만 동작. 출력: 1등 후보, N-best, 중간 결과</text>
+<text x="600" y="538" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E3] [E19] [E22] [E24]</text>
+<rect x="280" y="560" width="330" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="292" y="582" font-size="13" font-weight="bold" fill="#212121">STITO (온디바이스 오디오 LLM)</text>
+<text x="292" y="602" font-size="11.5" fill="#333">오디오 청크를 모델에 직접 넣어</text>
+<text x="292" y="617" font-size="11.5" fill="#333">받아쓰기·끝점·의도(툴 호출)를 한 번에 냄.</text>
+<text x="292" y="632" font-size="11.5" fill="#333">통화·메시지 중심, 일부 언어만. 못 쓰면 일반 ASR로</text>
+<text x="292" y="647" font-size="11.5" fill="#333">대체</text>
+<text x="600" y="702" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E21] [E23] [E24]</text>
+<rect x="280" y="724" width="330" height="166" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="292" y="746" font-size="13" font-weight="bold" fill="#212121">서버로 오디오 전송 (ServerAudioSink)</text>
+<text x="292" y="766" font-size="11.5" fill="#333">서버 중심 세션의 연결 허브가 원본 음성(Opus)을</text>
+<text x="292" y="781" font-size="11.5" fill="#333">서버로 스트리밍. 폰 ASR·판별과 병행하되 안경</text>
+<text x="292" y="796" font-size="11.5" fill="#333">통화·메시지 턴은 일시 중지. 컴패니언 처리가 꺼진</text>
+<text x="292" y="811" font-size="11.5" fill="#333">언어면 이 전송만 남음(추정)</text>
+<text x="292" y="826" font-size="11.5" fill="#333">웨이크워드 승인 전엔 보관(한도 초과 시 버림), 승인</text>
+<text x="292" y="841" font-size="11.5" fill="#333">후 몰아서 전송. 드롭 길이는 세션 내내 누적해</text>
+<text x="292" y="856" font-size="11.5" fill="#333">보정(E29)</text>
+<text x="600" y="882" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E23] [E24] [E29]</text>
+<rect x="655" y="430" width="250" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="667" y="452" font-size="13" font-weight="bold" fill="#212121">ASR 텍스트 합류점</text>
+<text x="667" y="472" font-size="11.5" fill="#333">폰 ASR 결과, 서버 ASR 결과, STITO</text>
+<text x="667" y="487" font-size="11.5" fill="#333">받아쓰기(추정)가 같은 처리기로 합류.</text>
+<text x="667" y="502" font-size="11.5" fill="#333">먼저 확정된 것을 쓰고 늦은 결과는</text>
+<text x="667" y="517" font-size="11.5" fill="#333">버림(추정)</text>
+<text x="895" y="572" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E19] [E22]</text>
+<rect x="960" y="120" width="310" height="118" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="972" y="142" font-size="13" font-weight="bold" fill="#212121">RBC: 규칙 매칭</text>
+<text x="972" y="162" font-size="11.5" fill="#333">발화를 규칙 오토마톤으로 매칭해 의도 후보를</text>
+<text x="972" y="177" font-size="11.5" fill="#333">즉시 냄(가장 가벼움). 통화·타이머류 감지에도</text>
+<text x="972" y="192" font-size="11.5" fill="#333">쓰임. 일부 발화는 OOD로 돌리는 우회 정책 있음</text>
+<text x="1260" y="230" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E21]</text>
+<rect x="960" y="252" width="310" height="135" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="972" y="274" font-size="13" font-weight="bold" fill="#212121">FLLM: 안경용 LLM (폰에서 실행)</text>
+<text x="972" y="294" font-size="11.5" fill="#333">RBC와 병렬. 의도 프레임과 vision score(시각이</text>
+<text x="972" y="309" font-size="11.5" fill="#333">필요한 정도), 자연 호출 점수(웨이크워드 없이 건</text>
+<text x="972" y="324" font-size="11.5" fill="#333">말인지, 추정)를 함께 냄. 임계값으로 촬영 여부와</text>
+<text x="972" y="339" font-size="11.5" fill="#333">호출 인정 여부를 정함</text>
+<text x="1260" y="379" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E21] [E25]</text>
+<rect x="960" y="401" width="310" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="972" y="423" font-size="13" font-weight="bold" fill="#212121">PLLM: 폰 LLM (통화·메시지)</text>
+<text x="972" y="443" font-size="11.5" fill="#333">통화·메시지 중재와 스마트 답장·연락처 선택</text>
+<text x="972" y="458" font-size="11.5" fill="#333">실행을 맡고 위치 공유·음성 메시지에도 쓰임.</text>
+<text x="972" y="473" font-size="11.5" fill="#333">투기적 패스 후 확정. primary 모드면 NLU 대신</text>
+<text x="972" y="488" font-size="11.5" fill="#333">이 프레임을 씀</text>
+<text x="1260" y="543" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E21] [E25]</text>
+<rect x="960" y="565" width="310" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="972" y="587" font-size="13" font-weight="bold" fill="#212121">온디바이스 NLU</text>
+<text x="972" y="607" font-size="11.5" fill="#333">RBC·FLLM이 통화·타이머류(TAR)로 판단하면</text>
+<text x="972" y="622" font-size="11.5" fill="#333">건너뛸 수 있음(통화는 PLLM·STITO에 위임).</text>
+<text x="972" y="637" font-size="11.5" fill="#333">아니면 발화 임베딩으로 의도(IN:)와 슬롯(SL:)을</text>
+<text x="972" y="652" font-size="11.5" fill="#333">뽑고 연락처 N-best로 보정</text>
+<text x="1260" y="707" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E21] [E25]</text>
+<rect x="1330" y="110" width="300" height="250" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1342" y="132" font-size="13" font-weight="bold" fill="#212121">병합 · 덮어쓰기 규칙</text>
+<text x="1342" y="152" font-size="11.5" fill="#333">의도 프레임의 출처는 규칙 / FLLM / 폰 LLM /</text>
+<text x="1342" y="167" font-size="11.5" fill="#333">STITO / NLU 중 하나</text>
+<text x="1342" y="182" font-size="11.5" fill="#333">FLLM과 NLU 결과가 다르면 NLU로 교체</text>
+<text x="1342" y="197" font-size="11.5" fill="#333">vision score가 높음·중간·낮음에 따라 의도를</text>
+<text x="1342" y="212" font-size="11.5" fill="#333">바꾸거나 확인 플래그를 붙임(예: 리마인더 →</text>
+<text x="1342" y="227" font-size="11.5" fill="#333">촬영해서 기억)</text>
+<text x="1342" y="242" font-size="11.5" fill="#333">PLLM·STITO가 primary면 그 프레임 우선,</text>
+<text x="1342" y="257" font-size="11.5" fill="#333">프레임이 없으면 기존 NLU 또는 OOD</text>
+<text x="1342" y="272" font-size="11.5" fill="#333">타이머·메시지 슬롯 보정. 아무도 못 맞추면</text>
+<text x="1342" y="287" font-size="11.5" fill="#333">OOD(범위 밖)</text>
+<text x="1620" y="352" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E13] [E21]</text>
+<rect x="1330" y="382" width="300" height="132" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1342" y="404" font-size="13" font-weight="bold" fill="#212121">처리 주체 결정 (중재)</text>
+<text x="1342" y="424" font-size="11.5" fill="#333">의도 프레임과 세션 모드(서버 중심 / 기기</text>
+<text x="1342" y="439" font-size="11.5" fill="#333">중심)로 폰 로컬, 온디바이스 LLM, 서버, 안경</text>
+<text x="1342" y="454" font-size="11.5" fill="#333">중 고름. 폰이 턴을 선점하면 서버 턴 폐기,</text>
+<text x="1342" y="469" font-size="11.5" fill="#333">서버가 이미 응답 중이면 로컬 응답 폐기</text>
+<text x="1620" y="506" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E16] [E23]</text>
+<rect x="1330" y="540" width="255" height="300" rx="8" fill="#fffde7" stroke="#f9a825" stroke-width="2"/>
+<text x="1342" y="562" font-size="13" font-weight="bold" fill="#212121">실행 순서와 로드 시점 (발화 1회)</text>
+<text x="1342" y="582" font-size="11.5" fill="#333">① 세션 시작: 리소스가 받아져 있는지</text>
+<text x="1342" y="597" font-size="11.5" fill="#333">확인 후 모델 로드(prefetch). 앱 시작</text>
+<text x="1342" y="612" font-size="11.5" fill="#333">때 상시 로드가 아니고 세션 끝에 언로드</text>
+<text x="1342" y="627" font-size="11.5" fill="#333">② 말하는 중: VAD·로컬 ASR·STITO가</text>
+<text x="1342" y="642" font-size="11.5" fill="#333">같은 오디오를 동시에 받음.</text>
+<text x="1342" y="657" font-size="11.5" fill="#333">STITO·PLLM·시각 의도는 부분 입력으로</text>
+<text x="1342" y="672" font-size="11.5" fill="#333">투기적 패스를 먼저 돌림</text>
+<text x="1342" y="687" font-size="11.5" fill="#333">③ 최종 전사 후: RBC와 FLLM을 병렬로</text>
+<text x="1342" y="702" font-size="11.5" fill="#333">시작 → 통화·타이머류가 아니면 NLU →</text>
+<text x="1342" y="717" font-size="11.5" fill="#333">병합 → 처리 주체 결정</text>
+<text x="1342" y="732" font-size="11.5" fill="#333">④ 확정본이 투기적 결과를 대체. 모델</text>
+<text x="1342" y="747" font-size="11.5" fill="#333">파일은 APK에 없고 언어별 리소스로</text>
+<text x="1342" y="762" font-size="11.5" fill="#333">내려받음(E26)</text>
+<text x="1575" y="832" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E22] [E25] [E26]</text>
+<rect x="650" y="920" width="970" height="100" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="662" y="942" font-size="13" font-weight="bold" fill="#212121">서버 (Meta 클라우드)</text>
+<text x="662" y="962" font-size="11.5" fill="#333">받은 오디오를 서버 ASR로 받아쓰고 서버 모델이 응답을 만듦. 서버 ASR 결과는 폰에도 돌아옴. 폰이 거절당하거나(CFC rejection) 폰 판별이 실패하면 서버가</text>
+<text x="662" y="977" font-size="11.5" fill="#333">오디오 또는 전사로 이어받음(recovery). 서버 내부는 앱에서 안 보임(추정)</text>
+<text x="1610" y="1012" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E19] [E23] [E24]</text>
+<rect x="30" y="1050" width="250" height="132" rx="8" fill="#ffffff" stroke="#9e9e9e"/>
+<text x="42" y="1070" font-size="13" font-weight="bold">범례</text>
+<rect x="42" y="1080" width="34" height="16" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="86" y="1092" font-size="11.5" fill="#333">코드·스키마에서 존재를 직접 확인</text>
+<rect x="42" y="1104" width="34" height="16" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="86" y="1116" font-size="11.5" fill="#333">이름·구조에서 추정 (검증 전)</text>
+<rect x="42" y="1128" width="34" height="16" rx="4" fill="#eeeeee" stroke="#757575" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="86" y="1140" font-size="11.5" fill="#333">분기 조건·설정 의존, 미확인</text>
+<rect x="42" y="1152" width="34" height="16" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="86" y="1164" font-size="11.5" fill="#333">입력</text>
+<text x="310" y="1075" font-size="11.5" fill="#b71c1c">※ 정적 분석 결과이며 안경을 연결한 실제 호출은 관찰하지 않았습니다. 병렬 실행이 로그로 확인된 것은 RBC와 FLLM뿐이고, 나머지는 서버 설정(모드·언어)과 모델 리소스 준비 여부에 따라 일부만 실행됩니다.</text>
+<text x="310" y="1119" font-size="11.5" fill="#b71c1c">※ 이 런타임은 글래스 음성 호출 외에도 EMG 필기(손목 밴드), 오디오 전용 글래스, 타사 연동(passthrough) 입력을 같은 중재 코드로 처리합니다. 각 호출이 글래스 음성 시나리오에서 실제로 불리는지는 로그로 확인하기 전까지 추정입니다.</text>
+</svg>

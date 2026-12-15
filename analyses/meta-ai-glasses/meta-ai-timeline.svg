@@ -1,0 +1,533 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="4793" viewBox="0 0 2080 4793" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<defs><marker id="a_obs" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker><marker id="a_inf" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#ef6c00"/></marker><marker id="a_unk" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#757575"/></marker><marker id="a_user" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1565c0"/></marker></defs>
+<rect width="2080" height="4793" fill="#ffffff"/>
+<text x="30" y="30" font-size="20" font-weight="bold" fill="#212121">Meta AI 앱: 한 번의 호출을 시간 순서로 — 안경 질문 → 응답 → 끼어들기 → 후속 질문·종료</text>
+<text x="30" y="52" font-size="12" fill="#555">com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 위에서 아래로 시간이 흐름 · 안경 쪽 동작과 서버 내부는 앱에서 안 보여 추정 · ▶ 표시가 있는 박스는 B·C·D 도면에서 확대</text>
+<rect x="1330" y="14" width="30" height="16" rx="3" fill="#ffee58" stroke="#f9a825"/>
+<text x="1368" y="26" font-size="11.5" fill="#333">형광펜 진한 노랑: 이번 수정 R10 (2026-12-15)</text>
+<rect x="1660" y="14" width="30" height="16" rx="3" fill="#fff9c4" stroke="#f9a825"/>
+<text x="1698" y="26" font-size="11.5" fill="#333">연한 노랑: 직전 수정 R9</text>
+<rect x="20" y="84" width="2040" height="104" rx="8" fill="#e8eaf6" stroke="#9fa8da"/>
+<rect x="30" y="90" width="330" height="20" rx="3" fill="#ffee58"/>
+<text x="34" y="105" font-size="13" font-weight="bold" fill="#1a237e">이 도면이 다루는 4갈래 경로 (먼저 보세요)</text>
+<rect x="30.0" y="116" width="494.5" height="64" rx="6" fill="#ffffff" stroke="#7986cb" stroke-width="1.5"/>
+<text x="40.0" y="136" font-size="13" font-weight="bold" fill="#1a237e">가. 정해진 기능 (볼륨 조절 등)</text>
+<text x="40.0" y="154" font-size="11.5" fill="#333">폰이 모델 없이 바로 실행하고 폰 TTS로 답함. 서버를 거치지 않음 (⑪-가)</text>
+<rect x="538.5" y="116" width="494.5" height="64" rx="6" fill="#ffffff" stroke="#7986cb" stroke-width="1.5"/>
+<text x="548.5" y="136" font-size="13" font-weight="bold" fill="#1a237e">나. 이미지 설명·범위 밖 대화 (오프라인)</text>
+<text x="548.5" y="154" font-size="11.5" fill="#333">폰 안의 큰 모델이 직접 답함 (⑪-나). 이 폰에 모델이 있는지는 확인 못함</text>
+<rect x="1047.0" y="116" width="494.5" height="64" rx="6" fill="#ffffff" stroke="#7986cb" stroke-width="1.5"/>
+<text x="1057.0" y="136" font-size="13" font-weight="bold" fill="#1a237e">다. 단발 질문: '지금 보이는 게 뭐야'</text>
+<text x="1057.0" y="154" font-size="11.5" fill="#333">말하는 중에 사진을 미리 찍고, 서버가 사진·소리를 보고 답함 (⑨~⑭)</text>
+<rect x="1555.5" y="116" width="494.5" height="64" rx="6" fill="#ffffff" stroke="#7986cb" stroke-width="1.5"/>
+<text x="1565.5" y="136" font-size="13" font-weight="bold" fill="#1a237e">라. 'Start Live AI'</text>
+<text x="1565.5" y="154" font-size="11.5" fill="#333">전용 세션을 열고 영상을 계속 서버로 보내며 대화함 (㉒~㉗)</text>
+<rect x="20" y="200" width="2040" height="238" rx="8" fill="#fffde7" stroke="#e6d96b"/>
+<rect x="30" y="206" width="440" height="20" rx="3" fill="#ffee58"/>
+<text x="34" y="221" font-size="13" font-weight="bold" fill="#5d4037">용어 카드 — 이 도면에 나오는 말 (아래 박스에서는 이름만 씀)</text>
+<rect x="30.0" y="234" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="38.0" y="249" font-size="12.5" font-weight="bold" fill="#3e2723">웨이크워드</text>
+<text x="38.0" y="263" font-size="11" fill="#333">'Hey Meta' 같은 호출어. 1차 감지는 안경, 폰은 세션마다 다시 확인함</text>
+<rect x="537.5" y="234" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="545.5" y="249" font-size="12.5" font-weight="bold" fill="#3e2723">VAD</text>
+<text x="545.5" y="263" font-size="11" fill="#333">말이 시작되고 끝나는 순간을 잡는 작은 모델</text>
+<rect x="1045.0" y="234" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1053.0" y="249" font-size="12.5" font-weight="bold" fill="#3e2723">ASR</text>
+<text x="1053.0" y="263" font-size="11" fill="#333">소리를 글자로 바꾸는 음성 인식. 폰에서 하는 것과 서버에서 하는 것이 있음</text>
+<rect x="1552.5" y="234" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1560.5" y="249" font-size="12.5" font-weight="bold" fill="#3e2723">N-best</text>
+<text x="1560.5" y="263" font-size="11" fill="#333">ASR이 한 발화에 대해 내는, 점수순 후보 문장 여러 개</text>
+<rect x="30.0" y="284" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="38.0" y="299" font-size="12.5" font-weight="bold" fill="#3e2723">끝점</text>
+<text x="38.0" y="313" font-size="11" fill="#333">말이 끝났다고 판단하는 지점. '투기적'은 아마 끝, '확정'은 진짜 끝</text>
+<rect x="537.5" y="284" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="545.5" y="299" font-size="12.5" font-weight="bold" fill="#3e2723">RBC</text>
+<text x="545.5" y="313" font-size="11" fill="#333">정해진 말투를 규칙표로 바로 잡는 가장 가벼운 판별기</text>
+<rect x="1045.0" y="284" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1053.0" y="299" font-size="12.5" font-weight="bold" fill="#3e2723">FLLM</text>
+<text x="1053.0" y="313" font-size="11" fill="#333">폰 안의 소형 LLM. 요청 의도와 '사진이 필요한가'를 분류함</text>
+<rect x="1552.5" y="284" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1560.5" y="299" font-size="12.5" font-weight="bold" fill="#3e2723">NLU</text>
+<text x="1560.5" y="313" font-size="11" fill="#333">앞 판별기가 못 잡은 요청의 의도와 세부(이름·내용)를 뽑는 모델</text>
+<rect x="30.0" y="334" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="38.0" y="349" font-size="12.5" font-weight="bold" fill="#3e2723">PLLM</text>
+<text x="38.0" y="363" font-size="11" fill="#333">통화·메시지 전용 폰 LLM. 전화 걸기·문자 보내기를 판단함</text>
+<rect x="537.5" y="334" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="545.5" y="349" font-size="12.5" font-weight="bold" fill="#3e2723">STITO</text>
+<text x="545.5" y="363" font-size="11" fill="#333">소리를 직접 받아 받아쓰기와 의도를 함께 내는 폰 안 엔진(추정)</text>
+<rect x="1045.0" y="334" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1053.0" y="349" font-size="12.5" font-weight="bold" fill="#3e2723">OOD</text>
+<text x="1053.0" y="363" font-size="11" fill="#333">범위 밖. 어느 판별기도 맞추지 못한 요청</text>
+<rect x="1552.5" y="334" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1560.5" y="349" font-size="12.5" font-weight="bold" fill="#3e2723">TTS</text>
+<text x="1560.5" y="363" font-size="11" fill="#333">글자를 음성으로 바꾸는 것. 서버가 만든 음성을 쓰거나 폰이</text>
+<text x="1560.5" y="376" font-size="11" fill="#333">합성함(NGTTS·Kotoba)</text>
+<rect x="30.0" y="384" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="38.0" y="399" font-size="12.5" font-weight="bold" fill="#3e2723">끼어들기</text>
+<text x="38.0" y="413" font-size="11" fill="#333">AI가 말하는 중에 사용자가 말해서 AI를 끊는 것 (barge-in)</text>
+<rect x="537.5" y="384" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="545.5" y="399" font-size="12.5" font-weight="bold" fill="#3e2723">keep-alive</text>
+<text x="545.5" y="413" font-size="11" fill="#333">폰이 안경에 보내는 '세션 닫지 마' 신호</text>
+<rect x="1045.0" y="384" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1053.0" y="399" font-size="12.5" font-weight="bold" fill="#3e2723">RP</text>
+<text x="1053.0" y="413" font-size="11" fill="#333">폰과 Meta 서버 사이의 연결. Live AI 영상도 이 연결로 감</text>
+<rect x="1552.5" y="384" width="497.5" height="46" rx="5" fill="#ffffff" stroke="#e0d8a0"/>
+<text x="1560.5" y="399" font-size="12.5" font-weight="bold" fill="#3e2723">서버에서 내려오는 값</text>
+<text x="1560.5" y="413" font-size="11" fill="#333">앱이 서버에서 받는 설정(MobileConfig). 이름만 앱에 있고 값은 앱에서 확인</text>
+<text x="1560.5" y="426" font-size="11" fill="#333">불가</text>
+<rect x="20" y="485.0" width="2040" height="398.0" fill="#f3f6f8" stroke="#e0e6ea"/>
+<text x="30" y="507.0" font-size="13" font-weight="bold" fill="#37474f">① 호출·검증</text>
+<rect x="20" y="883.0" width="2040" height="398.0" fill="#fbfcfd" stroke="#e0e6ea"/>
+<text x="30" y="905.0" font-size="13" font-weight="bold" fill="#37474f">② 오디오 입력</text>
+<rect x="20" y="1281.0" width="2040" height="623.0" fill="#f3f6f8" stroke="#e0e6ea"/>
+<text x="30" y="1303.0" font-size="13" font-weight="bold" fill="#37474f">③ 판별·촬영</text>
+<rect x="20" y="1904.0" width="2040" height="503.0" fill="#fbfcfd" stroke="#e0e6ea"/>
+<text x="30" y="1926.0" font-size="13" font-weight="bold" fill="#37474f">④ 처리·응답</text>
+<rect x="20" y="2407.0" width="2040" height="458.0" fill="#f3f6f8" stroke="#e0e6ea"/>
+<text x="30" y="2429.0" font-size="13" font-weight="bold" fill="#37474f">⑤ 끼어들기</text>
+<rect x="20" y="2865.0" width="2040" height="398.0" fill="#fbfcfd" stroke="#e0e6ea"/>
+<text x="30" y="2887.0" font-size="13" font-weight="bold" fill="#37474f">⑥ 후속·종료</text>
+<rect x="20" y="3263.0" width="2040" height="1145.0" fill="#f3f6f8" stroke="#e0e6ea"/>
+<text x="30" y="3285.0" font-size="13" font-weight="bold" fill="#37474f">⑦ 분기: Start Live AI</text>
+<line x1="255.0" y1="494" x2="255.0" y2="4408.0" stroke="#cfd8dc" stroke-dasharray="3 5"/>
+<rect x="130" y="454" width="250" height="40" rx="8" fill="#1565c0"/>
+<text x="255.0" y="479" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">안경(웨어러블)</text>
+<line x1="525.0" y1="494" x2="525.0" y2="4408.0" stroke="#cfd8dc" stroke-dasharray="3 5"/>
+<rect x="400" y="454" width="250" height="40" rx="8" fill="#2e7d32"/>
+<text x="525.0" y="479" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">폰: 세션·서버 전송</text>
+<line x1="795.0" y1="494" x2="795.0" y2="4408.0" stroke="#cfd8dc" stroke-dasharray="3 5"/>
+<rect x="670" y="454" width="250" height="40" rx="8" fill="#2e7d32"/>
+<text x="795.0" y="479" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">폰: 입력·ASR</text>
+<line x1="1065.0" y1="494" x2="1065.0" y2="4408.0" stroke="#cfd8dc" stroke-dasharray="3 5"/>
+<rect x="940" y="454" width="250" height="40" rx="8" fill="#2e7d32"/>
+<text x="1065.0" y="479" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">폰: 판별기</text>
+<line x1="1335.0" y1="494" x2="1335.0" y2="4408.0" stroke="#cfd8dc" stroke-dasharray="3 5"/>
+<rect x="1210" y="454" width="250" height="40" rx="8" fill="#ef6c00"/>
+<text x="1335.0" y="479" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">서버(Meta 클라우드)</text>
+<line x1="1605.0" y1="494" x2="1605.0" y2="4408.0" stroke="#cfd8dc" stroke-dasharray="3 5"/>
+<rect x="1480" y="454" width="250" height="40" rx="8" fill="#2e7d32"/>
+<text x="1605.0" y="479" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">폰: 응답·끼어들기</text>
+<rect x="1760" y="454" width="288" height="40" rx="8" fill="#546e7a"/>
+<text x="1904" y="479" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">시계·버퍼(켜진 구간)</text>
+<rect x="1760" y="717" width="30" height="531" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(1779.0,982.5) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">서버 오디오 보관</text>
+<rect x="1796" y="916" width="30" height="696" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(1815.0,1264.0) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">프리롤 버퍼</text>
+<rect x="1832" y="1314" width="30" height="1060" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(1851.0,1844.0) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">keep-alive 임대</text>
+<rect x="1868" y="2241" width="30" height="591" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(1887.0,2536.5) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">재생 유지</text>
+<rect x="1904" y="2898" width="30" height="148" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(1923.0,2972.0) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">후속 질문 창</text>
+<rect x="1940" y="2898" width="30" height="148" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(1959.0,2972.0) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">침묵 6초</text>
+<rect x="1976" y="916" width="30" height="2314" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(1995.0,2073.0) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">로깅 링버퍼</text>
+<rect x="2012" y="3540" width="30" height="835" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text transform="translate(2031.0,3957.5) rotate(-90)" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">Live AI 연결 감시</text>
+<polyline points="255.0,651.0 255.0,665.0 525.0,665.0 525.0,717.0" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a_inf)"/>
+<rect x="343.4" y="650.0" width="93.2" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="390.0" y="661.0" font-size="10.5" fill="#ef6c00" text-anchor="middle">스트림 세션 열기</text>
+<polyline points="525.0,850.0 525.0,864.0 795.0,864.0 795.0,916.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="632.1" y="849.0" width="55.9" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="660.0" y="860.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">검증 통과</text>
+<polyline points="255.0,1004.0 255.0,1048.0 795.0,1048.0 795.0,1034.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="491.1" y="1033.0" width="67.8" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="525.0" y="1044.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">Opus 프레임</text>
+<polyline points="795.0,1034.0 795.0,1100.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="788.6" y="1060.0" width="24.9" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="801.0" y="1071.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">PCM</text>
+<polyline points="795.0,1034.0 795.0,1062.0 525.0,1062.0 525.0,1100.0" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a_inf)"/>
+<rect x="624.0" y="1047.0" width="72.1" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="660.0" y="1058.0" font-size="10.5" fill="#ef6c00" text-anchor="middle">서버용(추정)</text>
+<polyline points="525.0,1233.0 525.0,1262.0 1335.0,1262.0 1335.0,1218.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="901.4" y="1247.0" width="57.3" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="930.0" y="1258.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">원본 Opus</text>
+<polyline points="795.0,1248.0 795.0,1314.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="920.0,1360.0 940.0,1360.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1065.0,1612.0 1065.0,1678.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1065.0,1871.0 1065.0,1885.0 255.0,1885.0 255.0,1811.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="632.1" y="1870.0" width="55.9" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="660.0" y="1881.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">촬영 요청</text>
+<polyline points="255.0,1811.0 255.0,1899.0 1065.0,1899.0 1065.0,1937.0" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a_inf)"/>
+<rect x="645.4" y="1884.0" width="29.1" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="660.0" y="1895.0" font-size="10.5" fill="#ef6c00" text-anchor="middle">사진</text>
+<polyline points="1065.0,1871.0 1065.0,1937.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1190.0,1983.0 1210.0,1983.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="940.0,1983.0 920.0,1983.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1065.0,2175.0 1065.0,2189.0 525.0,2189.0 525.0,2100.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="716.4" y="2174.0" width="157.2" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="795.0" y="2185.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">이미지 설명·범위 밖 대화이면</text>
+<polyline points="795.0,2070.0 795.0,2203.0 1605.0,2203.0 1605.0,2241.0" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a_inf)"/>
+<rect x="1163.3" y="2188.0" width="73.5" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1200.0" y="2199.0" font-size="10.5" fill="#ef6c00" text-anchor="middle">폰 TTS(추정)</text>
+<polyline points="525.0,2100.0 525.0,2217.0 1605.0,2217.0 1605.0,2241.0" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a_inf)"/>
+<rect x="1028.3" y="2202.0" width="73.5" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1065.0" y="2213.0" font-size="10.5" fill="#ef6c00" text-anchor="middle">폰 TTS(추정)</text>
+<polyline points="1335.0,2055.0 1335.0,2231.0 1605.0,2231.0 1605.0,2241.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="1418.1" y="2216.0" width="103.7" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1470.0" y="2227.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">오디오 또는 텍스트</text>
+<polyline points="1605.0,2374.0 1605.0,2388.0 255.0,2388.0 255.0,2374.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="896.8" y="2373.0" width="66.4" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="930.0" y="2384.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">재생 오디오</text>
+<polyline points="255.0,2374.0 255.0,2402.0 795.0,2402.0 795.0,2440.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="467.8" y="2387.0" width="114.3" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="525.0" y="2398.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">마이크는 계속 들어옴</text>
+<polyline points="795.0,2573.0 795.0,2617.0 1605.0,2617.0 1605.0,2603.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="1156.6" y="2602.0" width="86.8" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1200.0" y="2613.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">SpeechDetected</text>
+<polyline points="1605.0,2603.0 1605.0,2631.0 255.0,2631.0 255.0,2669.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="897.8" y="2616.0" width="64.3" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="930.0" y="2627.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">TtsControl</text>
+<polyline points="1605.0,2603.0 1605.0,2669.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1605.0,2832.0 1605.0,2898.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="1572.5" y="2858.0" width="77.0" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1611.0" y="2869.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">정상 종료되면</text>
+<polyline points="1605.0,3046.0 1605.0,3060.0 525.0,3060.0 525.0,3031.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="1031.8" y="3045.0" width="66.4" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1065.0" y="3056.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">말이 없으면</text>
+<polyline points="525.0,3031.0 525.0,3112.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<polyline points="1140.0,2175.0 1140.0,3296.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="1080.7" y="3271.0" width="118.5" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1140.0" y="3282.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">Start Live AI 의도면</text>
+<polyline points="1065.0,3474.0 1065.0,3488.0 525.0,3488.0 525.0,3540.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="753.7" y="3473.0" width="82.6" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="795.0" y="3484.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">지원 조건 통과</text>
+<polyline points="380.0,3586.0 400.0,3586.0" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a_inf)"/>
+<polyline points="525.0,3688.0 525.0,3777.0 1335.0,3777.0 1335.0,3829.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="896.8" y="3762.0" width="66.4" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="930.0" y="3773.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">영상 프레임</text>
+<polyline points="1335.0,3947.0 1335.0,3961.0 1605.0,3961.0 1605.0,4013.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="1455.4" y="3946.0" width="29.1" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1470.0" y="3957.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">응답</text>
+<polyline points="1605.0,4146.0 1605.0,4160.0 525.0,4160.0 525.0,4212.0" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="1013.1" y="4145.0" width="103.7" height="15" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1065.0" y="4156.0" font-size="10.5" fill="#2e7d32" text-anchor="middle">종료 조건에 걸리면</text>
+<rect x="130" y="518" width="250" height="133" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="139" y="525" width="199" height="20" rx="3" fill="#ffee58"/>
+<text x="142" y="540" font-size="12.5" font-weight="bold" fill="#212121">① 호출 — 안경이 먼저 알아들음</text>
+<text x="142" y="562" font-size="11.5" fill="#333">안경이 'Hey Meta'를 1차로</text>
+<text x="142" y="577" font-size="11.5" fill="#333">감지함(안경 안의 동작이라 앱에서는 안</text>
+<text x="142" y="592" font-size="11.5" fill="#333">보임, 추정). 감지되면 폰에 연결을</text>
+<text x="142" y="607" font-size="11.5" fill="#333">열고 소리를 보내기 시작함. 폰에는</text>
+<text x="142" y="622" font-size="11.5" fill="#333">상시 호출어 감지가 없음.</text>
+<text x="370" y="643" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E2] [E11]</text>
+<rect x="400" y="717" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="409" y="724" width="172" height="20" rx="3" fill="#ffee58"/>
+<text x="412" y="739" font-size="12.5" font-weight="bold" fill="#212121">② 폰이 호출어를 다시 확인</text>
+<text x="412" y="761" font-size="11.5" fill="#333">안경이 보낸 첫 소리를 폰의 작은 ASR이</text>
+<text x="412" y="776" font-size="11.5" fill="#333">다시 들어 호출어가 맞는지 확인함.</text>
+<text x="412" y="791" font-size="11.5" fill="#333">없으면 'Wake word not found'로</text>
+<text x="412" y="806" font-size="11.5" fill="#333">연결을 닫음. 확인 결과는 서버에도</text>
+<text x="412" y="821" font-size="11.5" fill="#333">알림.</text>
+<text x="640" y="842" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E2] [E11] [E27]</text>
+<rect x="130" y="916" width="250" height="88" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="139" y="923" width="139" height="20" rx="3" fill="#ffee58"/>
+<text x="142" y="938" font-size="12.5" font-weight="bold" fill="#212121">③ 소리를 폰으로 전송</text>
+<text x="142" y="960" font-size="11.5" fill="#333">안경 마이크 소리를 압축(Opus)해서</text>
+<text x="142" y="975" font-size="11.5" fill="#333">폰으로 계속 보냄.</text>
+<text x="370" y="996" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E14]</text>
+<rect x="670" y="916" width="250" height="118" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="679" y="923" width="126" height="20" rx="3" fill="#ffee58"/>
+<text x="682" y="938" font-size="12.5" font-weight="bold" fill="#212121">④ 폰이 소리로 복원</text>
+<text x="682" y="960" font-size="11.5" fill="#333">조각난 압축 데이터를 모아 소리(PCM)로</text>
+<text x="682" y="975" font-size="11.5" fill="#333">풀어 줌. 이후 ASR·VAD·판별이 모두 이</text>
+<text x="682" y="990" font-size="11.5" fill="#333">소리를 씀.</text>
+<text x="682" y="1005" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: C 도면</text>
+<text x="910" y="1026" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E14] [E29]</text>
+<rect x="400" y="1100" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="409" y="1107" width="172" height="20" rx="3" fill="#ffee58"/>
+<text x="412" y="1122" font-size="12.5" font-weight="bold" fill="#212121">⑤ 서버에도 원본 소리 복사</text>
+<text x="412" y="1144" font-size="11.5" fill="#333">서버 중심 세션에서는 원본 소리를</text>
+<text x="412" y="1159" font-size="11.5" fill="#333">서버에도 보냄. 호출어 확인이 끝나기</text>
+<text x="412" y="1174" font-size="11.5" fill="#333">전에는 잠시 쥐고 있다가, 통과하면</text>
+<text x="412" y="1189" font-size="11.5" fill="#333">한꺼번에 보냄.</text>
+<text x="412" y="1204" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: C 도면</text>
+<text x="640" y="1225" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E24] [E27] [E29]</text>
+<rect x="670" y="1100" width="250" height="148" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="679" y="1107" width="162" height="20" rx="3" fill="#ffee58"/>
+<text x="682" y="1122" font-size="12.5" font-weight="bold" fill="#212121">⑥ 말 시작 잡기 → 폰 ASR</text>
+<text x="682" y="1144" font-size="11.5" fill="#333">최근 소리를 계속 보관(프리롤)해 말</text>
+<text x="682" y="1159" font-size="11.5" fill="#333">첫머리가 잘리지 않게 함. VAD가 말</text>
+<text x="682" y="1174" font-size="11.5" fill="#333">시작을 잡으면 폰 ASR이 받아쓰기를</text>
+<text x="682" y="1189" font-size="11.5" fill="#333">시작함. 폰 ASR은 지원 언어이고</text>
+<text x="682" y="1204" font-size="11.5" fill="#333">리소스가 받아져 있을 때만 켜짐.</text>
+<text x="682" y="1219" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: C 도면</text>
+<text x="910" y="1240" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E3] [E19] [E29]</text>
+<rect x="1210" y="1100" width="250" height="118" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="1219" y="1107" width="184" height="20" rx="3" fill="#ffee58"/>
+<text x="1222" y="1122" font-size="12.5" font-weight="bold" fill="#212121">서버도 같은 소리로 받아쓰기</text>
+<text x="1222" y="1144" font-size="11.5" fill="#333">서버 ASR·서버 모델이 같은 소리로</text>
+<text x="1222" y="1159" font-size="11.5" fill="#333">병행함(추정). 폰과 서버 중 먼저 끝난</text>
+<text x="1222" y="1174" font-size="11.5" fill="#333">쪽 결과를 쓰는 것으로 보임(추정).</text>
+<text x="1222" y="1189" font-size="11.5" fill="#333">서버 내부는 앱에서 안 보임.</text>
+<text x="1450" y="1210" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E19] [E22] [E24]</text>
+<rect x="670" y="1314" width="250" height="238" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="679" y="1321" width="219" height="20" rx="3" fill="#ffee58"/>
+<text x="682" y="1336" font-size="12.5" font-weight="bold" fill="#212121">⑦ 받아쓴 글과 '말이 끝났나' 판단</text>
+<text x="682" y="1358" font-size="11.5" fill="#333">▸ ASR이 말하는 동안 글자를 계속</text>
+<text x="682" y="1373" font-size="11.5" fill="#333">   고쳐 적음(부분 전사). 후보 문장을</text>
+<text x="682" y="1388" font-size="11.5" fill="#333">   점수순으로 여러 개 받음(N-best).</text>
+<text x="682" y="1403" font-size="11.5" fill="#333">▸ 말이 끝난 것 같으면 '아마</text>
+<text x="682" y="1418" font-size="11.5" fill="#333">   끝'(투기적 끝점)을 먼저 알려, 폰이</text>
+<text x="682" y="1433" font-size="11.5" fill="#333">   미리 의도 분석을 시작함.</text>
+<text x="682" y="1448" font-size="11.5" fill="#333">▸ 더 기다려도 말이 없으면 '진짜</text>
+<text x="682" y="1463" font-size="11.5" fill="#333">   끝'(확정 끝점)으로 확정. 둘 사이의</text>
+<text x="682" y="1478" font-size="11.5" fill="#333">   기다리는 시간은 분석에서 못 찾음.</text>
+<text x="682" y="1493" font-size="11.5" fill="#333">▸ 끝 판단 기준은 언어마다 다르고</text>
+<text x="682" y="1508" font-size="11.5" fill="#333">   서버 설정으로 받음(서버에서</text>
+<text x="682" y="1523" font-size="11.5" fill="#333">   내려오는 값이라 앱에서 확인 불가).</text>
+<text x="910" y="1544" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E3] [E19]</text>
+<rect x="940" y="1314" width="250" height="298" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="949" y="1321" width="225" height="20" rx="3" fill="#ffee58"/>
+<text x="952" y="1336" font-size="12.5" font-weight="bold" fill="#212121">⑧ 판별기들이 '무슨 요청인지' 분류</text>
+<text x="952" y="1358" font-size="11.5" fill="#333">▸ RBC와 FLLM을 동시에 돌림. RBC는</text>
+<text x="952" y="1373" font-size="11.5" fill="#333">   정해진 말투를 규칙표로 바로 잡고,</text>
+<text x="952" y="1388" font-size="11.5" fill="#333">   FLLM은 폰 안 소형 LLM이 의도와</text>
+<text x="952" y="1403" font-size="11.5" fill="#333">   '사진이 필요한가'를 분류함.</text>
+<text x="952" y="1418" font-size="11.5" fill="#333">▸ NLU는 둘이 통화·메시지로 이미</text>
+<text x="952" y="1433" font-size="11.5" fill="#333">   잡았으면 건너뛰고, 아니면 돌려서</text>
+<text x="952" y="1448" font-size="11.5" fill="#333">   의도와 세부(이름·내용)를 뽑음.</text>
+<text x="952" y="1463" font-size="11.5" fill="#333">▸ PLLM(통화·메시지 전용)과</text>
+<text x="952" y="1478" font-size="11.5" fill="#333">   STITO(소리를 직접 받는 엔진,</text>
+<text x="952" y="1493" font-size="11.5" fill="#333">   추정)는 설정에 따라 FLLM 대신 주</text>
+<text x="952" y="1508" font-size="11.5" fill="#333">   판별기가 됨. 어느 모드인지는</text>
+<text x="952" y="1523" font-size="11.5" fill="#333">   서버에서 내려오는 값이라 앱에서</text>
+<text x="952" y="1538" font-size="11.5" fill="#333">   확인 불가.</text>
+<text x="952" y="1553" font-size="11.5" fill="#333">▸ 말하는 중간 글로도 미리 돌려</text>
+<text x="952" y="1568" font-size="11.5" fill="#333">   보고, 확정된 글이 오면 결과를 바꿈.</text>
+<text x="952" y="1583" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: B 도면</text>
+<text x="1180" y="1604" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E13] [E21] [E25] [E26]</text>
+<rect x="940" y="1678" width="250" height="193" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="949" y="1685" width="231" height="20" rx="3" fill="#ffee58"/>
+<text x="952" y="1700" font-size="12.5" font-weight="bold" fill="#212121">⑨ 사진이 필요한 질문인지 미리 판단</text>
+<text x="952" y="1722" font-size="11.5" fill="#333">▸ '지금 보이는 게 뭐야'처럼 보는</text>
+<text x="952" y="1737" font-size="11.5" fill="#333">   것에 대한 질문인지를 말이 끝나기</text>
+<text x="952" y="1752" font-size="11.5" fill="#333">   전의 부분 글로 미리 판단함.</text>
+<text x="952" y="1767" font-size="11.5" fill="#333">▸ 별도 시각 전용 모델이 아니라 ⑧의</text>
+<text x="952" y="1782" font-size="11.5" fill="#333">   판별기들이 함(온디바이스 NLU를 먼저</text>
+<text x="952" y="1797" font-size="11.5" fill="#333">   돌려 보는 등). 어느 모델이 낸</text>
+<text x="952" y="1812" font-size="11.5" fill="#333">   판단인지는 분석에서 못 찾음.</text>
+<text x="952" y="1827" font-size="11.5" fill="#333">▸ 맞으면 확정 전에 안경에 촬영을</text>
+<text x="952" y="1842" font-size="11.5" fill="#333">   요청함.</text>
+<text x="1180" y="1863" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E18] [E20] [E31]</text>
+<rect x="130" y="1678" width="250" height="133" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="139" y="1685" width="126" height="20" rx="3" fill="#ffee58"/>
+<text x="142" y="1700" font-size="12.5" font-weight="bold" fill="#212121">⑩ 안경이 사진 촬영</text>
+<text x="142" y="1722" font-size="11.5" fill="#333">사진을 찍어 폰으로 보냄. 사진은 '중간</text>
+<text x="142" y="1737" font-size="11.5" fill="#333">해상도'와 '고해상도' 두 방식이 있는</text>
+<text x="142" y="1752" font-size="11.5" fill="#333">것으로 보임. 실제 가로·세로 크기는</text>
+<text x="142" y="1767" font-size="11.5" fill="#333">서버 설정이거나 안경 쪽이라 앱에서</text>
+<text x="142" y="1782" font-size="11.5" fill="#333">확인 불가.</text>
+<text x="370" y="1803" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E5] [E18] [E31]</text>
+<rect x="940" y="1937" width="250" height="238" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="949" y="1944" width="152" height="20" rx="3" fill="#ffee58"/>
+<text x="952" y="1959" font-size="12.5" font-weight="bold" fill="#212121">⑪ 누가 처리할지 정하기</text>
+<text x="952" y="1981" font-size="11.5" fill="#333">▸ ⑧의 결과로 처리 담당을</text>
+<text x="952" y="1996" font-size="11.5" fill="#333">   고름(정확한 분기식은 분석에서 못</text>
+<text x="952" y="2011" font-size="11.5" fill="#333">   찾음).</text>
+<text x="952" y="2026" font-size="11.5" fill="#333">▸ 정해진 기능(볼륨 등) → 폰이 바로</text>
+<text x="952" y="2041" font-size="11.5" fill="#333">   실행(⑪-가).</text>
+<text x="952" y="2056" font-size="11.5" fill="#333">▸ 이미지 설명이나 범위 밖(OOD)</text>
+<text x="952" y="2071" font-size="11.5" fill="#333">   대화이고 오프라인이거나 온디바이스</text>
+<text x="952" y="2086" font-size="11.5" fill="#333">   전용일 때 → 폰 안의 큰 모델(⑪-나).</text>
+<text x="952" y="2101" font-size="11.5" fill="#333">▸ 그 밖에는 서버(⑫). 아무도 못</text>
+<text x="952" y="2116" font-size="11.5" fill="#333">   맞추면 범위 밖으로 보고 서버로</text>
+<text x="952" y="2131" font-size="11.5" fill="#333">   넘김.</text>
+<text x="952" y="2146" font-size="11.5" fill="#333">▸ 'Start Live AI'이면 ㉒로 감.</text>
+<text x="1180" y="2167" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E13] [E21]</text>
+<rect x="670" y="1937" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="679" y="1944" width="146" height="20" rx="3" fill="#ffee58"/>
+<text x="682" y="1959" font-size="12.5" font-weight="bold" fill="#212121">⑪-가 로컬 도구로 처리</text>
+<text x="682" y="1981" font-size="11.5" fill="#333">모델 없이 폰이 정해진 기능을 바로</text>
+<text x="682" y="1996" font-size="11.5" fill="#333">실행함. 예: 볼륨 올리기·내리기·확인.</text>
+<text x="682" y="2011" font-size="11.5" fill="#333">'지금 보이는 게 뭐야'에는 해당하지</text>
+<text x="682" y="2026" font-size="11.5" fill="#333">않을 것으로 추정. 답 문구는 폰 TTS로</text>
+<text x="682" y="2041" font-size="11.5" fill="#333">읽는 것으로 보임(추정).</text>
+<text x="910" y="2062" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E10] [E21]</text>
+<rect x="400" y="1937" width="250" height="163" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="409" y="1944" width="186" height="20" rx="3" fill="#ffee58"/>
+<text x="412" y="1959" font-size="12.5" font-weight="bold" fill="#212121">⑪-나 폰 안의 큰 모델로 처리</text>
+<text x="412" y="1981" font-size="11.5" fill="#333">폰 안의 큰 모델이 답을 직접 만듦.</text>
+<text x="412" y="1996" font-size="11.5" fill="#333">찍은 사진을 설명하거나(Omni VLM)</text>
+<text x="412" y="2011" font-size="11.5" fill="#333">범위 밖 대화에 답함(온디바이스 챗봇).</text>
+<text x="412" y="2026" font-size="11.5" fill="#333">네트워크 상태와 '온디바이스 전용'</text>
+<text x="412" y="2041" font-size="11.5" fill="#333">설정에 따라 고름. 모델 파일은 APK에</text>
+<text x="412" y="2056" font-size="11.5" fill="#333">없고 설치 후 받는 구조로 보여, 이</text>
+<text x="412" y="2071" font-size="11.5" fill="#333">폰에 있는지는 확인 못함.</text>
+<text x="640" y="2092" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E15] [E16]</text>
+<rect x="1210" y="1937" width="250" height="118" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="1219" y="1944" width="126" height="20" rx="3" fill="#ffee58"/>
+<text x="1222" y="1959" font-size="12.5" font-weight="bold" fill="#212121">⑫ 서버가 답 만들기</text>
+<text x="1222" y="1981" font-size="11.5" fill="#333">서버 모델이 사진·소리를 보고</text>
+<text x="1222" y="1996" font-size="11.5" fill="#333">답(텍스트 또는 음성)을 만듦. 폰이 못</text>
+<text x="1222" y="2011" font-size="11.5" fill="#333">하거나 실패하면 서버가 이어받음. 서버</text>
+<text x="1222" y="2026" font-size="11.5" fill="#333">내부는 앱에서 안 보임.</text>
+<text x="1450" y="2047" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E7] [E8] [E24]</text>
+<rect x="1480" y="2241" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="1489" y="2248" width="126" height="20" rx="3" fill="#ffee58"/>
+<text x="1492" y="2263" font-size="12.5" font-weight="bold" fill="#212121">⑬ 답을 소리로 준비</text>
+<text x="1492" y="2285" font-size="11.5" fill="#333">서버가 보낸 음성(Opus)을 그대로</text>
+<text x="1492" y="2300" font-size="11.5" fill="#333">쓰거나, 텍스트를 폰</text>
+<text x="1492" y="2315" font-size="11.5" fill="#333">TTS(NGTTS·Kotoba)로 합성함. 어느</text>
+<text x="1492" y="2330" font-size="11.5" fill="#333">쪽인지는 서버에서 내려오는 값이라</text>
+<text x="1492" y="2345" font-size="11.5" fill="#333">앱에서 확인 불가.</text>
+<text x="1720" y="2366" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E9]</text>
+<rect x="130" y="2241" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="139" y="2248" width="106" height="20" rx="3" fill="#ffee58"/>
+<text x="142" y="2263" font-size="12.5" font-weight="bold" fill="#212121">⑭ 안경에서 재생</text>
+<text x="142" y="2285" font-size="11.5" fill="#333">폰이 보낸 음성을 안경 스피커로</text>
+<text x="142" y="2300" font-size="11.5" fill="#333">재생함. 처리·재생 중에는 안경이</text>
+<text x="142" y="2315" font-size="11.5" fill="#333">세션을 닫지 않도록 폰이 '유지'</text>
+<text x="142" y="2330" font-size="11.5" fill="#333">신호(keep-alive)를 보냄.</text>
+<text x="142" y="2345" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: D 도면</text>
+<text x="370" y="2366" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E9] [E30]</text>
+<rect x="670" y="2440" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="679" y="2447" width="232" height="20" rx="3" fill="#ffee58"/>
+<text x="682" y="2462" font-size="12.5" font-weight="bold" fill="#212121">⑮ AI가 말하는 중에도 마이크는 계속</text>
+<text x="682" y="2484" font-size="11.5" fill="#333">재생 중에도 마이크 소리가 계속</text>
+<text x="682" y="2499" font-size="11.5" fill="#333">들어오고, 끼어들기 감지기가 사용자</text>
+<text x="682" y="2514" font-size="11.5" fill="#333">말소리를 찾음. 확신이 낮으면 ASR로 한</text>
+<text x="682" y="2529" font-size="11.5" fill="#333">번 더 확인함.</text>
+<text x="682" y="2544" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: C 도면</text>
+<text x="910" y="2565" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E28] [E29]</text>
+<rect x="1480" y="2440" width="250" height="163" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="1489" y="2447" width="219" height="20" rx="3" fill="#ffee58"/>
+<text x="1492" y="2462" font-size="12.5" font-weight="bold" fill="#212121">⑯ 끼어들기 허용 확인 → 재생 중지</text>
+<text x="1492" y="2484" font-size="11.5" fill="#333">일부 턴은 호출어로 시작해야만 끼어들</text>
+<text x="1492" y="2499" font-size="11.5" fill="#333">수 있음(나머지 턴 규칙은 분석에서 못</text>
+<text x="1492" y="2514" font-size="11.5" fill="#333">찾음). 통과하면 'TtsControl'로</text>
+<text x="1492" y="2529" font-size="11.5" fill="#333">재생을 끊고 새 턴을 엶. 서버가 말하는</text>
+<text x="1492" y="2544" font-size="11.5" fill="#333">턴은 다른 입구(StartOfUserSpeech)로</text>
+<text x="1492" y="2559" font-size="11.5" fill="#333">들어옴.</text>
+<text x="1492" y="2574" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: C 도면</text>
+<text x="1720" y="2595" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E28]</text>
+<rect x="130" y="2669" width="250" height="88" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="139" y="2676" width="107" height="20" rx="3" fill="#ffee58"/>
+<text x="142" y="2691" font-size="12.5" font-weight="bold" fill="#212121">⑰ 안경: 말 멈춤</text>
+<text x="142" y="2713" font-size="11.5" fill="#333">TtsControl을 받으면 재생을 멈춤(안경</text>
+<text x="142" y="2728" font-size="11.5" fill="#333">쪽 동작은 추정).</text>
+<text x="370" y="2749" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E28]</text>
+<rect x="1480" y="2669" width="250" height="163" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="1489" y="2676" width="168" height="20" rx="3" fill="#ffee58"/>
+<text x="1492" y="2691" font-size="12.5" font-weight="bold" fill="#212121">⑱ 새 턴: 진짜 말 vs 오탐</text>
+<text x="1492" y="2713" font-size="11.5" fill="#333">진짜 말하면 ASR부터 정상 처리. 말</text>
+<text x="1492" y="2728" font-size="11.5" fill="#333">없이 조용하면 '오탐'으로 닫고 연속</text>
+<text x="1492" y="2743" font-size="11.5" fill="#333">횟수를 셈. 연속되면 세션 종료(기준</text>
+<text x="1492" y="2758" font-size="11.5" fill="#333">횟수는 분석에서 못 찾음). 끊긴 답을</text>
+<text x="1492" y="2773" font-size="11.5" fill="#333">이어 재생하는 길이 있는지도 분석에서</text>
+<text x="1492" y="2788" font-size="11.5" fill="#333">못 찾음.</text>
+<text x="1492" y="2803" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: C 도면</text>
+<text x="1720" y="2824" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E28] [E30]</text>
+<rect x="1480" y="2898" width="250" height="148" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="1489" y="2905" width="100" height="20" rx="3" fill="#ffee58"/>
+<text x="1492" y="2920" font-size="12.5" font-weight="bold" fill="#212121">⑲ 후속 질문 창</text>
+<text x="1492" y="2942" font-size="11.5" fill="#333">답이 끝나면 폰이 '후속 질문 창'을</text>
+<text x="1492" y="2957" font-size="11.5" fill="#333">요청하고, 그동안 안경이 세션을 쥠. 새</text>
+<text x="1492" y="2972" font-size="11.5" fill="#333">말이 오면 창은 취소됨. 길이는</text>
+<text x="1492" y="2987" font-size="11.5" fill="#333">서버에서 내려오는 값이라 앱에서 확인</text>
+<text x="1492" y="3002" font-size="11.5" fill="#333">불가.</text>
+<text x="1492" y="3017" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: D 도면</text>
+<text x="1720" y="3038" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="400" y="2898" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="409" y="2905" width="113" height="20" rx="3" fill="#ffee58"/>
+<text x="412" y="2920" font-size="12.5" font-weight="bold" fill="#212121">⑳ 폰 침묵 타이머</text>
+<text x="412" y="2942" font-size="11.5" fill="#333">말·동작이 없으면 6000(ms로 보면 6초)</text>
+<text x="412" y="2957" font-size="11.5" fill="#333">뒤 '침묵'으로 세션을 끝냄. 설정이 이</text>
+<text x="412" y="2972" font-size="11.5" fill="#333">값을 덮어쓰는지, 끼어들기 직후에도</text>
+<text x="412" y="2987" font-size="11.5" fill="#333">같은지는 분석에서 못 찾음.</text>
+<text x="412" y="3002" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: D 도면</text>
+<text x="640" y="3023" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="400" y="3112" width="250" height="118" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="409" y="3119" width="87" height="20" rx="3" fill="#ffee58"/>
+<text x="412" y="3134" font-size="12.5" font-weight="bold" fill="#212121">㉑ 세션 종료</text>
+<text x="412" y="3156" font-size="11.5" fill="#333">종료 사유(시간 초과, 침묵, 연속 오탐</text>
+<text x="412" y="3171" font-size="11.5" fill="#333">등)를 기록하고 세션을 정리함. 오디오</text>
+<text x="412" y="3186" font-size="11.5" fill="#333">로그는 동의 조건을 통과했을 때만</text>
+<text x="412" y="3201" font-size="11.5" fill="#333">업로드함.</text>
+<text x="640" y="3222" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E14] [E30]</text>
+<rect x="940" y="3296" width="250" height="178" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="949" y="3303" width="142" height="20" rx="3" fill="#ffee58"/>
+<text x="952" y="3318" font-size="12.5" font-weight="bold" fill="#212121">㉒ Live AI 시작 판단</text>
+<text x="952" y="3340" font-size="11.5" fill="#333">▸ 'Start Live AI'는 ⑧에서 전용</text>
+<text x="952" y="3355" font-size="11.5" fill="#333">   의도로 분류됨. 안경 버튼이나 앱</text>
+<text x="952" y="3370" font-size="11.5" fill="#333">   화면 버튼으로도 시작할 수 있음.</text>
+<text x="952" y="3385" font-size="11.5" fill="#333">▸ 시작 전에 지원 조건을 확인함:</text>
+<text x="952" y="3400" font-size="11.5" fill="#333">   지역, 자격, 언어(이 빌드는 영어),</text>
+<text x="952" y="3415" font-size="11.5" fill="#333">   기기. 하나라도 안 맞으면 시작하지</text>
+<text x="952" y="3430" font-size="11.5" fill="#333">   않음. 지역 목록은 서버 설정이라</text>
+<text x="952" y="3445" font-size="11.5" fill="#333">   앱에서 확인 불가.</text>
+<text x="1180" y="3466" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E12] [E17]</text>
+<rect x="400" y="3540" width="250" height="148" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="409" y="3547" width="175" height="20" rx="3" fill="#ffee58"/>
+<text x="412" y="3562" font-size="12.5" font-weight="bold" fill="#212121">㉓ Live AI 전용 세션 열기</text>
+<text x="412" y="3584" font-size="11.5" fill="#333">일반 호출과 다른 별도 세션임. 마이크</text>
+<text x="412" y="3599" font-size="11.5" fill="#333">스트림이 필요하고, 서버 연결(RP)에</text>
+<text x="412" y="3614" font-size="11.5" fill="#333">Live AI용 연결을 붙여 영상을 계속</text>
+<text x="412" y="3629" font-size="11.5" fill="#333">보냄. 연결이 멈췄는지 지켜보는</text>
+<text x="412" y="3644" font-size="11.5" fill="#333">타이머가 있음(값은 서버에서 내려오는</text>
+<text x="412" y="3659" font-size="11.5" fill="#333">값이라 앱에서 확인 불가).</text>
+<text x="640" y="3680" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E6] [E12] [E30]</text>
+<rect x="130" y="3540" width="250" height="223" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="139" y="3547" width="218" height="20" rx="3" fill="#ffee58"/>
+<text x="142" y="3562" font-size="12.5" font-weight="bold" fill="#212121">㉔ 안경: 카메라·마이크 계속 사용</text>
+<text x="142" y="3584" font-size="11.5" fill="#333">▸ 세션 내내 카메라와 마이크를 씀.</text>
+<text x="142" y="3599" font-size="11.5" fill="#333">   영상은 Wi-Fi Direct 등으로 폰에</text>
+<text x="142" y="3614" font-size="11.5" fill="#333">   보냄(추정).</text>
+<text x="142" y="3629" font-size="11.5" fill="#333">▸ 영상</text>
+<text x="142" y="3644" font-size="11.5" fill="#333">   형식(가로·세로·프레임레이트·비트레</text>
+<text x="142" y="3659" font-size="11.5" fill="#333">   이트)은 폰이 안경에 지정함.</text>
+<text x="142" y="3674" font-size="11.5" fill="#333">   기본값과 품질 단계표는 서버에서</text>
+<text x="142" y="3689" font-size="11.5" fill="#333">   내려오는 값이라 앱에서 확인 불가.</text>
+<text x="142" y="3704" font-size="11.5" fill="#333">▸ 사용자가 말을 시작하면 영상</text>
+<text x="142" y="3719" font-size="11.5" fill="#333">   품질을 올리는 상수(720·960)가</text>
+<text x="142" y="3734" font-size="11.5" fill="#333">   있음(조건은 추정).</text>
+<text x="370" y="3755" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E12] [E31]</text>
+<rect x="1210" y="3829" width="250" height="118" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="1219" y="3836" width="172" height="20" rx="3" fill="#ffee58"/>
+<text x="1222" y="3851" font-size="12.5" font-weight="bold" fill="#212121">㉕ 서버: 영상·소리로 응답</text>
+<text x="1222" y="3873" font-size="11.5" fill="#333">서버가 영상 프레임과 소리를 함께 보고</text>
+<text x="1222" y="3888" font-size="11.5" fill="#333">답함(추정). 서버가 폰에 직접 동작을</text>
+<text x="1222" y="3903" font-size="11.5" fill="#333">지시하는 길도 있음. 서버 내부는</text>
+<text x="1222" y="3918" font-size="11.5" fill="#333">앱에서 안 보임.</text>
+<text x="1450" y="3939" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E6] [E7] [E12]</text>
+<rect x="1480" y="4013" width="250" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="1489" y="4020" width="87" height="20" rx="3" fill="#ffee58"/>
+<text x="1492" y="4035" font-size="12.5" font-weight="bold" fill="#212121">㉖ 응답 재생</text>
+<text x="1492" y="4057" font-size="11.5" fill="#333">응답이 오면 ⑬·⑭처럼 안경에서 재생함.</text>
+<text x="1492" y="4072" font-size="11.5" fill="#333">재생 뒤 세션을 끝내는 경로가 있으나</text>
+<text x="1492" y="4087" font-size="11.5" fill="#333">조건은 분석에서 못 찾음. Live AI 중</text>
+<text x="1492" y="4102" font-size="11.5" fill="#333">끼어들기·침묵 규칙이 일반 호출과</text>
+<text x="1492" y="4117" font-size="11.5" fill="#333">같은지도 분석에서 못 찾음.</text>
+<text x="1720" y="4138" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E9] [E12] [E28]</text>
+<rect x="400" y="4212" width="250" height="163" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<rect x="409" y="4219" width="113" height="20" rx="3" fill="#ffee58"/>
+<text x="412" y="4234" font-size="12.5" font-weight="bold" fill="#212121">㉗ 일시정지·종료</text>
+<text x="412" y="4256" font-size="11.5" fill="#333">터치패드 탭으로 일시정지·재개. 종료:</text>
+<text x="412" y="4271" font-size="11.5" fill="#333">'Stop Live AI' 말, 다른 세션 시작,</text>
+<text x="412" y="4286" font-size="11.5" fill="#333">배터리 부족·과열, 서버 사유(복구 불가</text>
+<text x="412" y="4301" font-size="11.5" fill="#333">오류·응답 정체 등), 연결 정체. 시간</text>
+<text x="412" y="4316" font-size="11.5" fill="#333">값은 서버에서 내려오는 값이라 앱에서</text>
+<text x="412" y="4331" font-size="11.5" fill="#333">확인 불가.</text>
+<text x="412" y="4346" font-size="11.5" font-weight="bold" fill="#00695c">▶ 자세히: D 도면</text>
+<text x="640" y="4367" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E12] [E30]</text>
+<rect x="30" y="4415" width="250" height="110" rx="8" fill="#ffffff" stroke="#9e9e9e"/>
+<text x="42" y="4435" font-size="13" font-weight="bold">범례</text>
+<rect x="42" y="4445" width="34" height="16" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="86" y="4457" font-size="11.5" fill="#333">코드·문자열에서 존재를 직접 확인</text>
+<rect x="42" y="4469" width="34" height="16" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="86" y="4481" font-size="11.5" fill="#333">이름·구조에서 추정 / 안경 쪽</text>
+<rect x="42" y="4493" width="34" height="16" rx="4" fill="#eeeeee" stroke="#757575" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="86" y="4505" font-size="11.5" fill="#333">미확인</text>
+<text x="310" y="4429" font-size="11.5" fill="#b71c1c">※ 정적 분석 결과이며 안경을 연결한 실제 호출은 관찰하지 않았습니다. 안경 쪽 동작과 서버 내부는 앱 코드에 없어 추정으로 표시했고, 각 단계의 근거는 [E#]로 evidence.md에 있습니다.</text>
+<text x="310" y="4451" font-size="11.5" fill="#b71c1c">※ 오른쪽 '시계·버퍼' 막대는 해당 장치가 켜져 있는 구간이 흐름의 어디쯤인지 보여 주는 것이며 실제 길이가 아닙니다. 값의 출처는 아래에 구분해 적었습니다.</text>
+<text x="310" y="4479" font-size="12" font-weight="bold" fill="#37474f">시계·버퍼 막대 설명</text>
+<text x="310" y="4497" font-size="11.5" fill="#37474f">서버 오디오 보관: 웨이크워드 승인 전까지 보관하고 승인되면 몰아서 전송. 한도는 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="310" y="4513" font-size="11.5" fill="#37474f">프리롤 버퍼: 최근 오디오를 계속 보관해 두었다가 말 시작이 잡히면 ASR 앞에 붙임. 길이는 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="310" y="4529" font-size="11.5" fill="#37474f">keep-alive 임대: 폰 처리 중 안경이 턴을 닫지 않게 붙잡음. 최대 시간은 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="310" y="4545" font-size="11.5" fill="#37474f">재생 유지: TTS가 재생되는 동안 세션을 유지. 사용 여부·상한·임대 시간은 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="310" y="4561" font-size="11.5" fill="#37474f">후속 질문 창: 안경이 세션을 쥠. 길이는 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="310" y="4577" font-size="11.5" fill="#37474f">침묵 타이머: 코드 상수 6000(ms로 보면 6초). 설정이 덮어쓰는지는 분석에서 못 찾음.</text>
+<text x="310" y="4593" font-size="11.5" fill="#37474f">로깅 링버퍼: 타임스탬프 링버퍼에 오디오를 보관하다가 동의 조건을 통과하면 업로드. 상한은 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="310" y="4609" font-size="11.5" fill="#37474f">Live AI 연결 감시: 연결이 멈췄는지 지켜보는 타이머. 정체 판단 기준·재시도 간격·유예 시간·응답 대기 시간은 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+</svg>

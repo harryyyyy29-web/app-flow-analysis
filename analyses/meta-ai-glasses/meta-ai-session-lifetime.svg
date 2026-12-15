@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2020" height="1331" viewBox="0 0 2020 1331" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<defs><marker id="a_obs" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker><marker id="a_inf" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#ef6c00"/></marker><marker id="a_unk" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#757575"/></marker><marker id="a_user" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#1565c0"/></marker><marker id="a_note" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#f9a825"/></marker></defs>
+<rect width="2020" height="1331" fill="#ffffff"/>
+<text x="30" y="30" font-size="20" font-weight="bold" fill="#212121">Meta AI 앱: 세션 유지·종료·타임아웃 조건</text>
+<text x="30" y="52" font-size="12" fill="#555">com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 이 도면은 R4에서 신규(R5에서 ⑬ 추가·②③ 수정) · 시간 값은 대부분 서버에서 내려오는 값이라 앱에서 확인 불가</text>
+<rect x="1010" y="14" width="30" height="16" rx="3" fill="#ffee58" stroke="#f9a825"/>
+<text x="1048" y="27" font-size="11.5" fill="#333">형광펜 진한 노랑: 이번 수정 R10 (2026-12-15)</text>
+<rect x="1340" y="14" width="30" height="16" rx="3" fill="#fff9c4" stroke="#f9a825"/>
+<text x="1378" y="27" font-size="11.5" fill="#333">연한 노랑: 직전 수정 R9</text>
+<rect x="20" y="80" width="660" height="698" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="32" y="102" font-size="13" font-weight="bold" fill="#546e7a">폰이 직접 거는 시계 (폰 안)</text>
+<rect x="690" y="80" width="660" height="698" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="702" y="102" font-size="13" font-weight="bold" fill="#546e7a">안경이 세션을 쥐는 구간 (폰은 keep-alive·후속 질문 창만 요청)</text>
+<rect x="1360" y="80" width="640" height="698" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1372" y="102" font-size="13" font-weight="bold" fill="#546e7a">그 밖의 중단·종료 조건</text>
+<polyline points="710,196 700,196 700,513 710,513" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="637" y="178" width="125" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="700" y="188" font-size="10.5" text-anchor="middle" fill="#2e7d32">재생이 끝나면 창 시작</text>
+<polyline points="1010,433 1010,455" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#a_obs)"/>
+<rect x="928" y="436" width="164" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="1010" y="447" font-size="10.5" text-anchor="middle" fill="#2e7d32">임대가 갱신 중이면 창은 대기</text>
+<polyline points="1010,648 1010,670" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a_inf)"/>
+<rect x="975" y="651" width="69" height="15" fill="#ffffff" opacity="0.92"/>
+<text x="1010" y="662" font-size="10.5" text-anchor="middle" fill="#ef6c00">창이 끝나면</text>
+<rect x="40" y="130" width="600" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="52" y="152" font-size="13" font-weight="bold" fill="#212121">① 침묵 타이머 (AipcSilenceDetectionActionPlan)</text>
+<text x="52" y="172" font-size="11.5" fill="#333">사용자가 말을 안 하면 폰이 거는 타이머. 함수 안에 6000(ms로 보면 6초) 상수가 타이머 인자로</text>
+<text x="52" y="187" font-size="11.5" fill="#333">저장됨. 이 값을 설정이 덮어쓰는 코드는 앞부분에서 분석에서 못 찾음.</text>
+<text x="52" y="202" font-size="11.5" fill="#333">타이머가 끝나면(onSilenceTimeout) IN:SILENCE 턴을 주입하고, 그 턴은 말·동작 없이 "silent</text>
+<text x="52" y="217" font-size="11.5" fill="#333">termination"으로 끝남.</text>
+<text x="52" y="232" font-size="11.5" fill="#333">도중에 ASR 결과, 새 청취 시작, SpeechDetected, 손글씨가 오면 타이머를 취소함.</text>
+<text x="630" y="255" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="40" y="285" width="600" height="118" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="52" y="307" font-size="13" font-weight="bold" fill="#212121">② ASR 응답 타임아웃</text>
+<text x="52" y="327" font-size="11.5" fill="#333">ASR 디코드 중 "asr timeout {}, cancelling", "asr finalize timeout {}, cancelling"으로 취소.</text>
+<text x="52" y="342" font-size="11.5" fill="#333">서버 ASR은 "sgserver ASR timed out after {}".</text>
+<text x="52" y="357" font-size="11.5" fill="#333">제한 시간은 코드 상수가 아님: Asr.cpp의 타임아웃 경로에 ms 리터럴이 없어 호출자가 넘기는</text>
+<text x="52" y="372" font-size="11.5" fill="#333">값으로 읽힘. 어느 설정 키에서 오는지는 분석에서 못 찾음.</text>
+<text x="630" y="395" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="40" y="425" width="600" height="163" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="52" y="447" font-size="13" font-weight="bold" fill="#212121">③ 끼어들기 대기와 연속 오탐</text>
+<text x="52" y="467" font-size="11.5" fill="#333">VAD 확인 대기(waitForVadBargeInDetection)는 시간이 지나면 '아님'으로 처리. 대기 시간 값은</text>
+<text x="52" y="482" font-size="11.5" fill="#333">분석에서 못 찾음. VAD 확률 임계값은 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="52" y="497" font-size="11.5" fill="#333">끊은 뒤 무음이 이어져 오탐이 연속되면 "Cancelling session due to consecutive silence false</text>
+<text x="52" y="512" font-size="11.5" fill="#333">barge-ins"로 세션 종료.</text>
+<text x="52" y="527" font-size="11.5" fill="#333">횟수는 SubInteractionManager가 세고("consecutive count: {}"), 세션을 멈추는 함수는 개수를</text>
+<text x="52" y="542" font-size="11.5" fill="#333">비교하지 않고 받은 이벤트의 플래그만 보는 것으로 읽힘(추정). 종료 사유는</text>
+<text x="52" y="557" font-size="11.5" fill="#333">CONSECUTIVE_FALSE_BARGE_IN으로 따로 있음(⑬). 기준 횟수를 비교하는 코드는 분석에서 못 찾음.</text>
+<text x="630" y="580" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E28] [E30]</text>
+<rect x="710" y="130" width="600" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="722" y="152" font-size="13" font-weight="bold" fill="#212121">④ 재생 유지 (playback hold)</text>
+<text x="722" y="172" font-size="11.5" fill="#333">TTS가 재생되는 동안 세션을 유지하는 장치. 시작·종료·교체를 번호로 기록하고 상한(cap)에 닿으면</text>
+<text x="722" y="187" font-size="11.5" fill="#333">종료(PlaybackHoldCapReached). TTS가 완료 신호 없이 멈추면 "TtsController idle without a</text>
+<text x="722" y="202" font-size="11.5" fill="#333">completion"으로 해제.</text>
+<text x="722" y="217" font-size="11.5" fill="#333">사용 여부·상한·임대 시간은 MC wearables_ai_connectivity.playback_hold_enabled / max_seconds</text>
+<text x="722" y="232" font-size="11.5" fill="#333">/ lease_seconds. 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="1300" y="255" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="710" y="285" width="600" height="148" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="722" y="307" font-size="13" font-weight="bold" fill="#212121">⑤ keep-alive 임대 (KeepWearableAirSessionAlive)</text>
+<text x="722" y="327" font-size="11.5" fill="#333">폰이 안경에 "이 사유로 이 시간 동안 세션 유지"를 발행(publishKeepAlive: reason, timeout,</text>
+<text x="722" y="342" font-size="11.5" fill="#333">replacesDeadline). 임대(WearableKeepAliveLease)는 최대 시간이 지나면 "timed out", 갱신("is</text>
+<text x="722" y="357" font-size="11.5" fill="#333">renewing") 또는 해제("released")됨. 중계 쪽(WearableKeepAliveFloor)은 더 긴 값으로 끌어올림.</text>
+<text x="722" y="372" font-size="11.5" fill="#333">폰 온디바이스 추론이 오래 걸리면 "sending pre-TTS keepalive"로 턴을 붙잡음. 수단이 없으면</text>
+<text x="722" y="387" font-size="11.5" fill="#333">"the frame may close the turn before the answer" 경고. 첫 전송 지연은 MC</text>
+<text x="722" y="402" font-size="11.5" fill="#333">frame_keep_alive_first_delay — 서버에서 내려오는 값이라 앱에서 확인 불가.</text>
+<text x="1300" y="425" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="710" y="455" width="600" height="193" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="722" y="477" font-size="13" font-weight="bold" fill="#212121">⑥ 후속 질문 창 (maybeSendFollowUpWindow)</text>
+<text x="722" y="497" font-size="11.5" fill="#333">응답이 끝난 뒤 폰이 후속 질문 창을 요청하면 그 시간 동안 안경이 세션을 쥐고 폰은 자체</text>
+<text x="722" y="512" font-size="11.5" fill="#333">keep-alive를 보내지 않음("the glasses hold the session for {}; no keep-alive of its own</text>
+<text x="722" y="527" font-size="11.5" fill="#333">until new activity").</text>
+<text x="722" y="542" font-size="11.5" fill="#333">창을 바로 못 여는 조건: Live AI 세션, 재생 중, 재생 유지 활성, 안경이 응답 중, 로컬 작업이</text>
+<text x="722" y="557" font-size="11.5" fill="#333">마이크 점유, keep-alive 임대 갱신 중. 이때는 "waits for the glasses to stop responding" 후</text>
+<text x="722" y="572" font-size="11.5" fill="#333">다시 시작(restartFollowUpWindow), 새 활동이 오면 취소(dropFollowUpWindow).</text>
+<text x="722" y="587" font-size="11.5" fill="#333">창 길이는 configuredFollowUpWindow, MC wearables_proactive_events.ima_follow_up_window_ms</text>
+<text x="722" y="602" font-size="11.5" fill="#333">/ ica_follow_up_window_ms. 서버에서 내려오는 값이라 앱에서 확인 불가. 이 키가 일반 후속</text>
+<text x="722" y="617" font-size="11.5" fill="#333">질문용인지 선제 알림용인지는 이름만으로 구분 못 함.</text>
+<text x="1300" y="640" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="710" y="670" width="600" height="88" rx="8" fill="#eeeeee" stroke="#757575" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="722" y="692" font-size="13" font-weight="bold" fill="#212121">⑦ 안경 쪽 최종 종료 시계</text>
+<text x="722" y="712" font-size="11.5" fill="#333">후속 질문 창이 끝나면 안경이 세션을 닫는 것으로 보이지만(추정) 그 시계와 값은 안경 펌웨어에</text>
+<text x="722" y="727" font-size="11.5" fill="#333">있어 이 앱에서 확인 불가. 앱에는 "the glasses hold the session for {}" 문구만 있음.</text>
+<text x="1300" y="750" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="1380" y="130" width="600" height="118" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1392" y="152" font-size="13" font-weight="bold" fill="#212121">⑧ 말로 중단</text>
+<text x="1392" y="172" font-size="11.5" fill="#333">IN:STOP, IN:CANCEL, IN:STOP_SESSION, IN:STOP_LIVE_AI 등 정지·취소 의도가 있고, 미디어 재생</text>
+<text x="1392" y="187" font-size="11.5" fill="#333">중 IN:STOP은 따로 처리("IN:STOP received while media is playing").</text>
+<text x="1392" y="202" font-size="11.5" fill="#333">끼어들기 게이트는 단독 정지어를 웨이크워드 없이 통과시키고("final result is a bare stop</text>
+<text x="1392" y="217" font-size="11.5" fill="#333">keyword"), MKW_BARGE_IN 출처 정지 의도는 Cancel로 처리.</text>
+<text x="1970" y="240" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E28] [E30]</text>
+<rect x="1380" y="270" width="600" height="133" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1392" y="292" font-size="13" font-weight="bold" fill="#212121">⑨ 다른 턴·기기가 가져감</text>
+<text x="1392" y="312" font-size="11.5" fill="#333">안경이 턴을 멈추면 중재기가 그 턴을 폐기("the frame stopped it"). 다른 턴이 응답 오디오</text>
+<text x="1392" y="327" font-size="11.5" fill="#333">소유권을 가지면 이쪽은 양보("Another active turn kept ownership…yielding its response</text>
+<text x="1392" y="342" font-size="11.5" fill="#333">audio").</text>
+<text x="1392" y="357" font-size="11.5" fill="#333">확정 결과가 나오면 투기적 PLLM·폰 ASR 턴을 폐기(superseded). 파트너 결과 TTS는 재생 중인</text>
+<text x="1392" y="372" font-size="11.5" fill="#333">TTS를 선점("Preempting in-flight TTS stream…").</text>
+<text x="1970" y="395" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="1380" y="425" width="600" height="103" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1392" y="447" font-size="13" font-weight="bold" fill="#212121">⑩ 통화·세션 우선순위</text>
+<text x="1392" y="467" font-size="11.5" fill="#333">Live AI(RTC) 세션 시작은 통화가 슬롯을 쥐고 있거나 다른 세션이 우선이면 거부("Phone call</text>
+<text x="1392" y="482" font-size="11.5" fill="#333">holds the call slot.", "LST/Mnemo session has priority." 등; 방향은 일부만 확인).</text>
+<text x="1392" y="497" font-size="11.5" fill="#333">수신 통화 안내는 터치패드 탭이나 'cancel' 발화로 수락·거절·해제.</text>
+<text x="1970" y="520" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E24] [E30]</text>
+<rect x="1380" y="550" width="600" height="148" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="1392" y="572" font-size="13" font-weight="bold" fill="#212121">⑪ 연결 끊김·배터리</text>
+<text x="1392" y="592" font-size="11.5" fill="#333">Live AI 연결 정체 감시("arming stuck watchdog … timeout"), 블루투스 재연결</text>
+<text x="1392" y="607" font-size="11.5" fill="#333">제한(liveAiBluetoothReconnectionTimeoutMs), RP 연결 ack 타임아웃. 값은 MC</text>
+<text x="1392" y="622" font-size="11.5" fill="#333">live_ai.connection_stuck_backoff_ms / connected_grace_ms 등 서버에서 내려오는 값이라 앱에서</text>
+<text x="1392" y="637" font-size="11.5" fill="#333">확인 불가.</text>
+<text x="1392" y="652" font-size="11.5" fill="#333">배터리가 너무 낮으면 Live AI를 중지한다는 안내 문구가 있음. 재연결 때 열려 있던 턴은 이어가지</text>
+<text x="1392" y="667" font-size="11.5" fill="#333">않음("the turn will not be resumed").</text>
+<text x="1970" y="690" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="20" y="808" width="1980" height="193" rx="8" fill="#eeeeee" stroke="#757575" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="32" y="830" font-size="13" font-weight="bold" fill="#212121">⑫ 종료 사유 열거형 (앱 Java 쪽, 이름만 확인)</text>
+<text x="32" y="850" font-size="11.5" fill="#333">시간 초과: SESSION_TIMEOUT, MSS_INACTIVITY_TIMEOUT, MSS_START_TIMEOUT, SUB_INTERACTION_TIMEOUT, MAX_CONSECUTIVE_SUB_INTERACTION_TIMEOUT, PAUSED_TIMEOUT, AI_HOME_TIMEOUT, MWA_TIMEOUT, CAPTURE_TIMEOUT, AUDIO_START_TIMEOUT, TIMEOUT_WITH_USER_RECOVERY, LIVE_AI_APP_INITIATION_TIMEOUT,</text>
+<text x="32" y="865" font-size="11.5" fill="#333">LIVE_AI_SERVER_INITIATION_TIMEOUT, LIVE_AI_SERVER_PAYLOAD_STALL, LIVE_AI_SERVER_HEALTH_UPDATE_TIMEOUT, SERVER_INITIATION_TIMEOUT</text>
+<text x="32" y="880" font-size="11.5" fill="#333">침묵·끼어들기: SILENCE_TRIGGERED, CONSECUTIVE_SILENT_INTERACTIONS, FALSE_BARGE_IN, CONSECUTIVE_FALSE_BARGE_IN, WW_BARGE_IN, MKW_BARGE_IN, USER_INTERRUPT_BARGE_IN, CROSS_TALK_TRIGGERED, CONSECUTIVE_CROSS_TALK, PREVIOUS_TTS_RESUMED, WW_REJECT, WW_FAILURE, WW_DISABLED, NO_ACTIVE_SPEAKER</text>
+<text x="32" y="895" font-size="11.5" fill="#333">사용자 조작: USER_CANCEL, USER_PAUSE, USER_NEGATE, USER_CONFIRM, USER_DISAMBIGUATE, MSS_USER_INITIATED, MSS_USER_PAUSE, MSS_HARDWARE_TOGGLE, HINGE_CLOSE, DOFF</text>
+<text x="32" y="910" font-size="11.5" fill="#333">시스템·하드웨어·연결: LOW_BATTERY, THERMAL_THRESHOLD, MSS_PEAK_POWER_INTERRUPT, MSS_SYSTEM_SHUTDOWN(_BATTERY), SYSTEM_SHUTDOWN, MCU_CRASH, DEVICE_ABNORMAL, CAMERA_FAILURE, CAPTURE_LED_BLOCKED, BLUETOOTH_FAILURES, NON_REGRETTABLE_BLUETOOTH, REGRETTABLE_NETWORK, NON_REGRETTABLE_NETWORK,</text>
+<text x="32" y="925" font-size="11.5" fill="#333">COMPANION_APP_UNREACHABLE, INACTIVE_DEVICE, MIC_STILL_ACTIVE, MIC_NOT_AVAILABLE, MIC_ALREADY_OCCUPIED</text>
+<text x="32" y="940" font-size="11.5" fill="#333">우선순위·충돌: HIGHER_PRIORITY_APP_LAUNCH_PREEMPT, HIGHER_PRIORITY_AUDIO_INTERRUPT, PHONE_CALL, IN_CALL_CONCURRENCY_DISALLOWED_INTENT, EXISTING_INTERACTION_ACTIVE, MSS_SYSTEM_PREEMPT, NEW_INTERACTION, SESSION_MODE_SWITCH, CFC_REJECTED</text>
+<text x="32" y="955" font-size="11.5" fill="#333">이름만 확인함. 클래스 이름이 난독화되어 있어 정확히 무엇의 종료 사유인지, 어느 쪽(폰·안경·서버)이 어떤 사유를 내는지, PREVIOUS_TTS_RESUMED가 실제로 폰에서 발생하는지는 분석에서 못 찾음. 다만 이 사유가 있다는 것은 오탐 뒤 이전 TTS를 재개하는 경로가 있을 수 있다는 뜻이라, '재개 코드를 못 찾았다'는 이전 판단은 확정이</text>
+<text x="32" y="970" font-size="11.5" fill="#333">아님.</text>
+<text x="1990" y="993" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="20" y="1023" width="1980" height="118" rx="8" fill="#eeeeee" stroke="#757575" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="32" y="1045" font-size="13" font-weight="bold" fill="#212121">값이 어디서 오는지 구분</text>
+<text x="32" y="1065" font-size="11.5" fill="#333">코드에 상수로 있음: 침묵 타이머 6000(ms로 보면 6초) 하나.</text>
+<text x="32" y="1080" font-size="11.5" fill="#333">서버에서 내려오는 값이라 앱에서 확인 불가(MobileConfig 키 이름만 앱에 있음): 후속 질문 창 길이, 재생 유지 사용 여부·상한·임대 시간, keep-alive 첫 전송 지연, Live AI 연결 정체 감시 값, 끼어들기 VAD 확률 임계값.</text>
+<text x="32" y="1095" font-size="11.5" fill="#333">이번 분석에서 못 찾음(코드에 있을 수 있음): ASR 타임아웃 값이 오는 설정 키(코드 상수는 아님), 끼어들기 확인 대기 시간, 연속 오탐 기준 횟수, 끼어들기 직후 침묵 타이머가 다시 걸리는 시점, 침묵 타이머를 설정이 덮어쓰는지 여부, PREVIOUS_TTS_RESUMED를 내는 코드.</text>
+<text x="32" y="1110" font-size="11.5" fill="#333">안경 안에 있어 앱에서 확인 불가: 안경이 세션을 닫는 최종 시계.</text>
+<text x="1990" y="1133" font-size="11" font-weight="bold" text-anchor="end" fill="#455a64">근거: [E30]</text>
+<rect x="30" y="1171" width="250" height="132" rx="8" fill="#ffffff" stroke="#9e9e9e"/>
+<text x="42" y="1191" font-size="13" font-weight="bold">범례</text>
+<rect x="42" y="1201" width="34" height="16" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="86" y="1213" font-size="11.5" fill="#333">코드·문자열에서 존재를 직접 확인</text>
+<rect x="42" y="1225" width="34" height="16" rx="4" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="86" y="1237" font-size="11.5" fill="#333">이름·구조에서 추정 (검증 전)</text>
+<rect x="42" y="1249" width="34" height="16" rx="4" fill="#eeeeee" stroke="#757575" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="86" y="1261" font-size="11.5" fill="#333">서버값·못 찾음·안경 쪽</text>
+<rect x="42" y="1273" width="34" height="16" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="86" y="1285" font-size="11.5" fill="#333">입력</text>
+<text x="310" y="1196" font-size="11.5" fill="#b71c1c">※ 정적 분석 결과이며 안경을 연결한 실제 호출은 관찰하지 않았습니다. '서버에서 내려오는 값이라 앱에서 확인 불가'는 MobileConfig 키 이름만 앱에 있고 값은 서버가 내려준다는 뜻이고, '분석에서 못 찾음'은 코드에 있을 수 있으나 이번 정적 분석에서 찾지 못했다는</text>
+<text x="310" y="1212" font-size="11.5" fill="#b71c1c">뜻입니다.</text>
+<text x="310" y="1240" font-size="11.5" fill="#b71c1c">※ 6000 상수가 끼어들기 직후의 무음 판정에 그대로 쓰이는지, 안경이 후속 질문 창 뒤에 세션을 닫는지는 추정입니다. 안경 펌웨어의 시계는 이 앱에 없습니다.</text>
+</svg>
