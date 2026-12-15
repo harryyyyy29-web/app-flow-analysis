@@ -92,7 +92,7 @@ def svg():
     o.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     o.append(f'<text x="30" y="30" font-size="20" font-weight="bold" fill="#212121">{escape(TITLE)}</text>')
     o.append(f'<text x="30" y="52" font-size="12" fill="#555">{escape(SUB)}</text>')
-    for k, (rv, lab) in enumerate([(R.REV, f'형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})'), (R.PREV, f'연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}')]):
+    for k, (rv, lab) in enumerate(R.legend([(R.REV, f'형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})'), (R.PREV, f'연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}')])):
         bx = 1330 + k * 330
         o.append(f'<rect x="{bx}" y="14" width="30" height="16" rx="3" fill="{R.FILL[rv]}" stroke="#f9a825"/>')
         o.append(f'<text x="{bx+38}" y="26" font-size="11.5" fill="#333">{escape(lab)}</text>')
@@ -151,7 +151,7 @@ def drawio():
         cells.append(f'<mxCell id="{cid}" value="{hx(value)}" style="{style}" vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
     vert("title", "<b>" + escape(TITLE) + "</b>", "text;html=1;align=left;verticalAlign=middle;fontSize=20;", 30, 8, 1900, 30)
     vert("sub", SUB, "text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;", 30, 40, 1980, 22)
-    for k, (rv, lab) in enumerate([(R.REV, f"형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})"), (R.PREV, f"연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}")]):
+    for k, (rv, lab) in enumerate(R.legend([(R.REV, f"형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})"), (R.PREV, f"연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}")])):
         bx = 1330 + k * 330
         vert(f"hlsw{k}", "", f"rounded=1;arcSize=15;html=1;fillColor={R.FILL[rv]};strokeColor=#f9a825;", bx, 14, 30, 16)
         vert(f"hllb{k}", lab, "text;html=1;align=left;verticalAlign=middle;fontSize=11.5;", bx + 38, 11, 290, 22)

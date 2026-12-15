@@ -217,10 +217,10 @@ SPECS = [
  ("카메라: 사진 (단발)", "코드엔 중간·고해상도 플래그만 있고 숫자 없음. 앱 안 사진 후처리 모델 파일명에 3024x4032. 외부: 12MP 초광각, 3024×4032 세로 전용 [E31 E32]"),
  ("카메라: 영상 녹화 설정", "앱 설정 선택지: 1080p 30·60fps, 1920x1440 30, 2K 30, 3K 30(세로 전용 포함), 24·25fps. 기종별 대응은 앱에서 못 봄. Live AI 스트림과는 별개 [E32]"),
  ("카메라: Live AI 영상", "폰이 코덱·가로·세로·fps·비트레이트를 지정, 안경이 대기열 보고 품질 자동 조절(ABR). 기본 숫자는 서버 값. 말 시작 시 720·960·200000. 외부: 개발자 툴킷 최대 720x1280, 2~30fps [E31 E32]"),
- ("전송 길: 블루투스", "BLE로 검색·연결·설정값(PSM) 읽기 → L2CAP 소켓(기본 보안) 또는 블루투스 클래식 소켓 위에 Meta 자체 DataX를 흘림. 통화·음악만 표준 HFP·A2DP. 질문 소리가 어느 길인지는 못 찾음 [E33]"),
- ("전송 길: Wi-Fi Direct", "대역이 필요하면 링크 전환으로 Wi-Fi Direct(SoftAP 소켓 경로도 있음)로 옮김. Live AI는 전환 요청·성공 문구가 앱에 있음. 로그 전송·영상 통화도 사용. 실제 사용은 로그로 확인 [E33]"),
- ("gRPC? 프로토콜·암호화", "gRPC는 앱에 없음(분석에서 못 찾음). 자체 DataX(protobuf·FlatBuffers 메시지, 품질 측정) 위에 airshield 암호 스트림. 서버 쪽은 Meta RTC(rsys) 기반 RP 연결 [E33]"),
- ("안경 하드웨어·DSP", "SoC와 MCU 펌웨어가 따로 있고 웨이크워드 모델을 안경에 내려보냄. 칩 모델·DSP 사용은 앱에 없음. 외부: Qualcomm Snapdragon AR1 플랫폼으로 소개됨. 퀄컴 DSP 함수 이름은 앱에 있으나 용도 미확인 [E33]"),
+ ("연결: 블루투스", "BLE GATT로 연결·특성 읽기 → 읽은 PSM 값으로 L2CAP 소켓 생성(블루투스 클래식 소켓도 있음) → 소켓마다 IOLink 생성 → airshield 보안 스트림·DataX 서비스 클래스. 통화·음악용 HFP·A2DP 코드도 있음 [E33]"),
+ ("연결: Wi-Fi Direct", "링크 전환(LinkSwitch) 코드 안에 Wi-Fi Direct 그룹 만들기·요청·임대 코드가 있음. Live AI는 전환 요청·성공 문구가 있음. SoftAP 소켓 경로와 StartSoftApRequest도 있음. 실제로 어떤 데이터가 타는지는 로그 확인 [E33]"),
+ ("연결: 메시지 계층·암호", "앱 안 메시지 계층은 DataX(protobuf·FlatBuffers 메시지, 품질 측정 QosProbe)와 airshield 암호 스트림(HKDF·HMAC·Cipher·Framing). Live AI 서버 연결은 rsys 호출 클래스(LiveAiRpSdkBridge)를 씀 [E33]"),
+ ("안경 하드웨어·DSP", "SoC와 MCU 빌드 정보가 따로 있음(이름 확인). 칩 모델·DSP 사용 여부는 앱에 없음. 퀄컴 DSP 연결 함수 이름은 앱 라이브러리에 있으나 용도 미확인. 외부: Snapdragon AR1 플랫폼으로 소개됨 [E33]"),
 ]
 for _t, _b in SPECS:
     assert len(wrap(_b, 470)) <= 4, (_t, len(wrap(_b, 470)), _b)
@@ -294,7 +294,7 @@ def build_svg():
     o.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     o.append(f'<text x="30" y="30" font-size="20" font-weight="bold" fill="#212121">{escape(TITLE)}</text>')
     o.append(f'<text x="30" y="52" font-size="12" fill="#555">{escape(SUB)}</text>')
-    for k, (rv, lab) in enumerate([(R.REV, f'형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})'), (R.PREV, f'연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}')]):
+    for k, (rv, lab) in enumerate(R.legend([(R.REV, f'형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})'), (R.PREV, f'연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}')])):
         bx = 1330 + k * 330
         o.append(f'<rect x="{bx}" y="14" width="30" height="16" rx="3" fill="{R.FILL[rv]}" stroke="#f9a825"/>')
         o.append(f'<text x="{bx+38}" y="26" font-size="11.5" fill="#333">{escape(lab)}</text>')
@@ -421,7 +421,7 @@ def build_drawio():
     cells = []
     cells.append(f'<mxCell id="title" value="{hx("<b>"+escape(TITLE)+"</b>")}" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;" vertex="1" parent="1"><mxGeometry x="30" y="8" width="1500" height="30" as="geometry"/></mxCell>')
     cells.append(f'<mxCell id="subtitle" value="{hx(SUB)}" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;" vertex="1" parent="1"><mxGeometry x="30" y="40" width="1900" height="22" as="geometry"/></mxCell>')
-    for k, (rv, lab) in enumerate([(R.REV, f"형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})"), (R.PREV, f"연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}")]):
+    for k, (rv, lab) in enumerate(R.legend([(R.REV, f"형광펜 진한 노랑: 이번 수정 {R.REV_NAME[R.REV]} ({R.REV_DATE[R.REV]})"), (R.PREV, f"연한 노랑: 직전 수정 {R.REV_NAME[R.PREV]}")])):
         bx = 1330 + k * 330
         cells.append(f'<mxCell id="hlsw{k}" value="" style="rounded=1;arcSize=15;html=1;fillColor={R.FILL[rv]};strokeColor=#f9a825;" vertex="1" parent="1"><mxGeometry x="{bx}" y="14" width="30" height="16" as="geometry"/></mxCell>')
         cells.append(f'<mxCell id="hllb{k}" value="{hx(lab)}" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1"><mxGeometry x="{bx+38}" y="11" width="290" height="22" as="geometry"/></mxCell>')

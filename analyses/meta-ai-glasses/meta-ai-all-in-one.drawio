@@ -8,7 +8,7 @@
         <mxCell id="T_title" value="&lt;b&gt;Meta AI 앱: 스마트 글래스 음성·비전 질문 처리 — 통합 도면&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontColor=#212121;" vertex="1" parent="1">
           <mxGeometry x="40" y="20" width="1400" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="T_sub" value="com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 변경 이력은 CHANGELOG.md · 노란 형광펜 = 바뀐 부분(진한 노랑 R11, 연한 노랑 R10) · E를 먼저 읽고, ▶ 표시가 있는 박스는 B·C·D에서 확대" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#546e7a;" vertex="1" parent="1">
+        <mxCell id="T_sub" value="com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 변경 이력은 CHANGELOG.md · E를 먼저 읽고, ▶ 표시가 있는 박스는 B·C·D에서 확대" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#546e7a;" vertex="1" parent="1">
           <mxGeometry x="40" y="68" width="1900" height="24" as="geometry" />
         </mxCell>
         <mxCell id="BN_E" value="&lt;b&gt;E&amp;nbsp;&amp;nbsp;시간 순서도 — 한 번의 호출을 처음부터 끝까지 (먼저 읽기 추천)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;호출·검증 → 오디오 입력 → 판별·촬영 → 처리·응답 → 끼어들기 → 후속·종료 순서로 A~D의 내용을 이어 주고, 오른쪽 막대로 시계·버퍼가 켜진 구간을 보여 줍니다&lt;/font&gt;" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#283593;strokeColor=none;fontColor=#ffffff;fontSize=17;align=left;spacingLeft=18;verticalAlign=middle;" vertex="1" parent="1">
@@ -32,19 +32,7 @@
         <mxCell id="E_subtitle" value="com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 위에서 아래로 시간이 흐름 · 안경 쪽 동작과 서버 내부는 앱에서 안 보여 추정 · ▶ 표시가 있는 박스는 B·C·D 도면에서 확대" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
           <mxGeometry x="70" y="270" width="1900" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="E_hlsw0" value="" style="rounded=1;arcSize=15;html=1;fillColor=#ffee58;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1370" y="244" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="E_hllb0" value="형광펜 진한 노랑: 이번 수정 R11 (2026-12-15)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1408" y="241" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="E_hlsw1" value="" style="rounded=1;arcSize=15;html=1;fillColor=#fff9c4;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1700" y="244" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="E_hllb1" value="연한 노랑: 직전 수정 R10" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1738" y="241" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="E_strip" value="&lt;span style=&amp;quot;background-color:#fff9c4;&amp;quot;&gt;&lt;b&gt;이 도면이 다루는 4갈래 경로 (먼저 보세요)&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#e8eaf6;strokeColor=#9fa8da;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#1a237e;" vertex="1" parent="1">
+        <mxCell id="E_strip" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;이 도면이 다루는 4갈래 경로 (먼저 보세요)&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#e8eaf6;strokeColor=#9fa8da;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#1a237e;" vertex="1" parent="1">
           <mxGeometry x="60" y="314" width="2040" height="104" as="geometry" />
         </mxCell>
         <mxCell id="E_path0" value="&lt;b&gt;가. 정해진 기능 (볼륨 조절 등)&lt;/b&gt;&lt;br&gt;폰이 모델 없이 바로 실행하고 폰 TTS로 답함. 서버를 거치지 않음 (⑪-가)" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7986cb;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=11.5;fontColor=#1a237e;" vertex="1" parent="1">
@@ -59,7 +47,7 @@
         <mxCell id="E_path3" value="&lt;b&gt;라. 'Start Live AI'&lt;/b&gt;&lt;br&gt;전용 세션을 열고 영상을 계속 서버로 보내며 대화함 (㉒~㉗)" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#7986cb;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=11.5;fontColor=#1a237e;" vertex="1" parent="1">
           <mxGeometry x="1595.5" y="346" width="494.5" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="E_terms" value="&lt;span style=&amp;quot;background-color:#fff9c4;&amp;quot;&gt;&lt;b&gt;용어 카드 — 이 도면에 나오는 말 (아래 박스에서는 이름만 씀)&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#fffde7;strokeColor=#e6d96b;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#5d4037;" vertex="1" parent="1">
+        <mxCell id="E_terms" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;용어 카드 — 이 도면에 나오는 말 (아래 박스에서는 이름만 씀)&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#fffde7;strokeColor=#e6d96b;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#5d4037;" vertex="1" parent="1">
           <mxGeometry x="60" y="430" width="2040" height="238" as="geometry" />
         </mxCell>
         <mxCell id="E_term0" value="&lt;b&gt;웨이크워드&lt;/b&gt;&lt;br&gt;'Hey Meta' 같은 호출어. 1차 감지는 안경, 폰은 세션마다 다시 확인함" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#e0d8a0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
@@ -110,43 +98,43 @@
         <mxCell id="E_term15" value="&lt;b&gt;서버에서 내려오는 값&lt;/b&gt;&lt;br&gt;앱이 서버에서 받는 설정(MobileConfig). 이름만 앱에 있고 값은 앱에서 확인 불가" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#e0d8a0;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1592.5" y="614" width="497.5" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="E_specs" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;스펙 카드 — 마이크·소리·카메라·전송 (안경 안쪽은 앱에서 안 보여 이름·문구 근거만. '외부'는 앱이 아니라 공개 자료)&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#e3f2fd;strokeColor=#90caf9;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#0d47a1;" vertex="1" parent="1">
+        <mxCell id="E_specs" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;스펙 카드 — 마이크·소리·카메라·전송 (안경 안쪽은 앱에서 안 보여 이름·문구 근거만. '외부'는 앱이 아니라 공개 자료)&lt;/b&gt;&lt;/span&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#e3f2fd;strokeColor=#90caf9;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#0d47a1;" vertex="1" parent="1">
           <mxGeometry x="60" y="684" width="2040" height="292" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec0" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;마이크 개수·위치&lt;/b&gt;&lt;/span&gt;&lt;br&gt;앱 안 소개 문구에 '5-mic system'(5개). 코드엔 개수 상수 없음. 위치 이름 21종(코·관자놀이 등)은 여러 기종 공통 목록이라 개수가 아님. 외부: 제품 페이지도 5-mic 배열 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec0" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;마이크 개수·위치&lt;/b&gt;&lt;/span&gt;&lt;br&gt;앱 안 소개 문구에 '5-mic system'(5개). 코드엔 개수 상수 없음. 위치 이름 21종(코·관자놀이 등)은 여러 기종 공통 목록이라 개수가 아님. 외부: 제품 페이지도 5-mic 배열 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="70" y="718" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec1" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;안경 → 폰 소리 형식&lt;/b&gt;&lt;/span&gt;&lt;br&gt;Opus로 압축(멀티스트림 계열). 형식 이름: raw / 코 마이크+raw / sain 다채널, 모두 '말한 사람 표시' 포함(이름만 확인). 샘플레이트·비트레이트는 코드에 없음 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec1" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;안경 → 폰 소리 형식&lt;/b&gt;&lt;/span&gt;&lt;br&gt;Opus로 압축(멀티스트림 계열). 형식 이름: raw / 코 마이크+raw / sain 다채널, 모두 '말한 사람 표시' 포함(이름만 확인). 샘플레이트·비트레이트는 코드에 없음 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="577.5" y="718" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec2" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;폰에 들어온 뒤 채널 수&lt;/b&gt;&lt;/span&gt;&lt;br&gt;일반 질문 경로는 코드에 고정값 없음(스트림 헤더로 정해짐). 실시간 통역만 3채널 옵션과 채널별 마이크 위치. 서버행 RTC는 일부 용도에서 채널 2개 이상이면 multiopus [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec2" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;폰에 들어온 뒤 채널 수&lt;/b&gt;&lt;/span&gt;&lt;br&gt;일반 질문 경로는 코드에 고정값 없음(스트림 헤더로 정해짐). 실시간 통역만 3채널 옵션과 채널별 마이크 위치. 서버행 RTC는 일부 용도에서 채널 2개 이상이면 multiopus [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1085" y="718" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec3" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;폰 → 안경 소리 (TTS)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;폰 합성: 24kHz·모노·16bit → Opus CELT CBR(지원 8·12·16·24·48kHz). 서버 음성은 Opus 모노. 비트레이트는 안경이 알려 줌(값은 안경이 보냄) [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec3" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;폰 → 안경 소리 (TTS)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;폰 합성: 24kHz·모노·16bit → Opus CELT CBR(지원 8·12·16·24·48kHz). 서버 음성은 Opus 모노. 비트레이트는 안경이 알려 줌(값은 안경이 보냄) [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1592.5" y="718" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec4" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;노이즈·에코 제거&lt;/b&gt;&lt;/span&gt;&lt;br&gt;폰 앱에 노이즈 억제 모델 로더 있음(모델은 받는 구조, 어시스턴트 소리에 쓰는지는 못 찾음). 도구 옵션 이름이 'AEC 후 → Opus 인코딩 후'라 안경에서 AEC→Opus 순(추정). 안경 기능: 대화 집중·마이크 자동 조정 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec4" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;노이즈·에코 제거&lt;/b&gt;&lt;/span&gt;&lt;br&gt;폰 앱에 노이즈 억제 모델 로더 있음(모델은 받는 구조, 어시스턴트 소리에 쓰는지는 못 찾음). 도구 옵션 이름이 'AEC 후 → Opus 인코딩 후'라 안경에서 AEC→Opus 순(추정). 안경 기능: 대화 집중·마이크 자동 조정 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="70" y="802" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec5" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;카메라: 사진 (단발)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;코드엔 중간·고해상도 플래그만 있고 숫자 없음. 앱 안 사진 후처리 모델 파일명에 3024x4032. 외부: 12MP 초광각, 3024×4032 세로 전용 [E31 E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec5" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;카메라: 사진 (단발)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;코드엔 중간·고해상도 플래그만 있고 숫자 없음. 앱 안 사진 후처리 모델 파일명에 3024x4032. 외부: 12MP 초광각, 3024×4032 세로 전용 [E31 E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="577.5" y="802" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec6" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;카메라: 영상 녹화 설정&lt;/b&gt;&lt;/span&gt;&lt;br&gt;앱 설정 선택지: 1080p 30·60fps, 1920x1440 30, 2K 30, 3K 30(세로 전용 포함), 24·25fps. 기종별 대응은 앱에서 못 봄. Live AI 스트림과는 별개 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec6" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;카메라: 영상 녹화 설정&lt;/b&gt;&lt;/span&gt;&lt;br&gt;앱 설정 선택지: 1080p 30·60fps, 1920x1440 30, 2K 30, 3K 30(세로 전용 포함), 24·25fps. 기종별 대응은 앱에서 못 봄. Live AI 스트림과는 별개 [E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1085" y="802" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec7" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;카메라: Live AI 영상&lt;/b&gt;&lt;/span&gt;&lt;br&gt;폰이 코덱·가로·세로·fps·비트레이트를 지정, 안경이 대기열 보고 품질 자동 조절(ABR). 기본 숫자는 서버 값. 말 시작 시 720·960·200000. 외부: 개발자 툴킷 최대 720x1280, 2~30fps [E31 E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec7" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;카메라: Live AI 영상&lt;/b&gt;&lt;/span&gt;&lt;br&gt;폰이 코덱·가로·세로·fps·비트레이트를 지정, 안경이 대기열 보고 품질 자동 조절(ABR). 기본 숫자는 서버 값. 말 시작 시 720·960·200000. 외부: 개발자 툴킷 최대 720x1280, 2~30fps [E31 E32]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1592.5" y="802" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec8" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;전송 길: 블루투스&lt;/b&gt;&lt;/span&gt;&lt;br&gt;BLE로 검색·연결·설정값(PSM) 읽기 → L2CAP 소켓(기본 보안) 또는 블루투스 클래식 소켓 위에 Meta 자체 DataX를 흘림. 통화·음악만 표준 HFP·A2DP. 질문 소리가 어느 길인지는 못 찾음 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec8" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;연결: 블루투스&lt;/b&gt;&lt;/span&gt;&lt;br&gt;BLE GATT로 연결·특성 읽기 → 읽은 PSM 값으로 L2CAP 소켓 생성(블루투스 클래식 소켓도 있음) → 소켓마다 IOLink 생성 → airshield 보안 스트림·DataX 서비스 클래스. 통화·음악용 HFP·A2DP 코드도 있음 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="70" y="886" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec9" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;전송 길: Wi-Fi Direct&lt;/b&gt;&lt;/span&gt;&lt;br&gt;대역이 필요하면 링크 전환으로 Wi-Fi Direct(SoftAP 소켓 경로도 있음)로 옮김. Live AI는 전환 요청·성공 문구가 앱에 있음. 로그 전송·영상 통화도 사용. 실제 사용은 로그로 확인 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec9" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;연결: Wi-Fi Direct&lt;/b&gt;&lt;/span&gt;&lt;br&gt;링크 전환(LinkSwitch) 코드 안에 Wi-Fi Direct 그룹 만들기·요청·임대 코드가 있음. Live AI는 전환 요청·성공 문구가 있음. SoftAP 소켓 경로와 StartSoftApRequest도 있음. 실제로 어떤 데이터가 타는지는 로그 확인 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="577.5" y="886" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec10" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;gRPC? 프로토콜·암호화&lt;/b&gt;&lt;/span&gt;&lt;br&gt;gRPC는 앱에 없음(분석에서 못 찾음). 자체 DataX(protobuf·FlatBuffers 메시지, 품질 측정) 위에 airshield 암호 스트림. 서버 쪽은 Meta RTC(rsys) 기반 RP 연결 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec10" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;연결: 메시지 계층·암호&lt;/b&gt;&lt;/span&gt;&lt;br&gt;앱 안 메시지 계층은 DataX(protobuf·FlatBuffers 메시지, 품질 측정 QosProbe)와 airshield 암호 스트림(HKDF·HMAC·Cipher·Framing). Live AI 서버 연결은 rsys 호출 클래스(LiveAiRpSdkBridge)를 씀 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1085" y="886" width="497.5" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="E_spec11" value="&lt;span style=&amp;quot;background-color:#ffee58;&amp;quot;&gt;&lt;b&gt;안경 하드웨어·DSP&lt;/b&gt;&lt;/span&gt;&lt;br&gt;SoC와 MCU 펌웨어가 따로 있고 웨이크워드 모델을 안경에 내려보냄. 칩 모델·DSP 사용은 앱에 없음. 외부: Qualcomm Snapdragon AR1 플랫폼으로 소개됨. 퀄컴 DSP 함수 이름은 앱에 있으나 용도 미확인 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_spec11" value="&lt;span style=&amp;quot;background-color:none;&amp;quot;&gt;&lt;b&gt;안경 하드웨어·DSP&lt;/b&gt;&lt;/span&gt;&lt;br&gt;SoC와 MCU 빌드 정보가 따로 있음(이름 확인). 칩 모델·DSP 사용 여부는 앱에 없음. 퀄컴 DSP 연결 함수 이름은 앱 라이브러리에 있으나 용도 미확인. 외부: Snapdragon AR1 플랫폼으로 소개됨 [E33]" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#90a4ae;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1592.5" y="886" width="497.5" height="78" as="geometry" />
         </mxCell>
         <mxCell id="E_ph0" value="&lt;b&gt;① 호출·검증&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f3f6f8;strokeColor=#e0e6ea;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=13;fontColor=#37474f;" vertex="1" parent="1">
@@ -221,10 +209,10 @@
         <mxCell id="E_B1" value="&lt;b&gt;② 폰이 호출어를 다시 확인&lt;/b&gt;&lt;br&gt;안경이 보낸 첫 소리를 폰의 작은 ASR이&lt;br&gt;다시 들어 호출어가 맞는지 확인함.&lt;br&gt;없으면 'Wake word not found'로&lt;br&gt;연결을 닫음. 확인 결과는 서버에도&lt;br&gt;알림.&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E2] [E11] [E27]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="440" y="1255" width="250" height="133" as="geometry" />
         </mxCell>
-        <mxCell id="E_A2" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;③ 소리를 폰으로 전송&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;안경 마이크 소리를 압축(Opus)해서&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;폰으로 계속 보냄. 마이크&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;개수·채널·압축·전송 길 숫자는 위&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;'스펙 카드' 참고(샘플레이트·채널은&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;스트림 시작 때 오는 헤더 값이라 앱&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;코드에 없음).&lt;/span&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E14] [E32] [E33]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_A2" value="&lt;b&gt;③ 소리를 폰으로 전송&lt;/b&gt;&lt;br&gt;안경 마이크 소리를 압축(Opus)해서&lt;br&gt;폰으로 계속 보냄. 마이크&lt;br&gt;개수·채널·압축·전송 길 숫자는 위&lt;br&gt;'스펙 카드' 참고(샘플레이트·채널은&lt;br&gt;스트림 시작 때 오는 헤더 값이라 앱&lt;br&gt;코드에 없음).&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E14] [E32] [E33]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="170" y="1454" width="250" height="148" as="geometry" />
         </mxCell>
-        <mxCell id="E_C1" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;④ 폰이 소리로 복원&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;조각난 압축 데이터를 모아 소리(PCM)로&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;풀어 줌. 스트림 설명(헤더)이 오기 전&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;조각은 버림. 이후 ASR·VAD·판별이&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;모두 이 소리를 씀.&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;font color=&quot;#00695c&quot;&gt;▶ 자세히: C 도면&lt;/font&gt;&lt;/b&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E14] [E29] [E32]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_C1" value="&lt;b&gt;④ 폰이 소리로 복원&lt;/b&gt;&lt;br&gt;조각난 압축 데이터를 모아 소리(PCM)로&lt;br&gt;풀어 줌. 스트림 설명(헤더)이 오기 전&lt;br&gt;조각은 버림. 이후 ASR·VAD·판별이&lt;br&gt;모두 이 소리를 씀.&lt;br&gt;&lt;b&gt;&lt;font color=&quot;#00695c&quot;&gt;▶ 자세히: C 도면&lt;/font&gt;&lt;/b&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E14] [E29] [E32]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="710" y="1454" width="250" height="133" as="geometry" />
         </mxCell>
         <mxCell id="E_B2" value="&lt;b&gt;⑤ 서버에도 원본 소리 복사&lt;/b&gt;&lt;br&gt;서버 중심 세션에서는 원본 소리를&lt;br&gt;서버에도 보냄. 호출어 확인이 끝나기&lt;br&gt;전에는 잠시 쥐고 있다가, 통과하면&lt;br&gt;한꺼번에 보냄.&lt;br&gt;&lt;b&gt;&lt;font color=&quot;#00695c&quot;&gt;▶ 자세히: C 도면&lt;/font&gt;&lt;/b&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E24] [E27] [E29]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
@@ -245,7 +233,7 @@
         <mxCell id="E_D2" value="&lt;b&gt;⑨ 사진이 필요한 질문인지 미리 판단&lt;/b&gt;&lt;br&gt;▸ '지금 보이는 게 뭐야'처럼 보는&lt;br&gt;   것에 대한 질문인지를 말이 끝나기&lt;br&gt;   전의 부분 글로 미리 판단함.&lt;br&gt;▸ 별도 시각 전용 모델이 아니라 ⑧의&lt;br&gt;   판별기들이 함(온디바이스 NLU를 먼저&lt;br&gt;   돌려 보는 등). 어느 모델이 낸&lt;br&gt;   판단인지는 분석에서 못 찾음.&lt;br&gt;▸ 맞으면 확정 전에 안경에 촬영을&lt;br&gt;   요청함.&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E18] [E20] [E31]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="980" y="2246" width="250" height="193" as="geometry" />
         </mxCell>
-        <mxCell id="E_A3" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;⑩ 안경이 사진 촬영&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;사진을 찍어 폰으로 보냄. 사진은 '중간&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;해상도'와 '고해상도' 두 방식이 있는&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;것으로 보임. 실제 가로·세로 크기는&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;서버 설정이거나 안경 쪽이라 앱에서&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;확인 불가(스펙 카드: 공개 사양&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;3024×4032 세로).&lt;/span&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E5] [E18] [E31] [E32]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ef6c00;strokeWidth=2;dashed=1;dashPattern=7 4;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_A3" value="&lt;b&gt;⑩ 안경이 사진 촬영&lt;/b&gt;&lt;br&gt;사진을 찍어 폰으로 보냄. 사진은 '중간&lt;br&gt;해상도'와 '고해상도' 두 방식이 있는&lt;br&gt;것으로 보임. 실제 가로·세로 크기는&lt;br&gt;서버 설정이거나 안경 쪽이라 앱에서&lt;br&gt;확인 불가(스펙 카드: 공개 사양&lt;br&gt;3024×4032 세로).&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E5] [E18] [E31] [E32]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ef6c00;strokeWidth=2;dashed=1;dashPattern=7 4;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="170" y="2246" width="250" height="148" as="geometry" />
         </mxCell>
         <mxCell id="E_D3" value="&lt;b&gt;⑪ 누가 처리할지 정하기&lt;/b&gt;&lt;br&gt;▸ ⑧의 결과로 처리 담당을&lt;br&gt;   고름(정확한 분기식은 분석에서 못&lt;br&gt;   찾음).&lt;br&gt;▸ 정해진 기능(볼륨 등) → 폰이 바로&lt;br&gt;   실행(⑪-가).&lt;br&gt;▸ 이미지 설명이나 범위 밖(OOD)&lt;br&gt;   대화이고 오프라인이거나 온디바이스&lt;br&gt;   전용일 때 → 폰 안의 큰 모델(⑪-나).&lt;br&gt;▸ 그 밖에는 서버(⑫). 아무도 못&lt;br&gt;   맞추면 범위 밖으로 보고 서버로&lt;br&gt;   넘김.&lt;br&gt;▸ 'Start Live AI'이면 ㉒로 감.&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E13] [E21]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
@@ -260,7 +248,7 @@
         <mxCell id="E_SV2" value="&lt;b&gt;⑫ 서버가 답 만들기&lt;/b&gt;&lt;br&gt;서버 모델이 사진·소리를 보고&lt;br&gt;답(텍스트 또는 음성)을 만듦. 폰이 못&lt;br&gt;하거나 실패하면 서버가 이어받음. 서버&lt;br&gt;내부는 앱에서 안 보임.&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E7] [E8] [E24]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ef6c00;strokeWidth=2;dashed=1;dashPattern=7 4;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1250" y="2505" width="250" height="118" as="geometry" />
         </mxCell>
-        <mxCell id="E_F1" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;⑬ 답을 소리로 준비&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;서버가 보낸 음성(Opus)을 그대로&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;쓰거나, 텍스트를 폰&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;TTS(NGTTS·Kotoba)로 합성함. 어느&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;쪽인지는 서버에서 내려오는 값이라&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;앱에서 확인 불가. 폰 합성음은 24kHz&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;모노 PCM이며 Opus CELT로 압축해&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;안경에 보냄(비트레이트는 안경이 알려&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;줌).&lt;/span&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E9] [E32]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_F1" value="&lt;b&gt;⑬ 답을 소리로 준비&lt;/b&gt;&lt;br&gt;서버가 보낸 음성(Opus)을 그대로&lt;br&gt;쓰거나, 텍스트를 폰&lt;br&gt;TTS(NGTTS·Kotoba)로 합성함. 어느&lt;br&gt;쪽인지는 서버에서 내려오는 값이라&lt;br&gt;앱에서 확인 불가. 폰 합성음은 24kHz&lt;br&gt;모노 PCM이며 Opus CELT로 압축해&lt;br&gt;안경에 보냄(비트레이트는 안경이 알려&lt;br&gt;줌).&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E9] [E32]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="1520" y="2809" width="250" height="178" as="geometry" />
         </mxCell>
         <mxCell id="E_A4" value="&lt;b&gt;⑭ 안경에서 재생&lt;/b&gt;&lt;br&gt;폰이 보낸 음성을 안경 스피커로&lt;br&gt;재생함. 처리·재생 중에는 안경이&lt;br&gt;세션을 닫지 않도록 폰이 '유지'&lt;br&gt;신호(keep-alive)를 보냄.&lt;br&gt;&lt;b&gt;&lt;font color=&quot;#00695c&quot;&gt;▶ 자세히: D 도면&lt;/font&gt;&lt;/b&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E9] [E30]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
@@ -293,7 +281,7 @@
         <mxCell id="E_L2" value="&lt;b&gt;㉓ Live AI 전용 세션 열기&lt;/b&gt;&lt;br&gt;일반 호출과 다른 별도 세션임. 마이크&lt;br&gt;스트림이 필요하고, 서버 연결(RP)에&lt;br&gt;Live AI용 연결을 붙여 영상을 계속&lt;br&gt;보냄. 연결이 멈췄는지 지켜보는&lt;br&gt;타이머가 있음(값은 서버에서 내려오는&lt;br&gt;값이라 앱에서 확인 불가).&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E6] [E12] [E30]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="440" y="4153" width="250" height="148" as="geometry" />
         </mxCell>
-        <mxCell id="E_A6" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;㉔ 안경: 카메라·마이크 계속 사용&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;▸ 세션 내내 카메라와 마이크를 씀.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   영상은 Wi-Fi Direct로 옮겨 보내는&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   코드가 있음(전환 요청·성공 문구가&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   앱에 있음, 실제 사용은 로그로&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   확인).&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;▸ 영상&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   형식(가로·세로·프레임레이트·비트레&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   이트)은 폰이 안경에 지정함.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   기본값과 품질 단계표는 서버에서&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   내려오는 값이라 앱에서 확인 불가.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;▸ 사용자가 말을 시작하면 영상&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   품질을 올리는 상수(720·960)가&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   있음(조건은 추정).&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;▸ 안경은 보내기 대기열을 보고&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   품질을 스스로 올리고 내리는 설정&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   항목(ABR)이 있음. 숫자는 스펙 카드&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;background-color:#ffee58;&quot;&gt;   참고.&lt;/span&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E12] [E31] [E32] [E33]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ef6c00;strokeWidth=2;dashed=1;dashPattern=7 4;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
+        <mxCell id="E_A6" value="&lt;b&gt;㉔ 안경: 카메라·마이크 계속 사용&lt;/b&gt;&lt;br&gt;▸ 세션 내내 카메라와 마이크를 씀.&lt;br&gt;   영상은 Wi-Fi Direct로 옮겨 보내는&lt;br&gt;   코드가 있음(전환 요청·성공 문구가&lt;br&gt;   앱에 있음, 실제 사용은 로그로&lt;br&gt;   확인).&lt;br&gt;▸ 영상&lt;br&gt;   형식(가로·세로·프레임레이트·비트레&lt;br&gt;   이트)은 폰이 안경에 지정함.&lt;br&gt;   기본값과 품질 단계표는 서버에서&lt;br&gt;   내려오는 값이라 앱에서 확인 불가.&lt;br&gt;▸ 사용자가 말을 시작하면 영상&lt;br&gt;   품질을 올리는 상수(720·960)가&lt;br&gt;   있음(조건은 추정).&lt;br&gt;▸ 안경은 보내기 대기열을 보고&lt;br&gt;   품질을 스스로 올리고 내리는 설정&lt;br&gt;   항목(ABR)이 있음. 숫자는 스펙 카드&lt;br&gt;   참고.&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E12] [E31] [E32] [E33]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ef6c00;strokeWidth=2;dashed=1;dashPattern=7 4;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="170" y="4153" width="250" height="313" as="geometry" />
         </mxCell>
         <mxCell id="E_L3" value="&lt;b&gt;㉕ 서버: 영상·소리로 응답&lt;/b&gt;&lt;br&gt;서버가 영상 프레임과 소리를 함께 보고&lt;br&gt;답함(추정). 서버가 폰에 직접 동작을&lt;br&gt;지시하는 길도 있음. 서버 내부는&lt;br&gt;앱에서 안 보임.&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E6] [E7] [E12]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#ef6c00;strokeWidth=2;dashed=1;dashPattern=7 4;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
@@ -537,18 +525,6 @@
         <mxCell id="B_subtitle" value="com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 입력 종류별 구분: ① 오디오 그대로 / ② ASR 텍스트 · 처리 결과가 답으로 이어지는 갈래는 E 도면(⑪)에서 설명" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
           <mxGeometry x="70" y="5656" width="1500" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="B_hlsw0" value="" style="rounded=1;arcSize=15;html=1;fillColor=#ffee58;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1050" y="5630" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="B_hllb0" value="형광펜 진한 노랑: 이번 수정 R11 (2026-12-15)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1088" y="5627" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="B_hlsw1" value="" style="rounded=1;arcSize=15;html=1;fillColor=#fff9c4;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1380" y="5630" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="B_hllb1" value="연한 노랑: 직전 수정 R10" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1418" y="5627" width="290" height="22" as="geometry" />
-        </mxCell>
         <mxCell id="B_A0" value="&lt;b&gt;마이크 오디오&lt;/b&gt;&lt;br&gt;안경 마이크 소리가 Opus로 폰에&lt;br&gt;도착해 PCM으로 풀림. 아래 모든&lt;br&gt;처리의 출발점&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E14]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="70" y="6016" width="210" height="135" as="geometry" />
         </mxCell>
@@ -780,18 +756,6 @@
         <mxCell id="C_subtitle" value="com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 이 도면은 R3에서 신규 · E 도면과 겹치는 설명은 E에서 풀어 쓰고 여기서는 구조만 보여 줌" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
           <mxGeometry x="70" y="6956" width="1500" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="C_hlsw0" value="" style="rounded=1;arcSize=15;html=1;fillColor=#ffee58;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1050" y="6930" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="C_hllb0" value="형광펜 진한 노랑: 이번 수정 R11 (2026-12-15)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1088" y="6927" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="C_hlsw1" value="" style="rounded=1;arcSize=15;html=1;fillColor=#fff9c4;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1380" y="6930" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="C_hllb1" value="연한 노랑: 직전 수정 R10" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1418" y="6927" width="290" height="22" as="geometry" />
-        </mxCell>
         <mxCell id="C_B3" value="&lt;b&gt;서버 전송 버퍼 (ServerAudioSink)&lt;/b&gt;&lt;br&gt;연결 허브가 만든 sink가 프레임에&lt;br&gt;시간표(timestampMs, kFrameTime)를 붙여 서버&lt;br&gt;연결로 보냄.&lt;br&gt;웨이크워드 승인 전엔 enableBuffering으로&lt;br&gt;보관하고, 한도(Wakeword audio buffer&lt;br&gt;limit)를 넘기면 보관분을 버림. 승인되면&lt;br&gt;보관분을 한꺼번에 몰아서&lt;br&gt;전송(burstBufferedFrames).&lt;br&gt;연결이 없을 때 온 프레임은 드롭하고 개수를&lt;br&gt;셈(첫 바이트 전 드롭 수).&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E24] [E27] [E29]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="80" y="7046" width="300" height="262" as="geometry" />
         </mxCell>
@@ -960,18 +924,6 @@
         <mxCell id="D_subtitle" value="com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 이 도면은 R4에서 신규(R5에서 ⑬ 추가·②③ 수정) · 시간 값은 대부분 서버에서 내려오는 값이라 앱에서 확인 불가" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
           <mxGeometry x="70" y="8426" width="1500" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="D_hlsw0" value="" style="rounded=1;arcSize=15;html=1;fillColor=#ffee58;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1050" y="8400" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="D_hllb0" value="형광펜 진한 노랑: 이번 수정 R11 (2026-12-15)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1088" y="8397" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="D_hlsw1" value="" style="rounded=1;arcSize=15;html=1;fillColor=#fff9c4;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1380" y="8400" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="D_hllb1" value="연한 노랑: 직전 수정 R10" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1418" y="8397" width="290" height="22" as="geometry" />
-        </mxCell>
         <mxCell id="D_S1" value="&lt;b&gt;① 침묵 타이머 (AipcSilenceDetectionActionPlan)&lt;/b&gt;&lt;br&gt;사용자가 말을 안 하면 폰이 거는 타이머. 함수 안에 6000(ms로 보면 6초) 상수가 타이머 인자로&lt;br&gt;저장됨. 이 값을 설정이 덮어쓰는 코드는 앞부분에서 분석에서 못 찾음.&lt;br&gt;타이머가 끝나면(onSilenceTimeout) IN:SILENCE 턴을 주입하고, 그 턴은 말·동작 없이 &quot;silent&lt;br&gt;termination&quot;으로 끝남.&lt;br&gt;도중에 ASR 결과, 새 청취 시작, SpeechDetected, 손글씨가 오면 타이머를 취소함.&lt;div style=&quot;text-align:right&quot;&gt;&lt;b&gt;&lt;font color=&quot;#455a64&quot;&gt;근거: [E30]&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11;" vertex="1" parent="1">
           <mxGeometry x="80" y="8516" width="600" height="133" as="geometry" />
         </mxCell>
@@ -1061,22 +1013,10 @@
         <mxCell id="F_sub" value="com.facebook.stella 303.0.0.32.161 · 이 도면은 R7에서 신규(R10에서 'E 도면 위치' 열 추가) · 아래 로그 문자열은 앱 안에서 모두 존재를 확인한 것(실제 태그·로그 레벨은 미확인) · '분석에서 못 찾음'과 '서버에서 내려오는 값'을 나눠 적음" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;" vertex="1" parent="1">
           <mxGeometry x="70" y="9877" width="1980" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="F_hlsw0" value="" style="rounded=1;arcSize=15;html=1;fillColor=#ffee58;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1370" y="9851" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="F_hllb0" value="형광펜 진한 노랑: 이번 수정 R11 (2026-12-15)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1408" y="9848" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="F_hlsw1" value="" style="rounded=1;arcSize=15;html=1;fillColor=#fff9c4;strokeColor=#f9a825;" vertex="1" parent="1">
-          <mxGeometry x="1700" y="9851" width="30" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="F_hllb1" value="연한 노랑: 직전 수정 R10" style="text;html=1;align=left;verticalAlign=middle;fontSize=11.5;" vertex="1" parent="1">
-          <mxGeometry x="1738" y="9848" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="F_scen" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;안경으로 해 볼 시나리오 (S0~S9)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;S0  로그가 나오는지 확인 — 호출을 한 번 하고, 아래 문자열이 하나라도 나오는지 봅니다. 하나도 안 나오면 릴리스 빌드에서 로그가 꺼져 있을 수 있으니 다른 방법(bugreport 등)을 씁니다.&lt;br&gt;S1  정상 질문 — 서버가 답하는 질문(예: 보고 있는 것 설명)을 하고 답이 끝날 때까지 기다립니다.&lt;br&gt;S2  호출 후 침묵 — 호출만 하고 아무 말도 하지 않고 기다립니다.&lt;br&gt;S3  응답 중 말로 끼어들기 — AI가 길게 답하는 중에 말로 끼어듭니다. 웨이크워드 없이 한 번, 웨이크워드를 붙여서 한 번.&lt;br&gt;S4  응답 중 소리만 내기 — AI가 답하는 중에 기침이나 짧은 소리만 내고 말은 하지 않습니다(오탐 유도).&lt;br&gt;S5  응답 후 침묵 — 답이 끝난 뒤 아무 말 없이 기다립니다.&lt;br&gt;S6  폰 처리 vs 서버 처리 — 폰이 처리하는 명령(예: 볼륨)과 서버가 답하는 질문 각각에서 응답 중 끼어듭니다.&lt;br&gt;S7  오탐 반복 — S4를 여러 번 연속으로 반복하고, 중간에 정상 대화를 한 번 넣어 봅니다.&lt;br&gt;S8  말 도중 끊기 — 말을 시작하다 멈추거나 네트워크가 불안정한 상태에서 질문합니다(ASR 타임아웃 유도).&lt;br&gt;S9  웨이크워드 없이 소리만 — 호출어 없이 비슷한 소리만 내서 오감지를 유도합니다(웨이크워드 검증 확인).&lt;br&gt;S10  Live AI 영상 품질 확인 — Start Live AI 후 한동안 가만히 두었다가(영상이 안정된 뒤) 말을 시작해 봅니다. 같은 안경으로 Live AI 없이 단발 질문(예: 지금 보이는 게 뭐야)도 한 번 합니다." style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#f3f6f8;strokeColor=#b0bec5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_scen" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;안경으로 해 볼 시나리오 (S0~S9)&lt;/b&gt;&lt;/span&gt;&lt;br&gt;S0  로그가 나오는지 확인 — 호출을 한 번 하고, 아래 문자열이 하나라도 나오는지 봅니다. 하나도 안 나오면 릴리스 빌드에서 로그가 꺼져 있을 수 있으니 다른 방법(bugreport 등)을 씁니다.&lt;br&gt;S1  정상 질문 — 서버가 답하는 질문(예: 보고 있는 것 설명)을 하고 답이 끝날 때까지 기다립니다.&lt;br&gt;S2  호출 후 침묵 — 호출만 하고 아무 말도 하지 않고 기다립니다.&lt;br&gt;S3  응답 중 말로 끼어들기 — AI가 길게 답하는 중에 말로 끼어듭니다. 웨이크워드 없이 한 번, 웨이크워드를 붙여서 한 번.&lt;br&gt;S4  응답 중 소리만 내기 — AI가 답하는 중에 기침이나 짧은 소리만 내고 말은 하지 않습니다(오탐 유도).&lt;br&gt;S5  응답 후 침묵 — 답이 끝난 뒤 아무 말 없이 기다립니다.&lt;br&gt;S6  폰 처리 vs 서버 처리 — 폰이 처리하는 명령(예: 볼륨)과 서버가 답하는 질문 각각에서 응답 중 끼어듭니다.&lt;br&gt;S7  오탐 반복 — S4를 여러 번 연속으로 반복하고, 중간에 정상 대화를 한 번 넣어 봅니다.&lt;br&gt;S8  말 도중 끊기 — 말을 시작하다 멈추거나 네트워크가 불안정한 상태에서 질문합니다(ASR 타임아웃 유도).&lt;br&gt;S9  웨이크워드 없이 소리만 — 호출어 없이 비슷한 소리만 내서 오감지를 유도합니다(웨이크워드 검증 확인).&lt;br&gt;S10  Live AI 영상 품질 확인 — Start Live AI 후 한동안 가만히 두었다가(영상이 안정된 뒤) 말을 시작해 봅니다. 같은 안경으로 Live AI 없이 단발 질문(예: 지금 보이는 게 뭐야)도 한 번 합니다." style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#f3f6f8;strokeColor=#b0bec5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="9913" width="1970" height="211" as="geometry" />
         </mxCell>
-        <mxCell id="F_setup" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;로그 보는 방법과 주의&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;font color=&quot;#1b5e20&quot; face=&quot;Courier New&quot;&gt;adb logcat -c   # 이전 로그 비우기&lt;br&gt;adb logcat -v threadtime | tee run.log   # 시나리오 하나를 하고 Ctrl+C&lt;br&gt;grep -n -E '찾을 문자열1|찾을 문자열2' run.log   # {} 자리는 값이므로 문자열 앞뒤 고정 부분만 검색&lt;br&gt;adb logcat --pid=$(adb shell pidof com.facebook.stella)   # 앱 프로세스만 보기(서비스가 다른 프로세스면 빠질 수 있음)&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#b71c1c&quot;&gt;※ 문자열의 {}는 실제 로그에서는 값으로 바뀝니다. 아래 문자열은 앱 안에 있는 형식 문자열이며, 실제 logcat 태그와 로그 레벨은 확인하지 못했습니다.&lt;br&gt;※ 로그가 릴리스 빌드에서 꺼져 있거나 Android 로그가 아닌 자체 로거로 가면 logcat에 안 나올 수 있습니다. 그래서 첫 시나리오(S0)로 먼저 확인합니다.&lt;br&gt;※ 서버에서 내려오는 값(후속 질문 창, 재생 유지, keep-alive 등)은 로그에 찍힌 값이 곧 서버가 내려준 값입니다. 계정·국가·시점에 따라 달라질 수 있어 조건을 함께 적어 두세요.&lt;br&gt;※ 휴대폰 번호·계정 정보가 로그에 섞일 수 있으니 run.log를 공유하기 전에 확인하세요.&lt;/font&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#fafafa;strokeColor=#b0bec5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_setup" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;로그 보는 방법과 주의&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;font color=&quot;#1b5e20&quot; face=&quot;Courier New&quot;&gt;adb logcat -c   # 이전 로그 비우기&lt;br&gt;adb logcat -v threadtime | tee run.log   # 시나리오 하나를 하고 Ctrl+C&lt;br&gt;grep -n -E '찾을 문자열1|찾을 문자열2' run.log   # {} 자리는 값이므로 문자열 앞뒤 고정 부분만 검색&lt;br&gt;adb logcat --pid=$(adb shell pidof com.facebook.stella)   # 앱 프로세스만 보기(서비스가 다른 프로세스면 빠질 수 있음)&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font color=&quot;#b71c1c&quot;&gt;※ 문자열의 {}는 실제 로그에서는 값으로 바뀝니다. 아래 문자열은 앱 안에 있는 형식 문자열이며, 실제 logcat 태그와 로그 레벨은 확인하지 못했습니다.&lt;br&gt;※ 로그가 릴리스 빌드에서 꺼져 있거나 Android 로그가 아닌 자체 로거로 가면 logcat에 안 나올 수 있습니다. 그래서 첫 시나리오(S0)로 먼저 확인합니다.&lt;br&gt;※ 서버에서 내려오는 값(후속 질문 창, 재생 유지, keep-alive 등)은 로그에 찍힌 값이 곧 서버가 내려준 값입니다. 계정·국가·시점에 따라 달라질 수 있어 조건을 함께 적어 두세요.&lt;br&gt;※ 휴대폰 번호·계정 정보가 로그에 섞일 수 있으니 run.log를 공유하기 전에 확인하세요.&lt;/font&gt;" style="rounded=1;arcSize=3;html=1;whiteSpace=wrap;fillColor=#fafafa;strokeColor=#b0bec5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10140" width="1970" height="176" as="geometry" />
         </mxCell>
         <mxCell id="F_th0" value="&lt;b&gt;질문&lt;/b&gt;" style="rounded=0;html=1;fillColor=#37474f;strokeColor=#ffffff;fontColor=#ffffff;fontSize=13;align=left;spacingLeft=10;" vertex="1" parent="1">
@@ -1097,7 +1037,7 @@
         <mxCell id="F_th5" value="&lt;b&gt;E 도면 위치&lt;/b&gt;" style="rounded=0;html=1;fillColor=#37474f;strokeColor=#ffffff;fontColor=#ffffff;fontSize=13;align=left;spacingLeft=10;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10332" width="110" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="F_r0c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q1  침묵 타이머가 몇 초인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r0c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q1  침묵 타이머가 몇 초인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10362" width="260" height="46" as="geometry" />
         </mxCell>
         <mxCell id="F_r0c1" value="코드에 6000 상수가 있음(ms로 보면 6초). 설정이 덮어쓰는지는 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1112,10 +1052,10 @@
         <mxCell id="F_r0c4" value="두 줄의 시각 차이와 {} 안의 값이 6000인지 봅니다. 값이 다르면 설정이 덮어쓰는 것입니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10362" width="400" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="F_r0c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑳&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r0c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑳&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10362" width="110" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="F_r1c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q2  끼어들기 직후에도 같은 침묵 타이머가 다시 걸리나, 언제 걸리나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r1c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q2  끼어들기 직후에도 같은 침묵 타이머가 다시 걸리나, 언제 걸리나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10408" width="260" height="91" as="geometry" />
         </mxCell>
         <mxCell id="F_r1c1" value="SpeechDetected가 오면 타이머가 취소됨. 끊은 뒤 다시 거는 시점은 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1130,10 +1070,10 @@
         <mxCell id="F_r1c4" value="TtsControl 줄 뒤에 Arming 줄이 나오는지, 나온다면 몇 ms 뒤이고 값이 얼마인지 봅니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10408" width="400" height="91" as="geometry" />
         </mxCell>
-        <mxCell id="F_r1c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑯ ⑳&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r1c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑯ ⑳&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10408" width="110" height="91" as="geometry" />
         </mxCell>
-        <mxCell id="F_r2c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q3  연속 오탐이 몇 번이면 세션이 끝나나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r2c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q3  연속 오탐이 몇 번이면 세션이 끝나나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10499" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r2c1" value="횟수는 SubInteractionManager가 셈. 기준 횟수를 비교하는 코드는 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1148,10 +1088,10 @@
         <mxCell id="F_r2c4" value="Cancelling 줄 직전의 count 값이 기준입니다. 정상 대화를 끼웠을 때 reset 줄이 나오는지도 봅니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10499" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r2c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑱&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r2c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑱&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10499" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r3c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q4  오탐 뒤 끊긴 답변이 이어서 재생되나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r3c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q4  오탐 뒤 끊긴 답변이 이어서 재생되나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10560" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r3c1" value="종료 사유에 PREVIOUS_TTS_RESUMED가 있음. 이를 내는 코드는 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1166,10 +1106,10 @@
         <mxCell id="F_r3c4" value="끊긴 답변이 이어서 들리는지 직접 듣고 확인하고, 오탐 줄 뒤에 TTS 재생·완료 줄이 다시 나오는지 시각을 맞춰 봅니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10560" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r3c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑱&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r3c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑱&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10560" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r4c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q5  ASR 타임아웃 값은 얼마인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r4c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q5  ASR 타임아웃 값은 얼마인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10621" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r4c1" value="코드 상수가 아니고 호출자가 넘기는 값으로 읽힘. 어느 설정 키인지는 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1184,10 +1124,10 @@
         <mxCell id="F_r4c4" value="{} 안의 값이 제한 시간입니다. 줄이 안 나오면 이 시나리오로는 타임아웃에 안 걸린 것입니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10621" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r4c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑦&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r4c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑦&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10621" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r5c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q6  끼어들기 감지 지연과 확인 대기 시간&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r5c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q6  끼어들기 감지 지연과 확인 대기 시간&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10682" width="260" height="76" as="geometry" />
         </mxCell>
         <mxCell id="F_r5c1" value="후보 → 확정 두 단계이고 낮은 확신이면 ASR로 확인. 대기 시간은 분석에서 못 찾음. VAD 임계값은 서버에서 내려오는 값이라 앱에서 확인 불가." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1202,10 +1142,10 @@
         <mxCell id="F_r5c4" value="Potential과 Detected 줄의 간격, bargeInLatencyMs 값을 봅니다. 'not enabled'가 나오면 이 언어에서는 감지기가 꺼져 있는 것입니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10682" width="400" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r5c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑮&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r5c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑮&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10682" width="110" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r6c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q7  어떤 턴에서 웨이크워드 없이는 끼어들 수 없나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r6c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q7  어떤 턴에서 웨이크워드 없이는 끼어들 수 없나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10758" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r6c1" value="서버 중심 세션의 최종 PLLM 턴과 응답 전 턴으로 보임. 그 밖의 턴 규칙은 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1220,10 +1160,10 @@
         <mxCell id="F_r6c4" value="턴 종류(짧은 답, 긴 답, 처리 중)별로 Gating·Passing 줄이 나오는지 표로 기록합니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10758" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r6c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑯&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r6c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑯&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10758" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r7c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q8  폰 턴과 서버 턴의 끼어들기 경로, StartOfUserSpeech는 누가 보내나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r7c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q8  폰 턴과 서버 턴의 끼어들기 경로, StartOfUserSpeech는 누가 보내나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10819" width="260" height="76" as="geometry" />
         </mxCell>
         <mxCell id="F_r7c1" value="진입점이 다름. 발신자는 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1238,10 +1178,10 @@
         <mxCell id="F_r7c4" value="두 경우에 어떤 줄이 나오는지 비교합니다. send가 Received보다 먼저 나오면 폰이 보내고 폰이 받는 구조입니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10819" width="400" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r7c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑯&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r7c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑯&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10819" width="110" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r8c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q9  후속 질문 창은 몇 초인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r8c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q9  후속 질문 창은 몇 초인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10895" width="260" height="76" as="geometry" />
         </mxCell>
         <mxCell id="F_r8c1" value="안경이 세션을 쥠. 길이는 서버에서 내려오는 값이라 앱에서 확인 불가." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1256,10 +1196,10 @@
         <mxCell id="F_r8c4" value="requested의 {} 값과 starts~ended의 시각 차를 비교합니다. 이 값이 서버가 실제로 내려준 값입니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10895" width="400" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r8c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑲&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r8c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑲&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10895" width="110" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r9c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q10  재생 유지의 상한과 임대 시간&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r9c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q10  재생 유지의 상한과 임대 시간&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="10971" width="260" height="46" as="geometry" />
         </mxCell>
         <mxCell id="F_r9c1" value="사용 여부·상한·임대 시간은 서버에서 내려오는 값이라 앱에서 확인 불가." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1274,10 +1214,10 @@
         <mxCell id="F_r9c4" value="lease와 cap 값이 서버가 내려준 값입니다. 긴 답변에서 cap에 닿는지 ended 사유로 봅니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="10971" width="400" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="F_r9c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑭&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r9c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑭&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="10971" width="110" height="46" as="geometry" />
         </mxCell>
-        <mxCell id="F_r10c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q11  keep-alive 임대의 시간과 사유&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r10c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q11  keep-alive 임대의 시간과 사유&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11017" width="260" height="76" as="geometry" />
         </mxCell>
         <mxCell id="F_r10c1" value="폰이 안경에 세션 유지를 요청. 시간은 서버에서 내려오는 값이라 앱에서 확인 불가." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1292,10 +1232,10 @@
         <mxCell id="F_r10c4" value="reason별 timeout 값을 모읍니다. 처리가 오래 걸리는 질문에서 timed out이 나오는지도 봅니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11017" width="400" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r10c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑭&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r10c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑭&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11017" width="110" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r11c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q12  응답을 서버 TTS와 폰 TTS 중 어느 쪽으로 내보냈나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r11c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q12  응답을 서버 TTS와 폰 TTS 중 어느 쪽으로 내보냈나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11093" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r11c1" value="어느 쪽을 쓰는지는 서버에서 내려오는 값이라 앱에서 확인 불가. 실제로 탄 경로는 로그로 볼 수 있음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1310,10 +1250,10 @@
         <mxCell id="F_r11c4" value="질문 종류와 언어별로 어떤 줄이 나오는지 기록하면 '언제 폰 TTS를 타나'에 대한 실제 표가 됩니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11093" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r11c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑬&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r11c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑬&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11093" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r12c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q13  웨이크워드 재검증과 오감지 처리&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r12c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q13  웨이크워드 재검증과 오감지 처리&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11154" width="260" height="76" as="geometry" />
         </mxCell>
         <mxCell id="F_r12c1" value="폰은 세션마다 확인함. 없으면 스트림을 닫음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1328,10 +1268,10 @@
         <mxCell id="F_r12c4" value="소리만 낸 경우에 두 줄 중 무엇이 나오는지, 그때 서버로 간 오디오가 있었는지 함께 봅니다. 첫 줄은 자바 쪽 문자열이고 같은 클래스 이름 StellaAssistantStreamManager가 로그 태그로 쓰이는 것으로 보여 태그로 걸러 볼 수 있습니다(추정)." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11154" width="400" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r12c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;②&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r12c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;②&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11154" width="110" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r13c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q14  세션이 끝난 최종 사유&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r13c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q14  세션이 끝난 최종 사유&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11230" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r13c1" value="종료 사유 열거형이 앱에 있음(이름만). 어느 쪽이 어떤 사유를 내는지는 분석에서 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1346,10 +1286,10 @@
         <mxCell id="F_r13c4" value="errorType·errorSource 값이 종료 사유 열거형(SESSION_TIMEOUT, SILENCE_TRIGGERED 등)의 이름과 맞는지 대조합니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11230" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r13c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;㉑&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r13c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;㉑&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11230" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r14c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q15  판별기들이 실제로 어떤 순서로 겹쳐 도나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r14c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q15  판별기들이 실제로 어떤 순서로 겹쳐 도나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11291" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r14c1" value="RBC·FLLM 병렬 후 조건부 NLU, 확정본이 투기 결과를 대체한다고 읽음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1364,10 +1304,10 @@
         <mxCell id="F_r14c4" value="한 발화에서 이 줄들이 나오는 순서와 시각을 적어 두면 시간 순서도의 ⑧ 단계를 실측으로 바꿀 수 있습니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11291" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r14c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑧&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r14c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑧&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11291" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r15c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q16  Live AI 영상의 해상도·fps·비트레이트는 얼마이고 말할 때 올라가나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r15c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q16  Live AI 영상의 해상도·fps·비트레이트는 얼마이고 말할 때 올라가나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11352" width="260" height="106" as="geometry" />
         </mxCell>
         <mxCell id="F_r15c1" value="폰이 안경에 영상 형식(코덱·가로·세로·프레임레이트·비트레이트)을 지정하는 코드와, 말 시작 시 720·960·200000으로 올리는 상수가 있음. 기본값과 품질 단계표는 서버에서 내려오는 값이라 앱에서 확인 불가." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1382,10 +1322,10 @@
         <mxCell id="F_r15c4" value="태그 StartMmaiSessionCallback으로 거릅니다. 말 시작 직후 requestHigherResFrame 줄의 비트레이트·네트워크 속도 값을 보고, 줄이 안 나오면 이 조건(현재 비트레이트 250000 미만)에 안 걸린 것입니다. 영상 형식 값 자체가 로그에 찍히는지는 미확인이고, 안 찍히면 다른 방법(화면 녹화 분석 등)이 필요합니다. 이 항목의 문자열은 자바(dex) 쪽에서 확인했습니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11352" width="400" height="106" as="geometry" />
         </mxCell>
-        <mxCell id="F_r15c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;㉔&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r15c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;㉔&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11352" width="110" height="106" as="geometry" />
         </mxCell>
-        <mxCell id="F_r16c0" value="&lt;span style=&quot;background-color:#ffffff;&quot;&gt;&lt;b&gt;Q17  단발 질문 사진은 어떤 크기·방식으로 오나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r16c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q17  단발 질문 사진은 어떤 크기·방식으로 오나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11458" width="260" height="76" as="geometry" />
         </mxCell>
         <mxCell id="F_r16c1" value="요청에 mid-res·high-res 플래그가 있고 사진 해상도는 서버에서 내려오는 값이거나 안경 쪽이라 앱에서 확인 불가." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1400,10 +1340,10 @@
         <mxCell id="F_r16c4" value="사진 수신 줄의 시각과 앞뒤 줄 사이 간격으로 전송 시간을 재고, 크기는 로그에 찍히지 않으면 앱 밖 방법이 필요합니다. 서버가 캡처를 소유한 경우는 폰 시각 이해를 건너뜁니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11458" width="400" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r16c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;⑩&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r16c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;⑩&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11458" width="110" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r17c0" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;Q18  안경이 보내는 마이크 소리의 샘플레이트·채널·코덱은 무엇인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r17c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q18  안경이 보내는 마이크 소리의 샘플레이트·채널·코덱은 무엇인가&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11534" width="260" height="76" as="geometry" />
         </mxCell>
         <mxCell id="F_r17c1" value="형식 이름(Opus 멀티스트림, 코 마이크+raw, 말한 사람 표시)만 확인. 샘플레이트·채널 수는 스트림 시작 때 오는 헤더 값이라 앱 코드에 없음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1418,10 +1358,10 @@
         <mxCell id="F_r17c4" value="앞 두 줄이 안경이 보내는 형식, 세 번째 줄이 서버로 보내는 채널 수와 프레임 길이입니다. type 값이 앱 안 형식 이름(opus-multistream 등) 중 무엇인지 적어 두세요. 로그가 안 나오면 릴리스 빌드에서 꺼진 것일 수 있습니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11534" width="400" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r17c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;③ ④ ⑤&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r17c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;③ ④ ⑤&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11534" width="110" height="76" as="geometry" />
         </mxCell>
-        <mxCell id="F_r18c0" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;Q19  노이즈 제거와 '말한 사람' 판별이 어시스턴트 소리에 실제로 적용되나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r18c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q19  노이즈 제거와 '말한 사람' 판별이 어시스턴트 소리에 실제로 적용되나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11610" width="260" height="61" as="geometry" />
         </mxCell>
         <mxCell id="F_r18c1" value="폰 앱에 노이즈 억제 모델 로더와 말한 사람 판별 모듈이 있으나 어시스턴트 경로에서 도는지는 분석에서 못 찾음. 판별 조건은 서버에서 내려오는 값이라 앱에서 확인 불가." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1436,10 +1376,10 @@
         <mxCell id="F_r18c4" value="첫 줄은 모델이 로드됐다는 뜻일 뿐 적용 여부는 아닙니다. 질문 한 번 동안 이 줄들이 나오는지 보고, 주변 소음 환경과 함께 적어 두세요." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11610" width="400" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r18c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;④ ⑥&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r18c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;④ ⑥&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#f7fbf7;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11610" width="110" height="61" as="geometry" />
         </mxCell>
-        <mxCell id="F_r19c0" value="&lt;span style=&quot;background-color:#ffee58;&quot;&gt;&lt;b&gt;Q20  소리·영상이 블루투스와 Wi-Fi Direct 중 어느 길로 가나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r19c0" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;Q20  소리·영상이 블루투스와 Wi-Fi Direct 중 어느 길로 가나&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="70" y="11671" width="260" height="91" as="geometry" />
         </mxCell>
         <mxCell id="F_r19c1" value="BLE→L2CAP·블루투스 클래식 소켓 위의 DataX와, 대역이 필요할 때 Wi-Fi Direct로 옮기는 링크 전환 코드가 있음. 어느 데이터가 어느 길인지는 못 찾음." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
@@ -1454,7 +1394,7 @@
         <mxCell id="F_r19c4" value="일반 질문 중에는 L2CAP 줄만, Live AI를 켠 뒤에는 Wi-Fi Direct 전환 줄이 나오는지 비교합니다. 안 나오면 이 문구가 로그로 안 찍히는 것일 수 있어 폰의 Wi-Fi Direct 연결 상태(설정 화면)도 같이 봅니다." style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1530" y="11671" width="400" height="91" as="geometry" />
         </mxCell>
-        <mxCell id="F_r19c5" value="&lt;span style=&quot;background-color:#fff9c4;&quot;&gt;&lt;b&gt;③ ㉔&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
+        <mxCell id="F_r19c5" value="&lt;span style=&quot;background-color:none;&quot;&gt;&lt;b&gt;③ ㉔&lt;/b&gt;&lt;/span&gt;" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#cfd8dc;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=4;fontSize=11.5;" vertex="1" parent="1">
           <mxGeometry x="1930" y="11671" width="110" height="91" as="geometry" />
         </mxCell>
       </root>

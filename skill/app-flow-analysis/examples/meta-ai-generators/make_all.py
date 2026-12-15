@@ -7,6 +7,7 @@ The three source files must already exist in <outdir> (run make_diagram / make_d
 import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rev as R
+HLNOTE = f" · 노란 형광펜 = 바뀐 부분(진한 노랑 {R.REV_NAME[R.REV]}, 연한 노랑 {R.REV_NAME[R.PREV]})" if R.HL else ""
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
@@ -71,7 +72,7 @@ o = []
 o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">')
 o.append(f'<rect width="{W}" height="{H}" fill="#eceff1"/>')
 o.append(f'<text x="{MARGIN}" y="56" font-size="30" font-weight="bold" fill="#212121">Meta AI 앱: 스마트 글래스 음성·비전 질문 처리 — 통합 도면</text>')
-o.append(f'<text x="{MARGIN}" y="88" font-size="14" fill="#546e7a">com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 변경 이력은 CHANGELOG.md · 노란 형광펜 = 바뀐 부분(진한 노랑 {R.REV_NAME[R.REV]}, 연한 노랑 {R.REV_NAME[R.PREV]}) · E를 먼저 읽고, ▶ 표시가 있는 박스는 B·C·D에서 확대</text>')
+o.append(f'<text x="{MARGIN}" y="88" font-size="14" fill="#546e7a">com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 변경 이력은 CHANGELOG.md{HLNOTE} · E를 먼저 읽고, ▶ 표시가 있는 박스는 B·C·D에서 확대</text>')
 # index chips
 cx = MARGIN
 for k in ORDER:
@@ -149,7 +150,7 @@ def vertex(cid, value, style, x, y, w, h):
 new_cells = []
 new_cells.append(vertex("T_title", "<b>Meta AI 앱: 스마트 글래스 음성·비전 질문 처리 — 통합 도면</b>",
                         "text;html=1;align=left;verticalAlign=middle;fontSize=24;fontColor=#212121;", MARGIN, 20, 1400, 44))
-new_cells.append(vertex("T_sub", f"com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 변경 이력은 CHANGELOG.md · 노란 형광펜 = 바뀐 부분(진한 노랑 {R.REV_NAME[R.REV]}, 연한 노랑 {R.REV_NAME[R.PREV]}) · E를 먼저 읽고, ▶ 표시가 있는 박스는 B·C·D에서 확대",
+new_cells.append(vertex("T_sub", f"com.facebook.stella 303.0.0.32.161 · 정적 분석(실행 검증 전) · [E#]는 evidence.md · 변경 이력은 CHANGELOG.md{HLNOTE} · E를 먼저 읽고, ▶ 표시가 있는 박스는 B·C·D에서 확대",
                         "text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#546e7a;", MARGIN, 68, 1900, 24))
 for k in ORDER:
     letter, t1, t2 = BANNER[k]
