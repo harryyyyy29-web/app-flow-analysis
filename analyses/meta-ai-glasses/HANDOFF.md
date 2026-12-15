@@ -10,11 +10,12 @@
 |---|---|---|
 | `meta-ai-all-in-one.png` (또는 `.svg`) | 모든 도면을 한 장에 합친 것. **E → B → C → D → F** 순서 | **먼저 이것.** 그림만 보려면 E 부분만 |
 | `meta-ai-all-in-one.drawio` | 같은 내용을 draw.io에서 편집 | 도면을 직접 고칠 때 |
-| `meta-ai-timeline.*` (E) | 한 번의 호출을 시간 순서로. 용어 카드와 4갈래 경로 요약 포함 | 가장 중요. 이 도면만 봐도 전체가 이해되게 씀 |
-| `meta-ai-intent-detail.*` (B) | 판별기(RBC·FLLM·NLU·PLLM·STITO) 구조 | E ⑧ 확대 |
-| `meta-ai-audio-bargein.*` (C) | 입력 버퍼, 끼어들기, Vad4 내부 | E ④~⑥·⑮~⑱ 확대 |
-| `meta-ai-session-lifetime.*` (D) | 세션 유지·종료·타임아웃 | E ⑭·⑲~㉑·㉗ 확대 |
-| `meta-ai-logcheck.*` (F) + `logcat-checklist.md` | 안경이 생겼을 때 확인할 항목 17개 | **안경 연결 시 이 문서** |
+| `parts/` | **개별 도면 5개의 원본**(.svg/.drawio). 통합 도면의 재료이자 같은 내용의 부분 사본이라 보통 안 열어도 됨. 아래 5줄이 그 안의 파일 |  한 도면만 따로 열 때 |
+| `parts/meta-ai-timeline.*` (E) | 한 번의 호출을 시간 순서로. 용어 카드와 4갈래 경로 요약 포함 | 가장 중요. 이 도면만 봐도 전체가 이해되게 씀 |
+| `parts/meta-ai-intent-detail.*` (B) | 판별기(RBC·FLLM·NLU·PLLM·STITO) 구조 | E ⑧ 확대 |
+| `parts/meta-ai-audio-bargein.*` (C) | 입력 버퍼, 끼어들기, Vad4 내부 | E ④~⑥·⑮~⑱ 확대 |
+| `parts/meta-ai-session-lifetime.*` (D) | 세션 유지·종료·타임아웃 | E ⑭·⑲~㉑·㉗ 확대 |
+| `parts/meta-ai-logcheck.*` (F) + `logcat-checklist.md` | 안경이 생겼을 때 확인할 항목 17개 | **안경 연결 시 이 문서** |
 | `evidence.md` | 코드 근거 E1~E31(주소·문자열) | 도면의 [E#]를 따라가서 근거를 볼 때 |
 | `CHANGELOG.md` | 개정(R2~R10) 이력, 형광펜 규칙 | 무엇이 바뀌었는지 볼 때 |
 | `tools/` | 도면 생성기와 분석 보조 스크립트 | 도면을 고칠 때(5절) |
@@ -71,7 +72,7 @@
 4. REA(리버스 엔지니어링 MCP) 도구도 사용했음: APK 열기, 문자열·함수 검색, `read_adb_logcat` 등.
 
 **도면 다시 만들기(`tools/`)**
-- 순서: `make_diagram.py`(근거 문서·변경 이력 생성. 출력 폴더를 **별도 임시 폴더**로 지정하고 `evidence.md`, `CHANGELOG.md`만 복사) → `make_detail.py`(B) → `make_audio.py`(C) → `make_session.py`(D) → `make_timeline.py`(E) → `make_logcheck.py`(F, `logcheck_data.py` 사용) → `make_all.py`(통합). 각각 `python3 -I <파일> <출력 폴더>`.
+- 순서(모두 `analyses/meta-ai-glasses/`에서, `python3 -I tools/<파일>`): `make_diagram.py <임시 폴더>`(근거 문서·변경 이력 생성, `evidence.md`·`CHANGELOG.md`만 복사) → `make_detail.py parts`(B) → `make_audio.py parts`(C) → `make_session.py parts`(D) → `make_timeline.py parts`(E) → `make_logcheck.py parts`(F, `logcheck_data.py` 사용, `logcat-checklist.md`는 상위 폴더에 생성) → `make_all.py .`(통합 도면을 현재 폴더에 생성, `parts/`의 개별 도면을 읽음).
 - 개정 올리기: `rev.py`에서 REV/PREV를 +1, 해당 표(날짜·이름·색)에 항목 추가, `LOG`에 이력 추가. 바뀐 박스에 새 개정 번호를 표시.
 - PNG는 headless Chrome(`--headless=new --screenshot`)으로 내보냄. 렌더링 후 글자 넘침을 눈으로 확인할 것.
 - 정리 전 백업은 작업 폴더의 `*.vN.py`, `*.pre10.py`(임시 폴더라 없을 수 있음).

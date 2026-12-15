@@ -192,5 +192,5 @@ def md():
 
 open(os.path.join(OUT, "meta-ai-logcheck.svg"), "w", encoding="utf-8").write(svg())
 open(os.path.join(OUT, "meta-ai-logcheck.drawio"), "w", encoding="utf-8").write(drawio())
-open(os.path.join(OUT, "logcat-checklist.md"), "w", encoding="utf-8").write(md())
+open(os.path.join(os.path.dirname(OUT) if os.path.basename(os.path.normpath(OUT)) == "parts" else OUT, "logcat-checklist.md"), "w", encoding="utf-8").write(md())
 print("ok", W, H)

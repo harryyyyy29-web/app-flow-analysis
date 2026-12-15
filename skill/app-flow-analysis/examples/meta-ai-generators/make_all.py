@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
 OUT = sys.argv[1]
+PARTS = sys.argv[2] if len(sys.argv) > 2 else os.path.join(OUT, "parts")   # 개별 도면(.svg/.drawio)이 있는 폴더
 SRC = {
     "B": "meta-ai-intent-detail",
     "C": "meta-ai-audio-bargein",
@@ -30,7 +31,7 @@ GAP = 40
 
 
 def read_svg(key):
-    s = open(os.path.join(OUT, SRC[key] + ".svg"), encoding="utf-8").read()
+    s = open(os.path.join(PARTS, SRC[key] + ".svg"), encoding="utf-8").read()
     m = re.search(r'<svg [^>]*width="(\d+)" height="(\d+)"[^>]*>', s)
     SIZE[key] = (int(m.group(1)), int(m.group(2)))
     body = s[m.end():s.rindex("</svg>")]
@@ -121,7 +122,7 @@ def shift_geo(geo, dx, dy):
 cells_out = []
 ids = set()
 for k in ORDER:
-    root = ET.parse(os.path.join(OUT, SRC[k] + ".drawio")).getroot()
+    root = ET.parse(os.path.join(PARTS, SRC[k] + ".drawio")).getroot()
     mg = root.findall("diagram")[0].find("mxGraphModel").find("root")
     for c in mg.findall("mxCell"):
         cid = c.get("id")

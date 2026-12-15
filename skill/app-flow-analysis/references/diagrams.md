@@ -17,7 +17,7 @@
 도면은 **파이썬 생성기**로 만든다(수정하고 다시 만들기 쉽고, SVG와 draw.io를 같은 데이터에서 동시에 만들기 때문). 템플릿은 `examples/meta-ai-generators/`:
 - `make_timeline.py` — 시간 순서도. 새 앱에서는 **`LANES`(줄), `step(...)` 호출들(박스), `ROWS`(어떤 박스가 같은 높이인지), `PHASES`(단계 띠), `BARS`(세로 막대), `EDGES`(화살표), `PATHS`(경로 요약), `TERMS`(용어 카드), `TITLE/SUB`** 를 새 앱 내용으로 바꾸고 나머지(레이아웃·SVG·draw.io 출력)는 그대로 쓴다.
 - `rev.py` — 형광펜 개정 번호·색·변경 이력. 새 앱은 REV=1로 시작.
-- `make_all.py` — 도면들을 한 장으로 합치고 draw.io 페이지를 만든다(섹션 목록·크기를 새 앱에 맞게 수정).
+- `make_all.py` — 도면들을 한 장으로 합치고 draw.io 페이지를 만든다(섹션 목록·크기를 새 앱에 맞게 수정). 개별 도면은 `parts/`에, 통합 도면은 그 상위 폴더에 둔다(`make_all.py <산출물 폴더>`가 `<산출물 폴더>/parts`를 읽음).
 - `make_logcheck.py` + `logcheck_data.py` — 확인표 도면. 데이터(시나리오 S, 항목 Q)만 바꾼다.
 - 사용: `python3 -I <생성기>.py <출력폴더>` (출력: `.svg`, `.drawio`). PNG는 아래 렌더링 명령으로.
 
