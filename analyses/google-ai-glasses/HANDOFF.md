@@ -18,6 +18,7 @@
 
 | 파일 | 내용 | 언제 |
 |---|---|---|
+| `google-ai-glasses.png` (`.svg`) | **탭 3개(구조도·순서도·용어)를 세로로 이어 붙인 한 장** — 한 번에 훑어볼 때 | |
 | `pages/google-ai-glasses-1-core.png` (`.svg`) | **핵심 구조도**: 5개 줄(안경·무선·Glasses Core·Google 앱·Samsung 앱) × 6단계(호출→대화 시작→마이크→정리·답변→소리 출력→카메라), 하단에 입출력 경로표·Gemini/Bixby 비교·가상 기기 설명·**확인 필요 질문** | **먼저 이것** |
 | `pages/google-ai-glasses-2-sequence.png` | **시간 순서도**: Gemini 33단계, Bixby 27단계를 함수 호출 단위로 | 순서·호출 관계를 볼 때 |
 | `pages/google-ai-glasses-3-glossary.png` | 용어 설명 (약어 풀이) | 약어가 낯설 때 |
@@ -47,8 +48,8 @@ APK와 디컴파일 결과는 용량·저작권 문제로 **저장소에 넣지 
 3. 디컴파일: dex를 하나씩 jadx로. 큰 앱(GSA)은 **필요한 dex만** (전체는 RAM 16 GB에서 실패함)
    ```
    unzip -o base.apk 'classes*.dex' -d dex/
-   javac -cp <jadx-all.jar> tools/JadxDump.java -d <도구폴더>
-   java -Xmx4g -cp <jadx-all.jar>:<도구폴더> JadxDump <절대경로>/classesN.dex <절대경로>/<앱>N_jadx 4
+   source ~/app-flow-kit/env.sh        # skill/app-flow-analysis/scripts/setup_tools.sh --install 로 만든 키트
+   jadx-dex dex/classesN.dex <앱>N_jadx 4
    ```
    - `evidence.md`의 `gsaN`은 GSA `classesN.dex`(N=1이면 `classes.dex`)를 디컴파일한 폴더입니다.
    - 어느 dex에 어떤 클래스가 있는지는 `grep -a -c '<문자열>' dex/classes*.dex`로 먼저 찾습니다.
@@ -133,7 +134,7 @@ APK와 디컴파일 결과는 용량·저작권 문제로 **저장소에 넣지 
   - 하단 "확인 필요" 칸: 질문별로 ✔(맞음) / ✘(다름, 실제 결과)를 표시합니다.
   - "(추정)", "미확인", "조건 미확인"이라고 쓴 상자: Google 앱 답변 음성 재생, Bixby 답변 음성 재생, Google 앱 카메라 사용, 가상 기기 칸
 - 시간 순서도 탭의 Gemini TTS 메모, Bixby 메모
-- 문구는 `tools/diagram_gen/core_texts.py`(핵심 구조도), `gen_seq.py`(시간 순서도), `gen_glossary.py`(용어)에서 고친 뒤 `sh tools/build_diagrams.sh` → drawio와 `pages/*.png|svg` 재생성
+- 문구는 `tools/diagram_gen/core_texts.py`(핵심 구조도), `gen_seq.py`(시간 순서도), `gen_glossary.py`(용어)에서 고친 뒤 `sh tools/build_diagrams.sh` → drawio, `pages/*.png|svg`, 한 장짜리 `google-ai-glasses.png|svg` 재생성
 
 ---
 
