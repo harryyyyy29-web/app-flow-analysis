@@ -3,7 +3,7 @@
 각 단계 끝에서 사용자에게 한두 줄로 진행 상황을 알린다. 오래 걸리는 분석은 "지금 무엇을 하는 중인지"를 알려 준다.
 
 ## 0. 도구 점검
-`scripts/setup_tools.sh`(점검만). 빠진 게 있으면 목록을 보여 주고 사용자가 동의하면 `--install`. REA(리버스 엔지니어링 MCP)는 설치 스크립트가 못 깐다. 등록돼 있는지만 확인하고, 없으면 사용자에게 알린다. REA가 없어도 dexdump + strings + llvm-objdump + 아래 보조 스크립트로 같은 분석을 할 수 있다(느리고 수동).
+`scripts/setup_tools.sh`(점검만). 빠진 게 있으면 목록을 보여 주고 사용자가 동의하면 `--install`. REA(리버스 엔지니어링 MCP)와 그 도구 묶음(Node.js, Ghidra, JADX 어댑터, apktool, JDK 21)도 같은 스크립트가 설치하고 Claude Code에 등록한다(등록은 Claude Code 설정을 바꾸므로 계획에 명시되며 `--no-register`로 뺄 수 있음). 이미 REA 키트가 있으면 그것을 그대로 쓴다. REA가 없어도 dexdump + strings + llvm-objdump + 아래 보조 스크립트로 같은 분석을 할 수 있다(느리고 수동).
 
 ## 1. 작업 폴더 준비
 `scripts/prepare_workspace.sh <패키지> <작업폴더> [시리얼]` → APK, dex 디스어셈블리, .so, 네이티브 문자열 목록, 패키지 정보.
