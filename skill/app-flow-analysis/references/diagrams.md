@@ -23,6 +23,22 @@
 
 Meta AI 전용 문구가 코드 안에 박혀 있으니 **복사한 뒤 전부 새 앱 내용으로 교체**하고, 안 쓰는 부분은 지운다(남은 Meta AI 문구가 없는지 grep으로 확인).
 
+## 방법 2: draw.io 탭 방식 (여러 앱 비교에 적합, Google AI 안경에서 사용)
+템플릿은 `examples/drawio-grid-generators/`. drawio XML을 직접 만들고, 탭(페이지)마다 생성기 하나를 둔다.
+
+| 생성기 | 탭 | 바꿀 곳 |
+|---|---|---|
+| `gen_core.py` | **핵심 구조도**: 가로 단계(phase) × 세로 줄(lane = 장치 · 무선 구간 · 앱별) 격자. 아래에 패널(입출력 경로표 · 비교표 · 개념 설명 · **확인 필요 질문** · 범례) | 박스 문구는 `core_texts.py`의 키별 (제목, 본문)만 고친다 |
+| `gen_seq.py` | **시간 순서도**: 생명선(lifeline) + 번호 붙은 함수 호출 화살표 + 메모 + 구간/분기 틀. 시나리오별로 한 덩어리씩(예: Gemini 33단계, Bixby 27단계) | (종류 m/v/note, 보내는 쪽, 받는 쪽, 함수명, 설명) 튜플 목록 |
+| `gen_glossary.py` | **용어 설명** 표 | 용어·풀이 목록 |
+| `palette.py` | 개념별 색 (장치 보라 · 중계 노랑 · 앱 A 파랑 · 앱 B 초록 · 서버/무선 회색 점선 · 정책 빨강), 선 종류(제어/오디오/영상/파일) | 새 앱의 개념에 맞게 |
+
+- 실행 순서: 빈 `<mxfile>` → `gen_core.py` → `gen_seq.py` → `gen_glossary.py`. 각 생성기는 자기 탭만 바꿔 끼운다.
+- 내보내기(draw.io 데스크톱 CLI): `draw.io -x -f png -p <탭번호(1부터)> -s 1 -b 10 -o out.png file.drawio` (`-f svg`도 같음).
+  - macOS 경로: `/Applications/draw.io.app/Contents/MacOS/draw.io`
+- 예시 빌드 스크립트: `analyses/google-ai-glasses/tools/build_diagrams.sh`
+- 문구 안 줄바꿈은 `\n`을 쓴다. 정규식 치환(`re.sub`)의 바꿀 문자열에 `\n`이 있으면 실제 줄바꿈으로 바뀌어 파이썬 문법이 깨진다 → `str.replace`나 lambda 치환을 쓰고 `compile()`로 확인한다.
+
 ## 렌더링과 확인 (반드시)
 Ubuntu에서는 Chrome 실행 파일이 `google-chrome`(또는 `chromium`), 이미지 자르기는 ImageMagick(`convert in.png -crop <너비>x<높이>+<x>+<y> out.png`), 한글 글꼴은 `fonts-noto-cjk`가 필요하다(없으면 한글이 네모로 나옴). 아래는 macOS 기준 명령.
 ```
@@ -40,3 +56,5 @@ sips -c <높이> <너비> --cropOffset <y> <x> in.png --out out.png    # 구역�
 - 박스 높이를 글자 수로 추정하지 않아 넘침 → 줄바꿈 폭 계산 함수로 높이를 자동 산정.
 - 한 장에 너무 많은 내용 → 이해에 필요한 핵심만 풀어 쓰고, 세부는 확대 도면이나 `evidence.md`로.
 - 같은 내용이 여러 도면에 → 한 곳에만 두고 나머지는 "▶ 자세히" 포인터.
+- 도면 파일이 여러 개로 늘어남 → 사용자는 "한 파일만 보면 다 보이게"를 원한다. 탭 여러 개인 drawio 하나 + 탭별 PNG/SVG로 합치고, 옛 파일은 `archive/`로 옮긴다(지우기 전 확인).
+- 색이 알록달록해짐 → 개념별 색만(`conventions.md`).

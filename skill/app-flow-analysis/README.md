@@ -19,4 +19,5 @@ scripts/setup_tools.sh --skill            # 이 스킬을 ~/.claude/skills/app-f
 ## 구성
 - `SKILL.md` 원칙과 큰 흐름, `references/` 규칙·절차·분석 요령·도면 만드는 법
 - `scripts/` 도구 설치/점검, 작업 폴더 준비, 문자열·함수 분석 도우미
-- `examples/` Meta AI 분석의 인수인계 문서·체크리스트·도면 생성기 원본
+- `examples/` Meta AI 분석의 인수인계 문서·체크리스트·SVG 도면 생성기(`meta-ai-generators/`), Google AI 안경 분석의 draw.io 탭 생성기(`drawio-grid-generators/`)
+- `scripts/JadxDump.java` 큰 앱의 dex를 하나씩 headless 디컴파일, `scripts/device_snapshot.sh` 실기기 상태 스냅샷(읽기 전용)

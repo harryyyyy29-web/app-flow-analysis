@@ -8,13 +8,13 @@
 #   setup_tools.sh --install --yes     확인 없이 설치
 #
 # 옵션
-#   --extras                   jadx, apktool, JDK 도 점검/설치 (지금까지의 분석에는 쓰지 않았지만 새 앱 분석에 유용)
+#   --extras                   jadx, apktool, JDK 도 점검/설치 (Java/Kotlin 위주 앱·여러 앱 연동 분석에 필요 — Google AI 안경 분석에서 사용)
 #   --accept-android-licenses  Android SDK build-tools 설치에 필요한 라이선스에 동의 (직접 읽어 본 뒤에만 사용)
 #   --skill                    이 스킬(app-flow-analysis)을 ~/.claude/skills 에 복사 (이미 있으면 건너뜀)
 #   --force-skill              --skill 과 함께: 이미 있어도 덮어씀
 #
 # 필수: adb, dexdump(Android build-tools), llvm-objdump(Xcode Command Line Tools), python3
-# 있으면 좋음: Google Chrome(도면 PNG 내보내기), draw.io(도면 편집)
+# 있으면 좋음: Google Chrome(SVG 도면 PNG 내보내기), draw.io(도면 편집 · draw.io CLI로 drawio→PNG/SVG 내보내기)
 # 설치할 수 없고 점검만 함: REA(리버스 엔지니어링 MCP)
 # macOS 기본 제공: strings, sips, unzip
 # Ubuntu: apt 로 설치(sudo 필요). 단 dexdump(Android build-tools)와 Chrome 은 apt 로 깔 수 없어 안내만 함
