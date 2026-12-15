@@ -9,20 +9,22 @@
 # 버전·체크섬 출처: REA 강의 설치 스크립트(2026-11-19 확인) + nodejs.org SHASUMS256, Adoptium .sha256.txt,
 #                  Google repository2-3.xml (Linux 항목, 2026-12-15 확인)
 #
-# 사용: bash setup_kit.sh [--yes] [--accept-android-licenses] [--with-ghidra] [--no-rea-register] [--plan]
+# 사용: bash setup_kit.sh [--yes] [--accept-android-licenses] [--with-ghidra] [--client=codex|claude_code|both] [--no-rea-register] [--plan]
 #   --yes                       확인 없이 진행
 #   --accept-android-licenses   Android SDK 라이선스에 동의(직접 읽어 본 뒤). 없으면 실행 중에 묻는다
 #   --with-ghidra               Ghidra 12.1.4 도 설치(네이티브 .so 깊은 분석용, Apple Silicon + macOS 26 이상만)
-#   --no-rea-register           REA 를 Claude Code MCP 로 등록하는 단계를 건너뜀
+#   --client=<codex|claude_code|both>  REA 를 MCP 로 등록할 AI 도구. 생략하면 설치된 것(codex, claude)을 모두
+#   --no-rea-register           REA MCP 등록 단계를 건너뜀
 #   --plan                      무엇을 받을지 보여 주기만 함
 # 설치 후: source ~/app-flow-kit/env.sh  (그 창에서만 키트 도구가 잡힘)
 
 main() {
-  local YES=0 LIC=0 GHIDRA_ON=0 NO_REG=0 PLAN=0 a
+  local YES=0 LIC=0 GHIDRA_ON=0 NO_REG=0 PLAN=0 CLIENT_OPT= a
   for a in "$@"; do
     case "$a" in
       --yes) YES=1 ;; --accept-android-licenses) LIC=1 ;; --with-ghidra) GHIDRA_ON=1 ;;
       --no-rea-register) NO_REG=1 ;; --plan) PLAN=1 ;;
+      --client=*) CLIENT_OPT=${a#--client=} ;;
       -h|--help) sed -n '2,22p' "$0"; return 0 ;;
       *) echo "모르는 옵션: $a (도움말: -h)"; return 2 ;;
     esac
@@ -99,7 +101,16 @@ main() {
   echo "  Node.js ${NV#v} + REA $REA_VERSION      리버스 엔지니어링 MCP (rea-agents)"
   echo "  jadx-dex (JadxDump 래퍼)       dex 하나씩 headless 디컴파일"
   if [ "$GHIDRA_ON" = 1 ]; then echo "  Ghidra 12.1.4                  네이티브(.so) 디컴파일 (약 440 MB)"; fi
-  [ "$NO_REG" = 0 ] && echo "  + REA 를 Claude Code MCP 로 등록 (rea setup --client claude_code)"
+  local CLIENTS="" c
+  case "$CLIENT_OPT" in
+    codex|claude_code) CLIENTS=$CLIENT_OPT ;; both) CLIENTS="codex claude_code" ;;
+    "") command -v codex >/dev/null && CLIENTS="codex"; command -v claude >/dev/null && CLIENTS="$CLIENTS claude_code" ;;
+    *) echo "--client 는 codex, claude_code, both 중 하나"; return 2 ;;
+  esac
+  if [ "$NO_REG" = 0 ]; then
+    if [ -n "${CLIENTS// /}" ]; then echo "  + REA 를 MCP 로 등록:$(for c in $CLIENTS; do printf ' %s' "$c"; done)  (rea setup --client …)"
+    else echo "  + REA MCP 등록: codex/claude 명령이 없어 건너뜀 (설치 후 다시 실행하거나 --client= 지정)"; fi
+  fi
   echo "용량: 약 1 GB (Ghidra 포함 시 약 1.5 GB)"
   [ "$PLAN" = 1 ] && return 0
   if [ "$YES" != 1 ]; then
@@ -227,30 +238,20 @@ EOS
     echo "export PATH=\"$KIT/bin:$KIT/node/bin:$KIT/npm/bin:$JHOME/bin:$KIT/apktool:$SDK/platform-tools:$BT:$SDK/cmdline-tools/latest/bin:\$PATH\""
   } > "$KIT/env.sh"
 
-  if [ "$NO_REG" = 0 ]; then
+  if [ "$NO_REG" = 0 ] && [ -n "${CLIENTS// /}" ]; then
     step 'REA MCP 등록'
-    if ! command -v claude >/dev/null; then say '  건너뜀: claude 명령이 없습니다. Claude Code 설치 후 다시 실행하세요.'
-    else
-      "$KIT/npm/bin/rea" setup --client claude_code --dry-run > "$KIT/rea-setup-plan.txt" 2>&1
-      say "  등록 계획: $KIT/rea-setup-plan.txt (Claude Code 설정 파일과 REA 스킬이 바뀝니다)"
+    for c in $CLIENTS; do
+      "$KIT/npm/bin/rea" setup --client "$c" --dry-run > "$KIT/rea-setup-plan-$c.txt" 2>&1
+      say "  [$c] 등록 계획: $KIT/rea-setup-plan-$c.txt (그 도구의 설정 파일과 REA 스킬이 바뀝니다)"
       local go=$YES
-      if [ "$YES" != 1 ]; then printf "  이 계획대로 REA 를 등록할까요? [y/N] "; read -r a; case "$a" in y|Y|yes) go=1 ;; esac; fi
-      if [ "$go" = 1 ]; then
-        if "$KIT/npm/bin/rea" setup --client claude_code --yes > "$KIT/rea-setup-log.txt" 2>&1; then
-          # rea setup 은 apktool 경로를 기록하지 않으므로 등록 항목의 env 에 REA_APKTOOL_COMMAND 만 추가한다(백업 후)
-          "$KIT/node/bin/node" -e '
-            const fs=require("fs"),p=process.env.HOME+"/.claude.json";
-            if(!fs.existsSync(p)) process.exit(0);
-            const d=JSON.parse(fs.readFileSync(p,"utf8")), r=d.mcpServers&&d.mcpServers.rea;
-            if(!r){console.log("  (rea 등록 항목을 찾지 못해 apktool 경로는 건너뜀)");process.exit(0);}
-            fs.copyFileSync(p,p+".app-flow-kit.bak");
-            r.env=Object.assign({},r.env||{},{REA_APKTOOL_COMMAND:process.argv[1]});
-            fs.writeFileSync(p,JSON.stringify(d,null,2));
-            console.log("  REA_APKTOOL_COMMAND 추가함 (백업: "+p+".app-flow-kit.bak)");' "$KIT/apktool/apktool" | tee -a "$LOG"
-          say '  등록함. Claude Code 를 다시 열어야 적용됩니다.'
-        else say "  경고: rea setup 실패. $KIT/rea-setup-log.txt 확인"; fi
-      else say '  등록하지 않음'; fi
-    fi
+      if [ "$YES" != 1 ]; then printf "  [$c] 이 계획대로 REA 를 등록할까요? [y/N] "; read -r a; case "$a" in y|Y|yes) go=1 ;; esac; fi
+      if [ "$go" != 1 ]; then say "  [$c] 등록하지 않음"; continue; fi
+      if ! "$KIT/npm/bin/rea" setup --client "$c" --yes > "$KIT/rea-setup-log-$c.txt" 2>&1; then
+        say "  [$c] 경고: rea setup 실패. $KIT/rea-setup-log-$c.txt 확인"; continue; fi
+      # rea setup 은 apktool 경로를 기록하지 않으므로 등록 항목의 env 에 REA_APKTOOL_COMMAND 만 추가한다(백업 후)
+      "$KIT/node/bin/node" "$HERE/rea_add_apktool_env.js" "$c" "$KIT/apktool/apktool" 2>&1 | tee -a "$LOG"
+      say "  [$c] 등록함. $([ "$c" = codex ] && echo Codex || echo 'Claude Code') 를 다시 열어야 적용됩니다."
+    done
     done_step 'REA MCP 등록'
   fi
 
@@ -265,7 +266,7 @@ EOS
   printf '  %-22s %s\n' "node"     "$("$KIT/node/bin/node" --version 2>/dev/null)"
   printf '  %-22s %s\n' "rea"      "$("$KIT/npm/bin/rea" --version 2>/dev/null)"
   echo "  REA 엔진 점검: $KIT/npm/bin/rea doctor   (source $KIT/env.sh 후)"
-  echo "다음: source \"$KIT/env.sh\"   — 그 창에서 claude 를 실행하면 키트 도구가 잡힙니다."
+  echo "다음: source \"$KIT/env.sh\"   — 그 창에서 codex(또는 claude)를 실행하면 키트 도구가 잡힙니다."
   return 0
 }
 

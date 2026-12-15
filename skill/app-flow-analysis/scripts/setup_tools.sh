@@ -10,20 +10,21 @@
 # 옵션
 #   --accept-android-licenses  Android SDK 라이선스에 동의 (직접 읽어 본 뒤에만 사용)
 #   --with-ghidra              Ghidra 12.1.4 도 설치 (네이티브 .so 깊은 분석용, Apple Silicon + macOS 26 이상)
-#   --no-rea-register          REA 를 Claude Code MCP 로 등록하는 단계를 건너뜀
-#   --skill                    이 스킬(app-flow-analysis)을 ~/.claude/skills 에 복사 (이미 있으면 건너뜀)
+#   --client=<codex|claude_code|both>  REA 등록·스킬 복사 대상. 생략하면 설치된 것(codex, claude) 모두
+#   --no-rea-register          REA MCP 등록 단계를 건너뜀
+#   --skill                    이 스킬을 복사: Codex → ~/.agents/skills, Claude Code → ~/.claude/skills (이미 있으면 건너뜀)
 #   --force-skill              --skill 과 함께: 이미 있어도 덮어씀
 #
 # 설치되는 것
 #   1) 분석 키트 (scripts/setup_kit.sh, 관리자 권한 불필요, ~/app-flow-kit 한 폴더, 버전·체크섬 고정)
 #      JDK 21 · Android platform-tools(adb) · build-tools 36.1.0(dexdump) · jadx 엔진(jadx-headless-mcp 0.7.1)
-#      · jadx-dex(JadxDump) · apktool 3.0.3 · Node 26 · REA 6.8.0 (+ Claude Code MCP 등록) · [선택] Ghidra
+#      · jadx-dex(JadxDump) · apktool 3.0.3 · Node 26 · REA 6.8.0 (+ Codex / Claude Code MCP 등록) · [선택] Ghidra
 #   2) 시스템 도구 (brew / apt)
 #      llvm-objdump(네이티브 .so 분석) · python3 · strings · unzip · draw.io(도면 편집·PNG/SVG 내보내기)
 #      · Chrome(SVG 도면 PNG) · [Linux] ImageMagick · 한글 글꼴(fonts-noto-cjk)
-# 직접 해야 하는 것: Claude Code 설치·로그인, Homebrew 설치(macOS), sudo 비밀번호(Linux), 폰 USB 디버깅 허용
+# 직접 해야 하는 것: Codex 또는 Claude Code 설치·로그인, Homebrew 설치(macOS), sudo 비밀번호(Linux), 폰 USB 디버깅 허용
 
-INSTALL=0; YES=0; ACCEPT_LIC=0; GHIDRA=0; NO_REG=0; SKILL=0; FORCE_SKILL=0
+INSTALL=0; YES=0; ACCEPT_LIC=0; GHIDRA=0; NO_REG=0; SKILL=0; FORCE_SKILL=0; CLIENT_OPT=
 for a in "$@"; do
   case "$a" in
     --install) INSTALL=1 ;;
@@ -31,6 +32,7 @@ for a in "$@"; do
     --accept-android-licenses) ACCEPT_LIC=1 ;;
     --with-ghidra) GHIDRA=1 ;;
     --no-rea-register) NO_REG=1 ;;
+    --client=*) CLIENT_OPT="${a#--client=}" ;;
     --extras) ;;  # 예전 옵션: 이제 jadx·apktool·JDK 는 기본 설치 대상
     --skill) SKILL=1 ;;
     --force-skill) FORCE_SKILL=1 ;;
@@ -69,7 +71,18 @@ find_jadxdex() { have jadx-dex && [ -f "$KIT/tools/JadxDump.class" ] && command 
 find_apktool() { have apktool && echo "$(command -v apktool) ($(apktool --version 2>/dev/null))"; }
 find_node() { have node && { local v; v=$(node --version); ver_ge "${v#v}" 24.22.0 && echo "$(command -v node) ($v)"; }; }
 find_rea() { have rea && { local v; v=$(rea --version 2>/dev/null); [ "$v" = 6.8.0 ] && echo "$(command -v rea) ($v)"; }; }
-find_rea_reg() { have claude && claude mcp list 2>/dev/null | grep -E '^rea:' | sed -E 's/^rea: *//' | cut -c1-70; }
+find_rea_reg() { # $1 = codex | claude_code
+  if [ "$1" = codex ]; then
+    local f="${CODEX_HOME:-$HOME/.codex}/config.toml"
+    grep -A3 -E '^[[:space:]]*\[mcp_servers\.("?)rea("?)\][[:space:]]*$' "$f" 2>/dev/null | grep -m1 '^command' | cut -c1-70
+  else have claude && claude mcp list 2>/dev/null | grep -E '^rea:' | sed -E 's/^rea: *//' | cut -c1-70; fi
+}
+case "$CLIENT_OPT" in
+  codex|claude_code) CLIENTS="$CLIENT_OPT" ;; both) CLIENTS="codex claude_code" ;;
+  "") CLIENTS=""; have codex && CLIENTS="codex"; have claude && CLIENTS="$CLIENTS claude_code" ;;
+  *) echo "--client 는 codex, claude_code, both 중 하나"; exit 2 ;;
+esac
+CLIENTS="$(echo $CLIENTS)"
 find_chrome() {
   [ -d "/Applications/Google Chrome.app" ] && { echo "/Applications/Google Chrome.app"; return; }
   for c in google-chrome google-chrome-stable chromium chromium-browser; do command -v "$c" && return; done
@@ -100,13 +113,18 @@ check "apktool"                    "리소스·매니페스트 디코딩"       
 check "Node.js 24.22+"             "REA 실행"                        "$(find_node)"    kit
 check "REA 6.8.0 (rea-agents)"     "리버스 엔지니어링 MCP"           "$(find_rea)"     kit
 if [ "$GHIDRA" = 1 ]; then check "Ghidra"  "네이티브 디컴파일 (선택)" "${GHIDRA_INSTALL_DIR:-}" kit; fi
-echo "[Claude Code 연결]"
-if have claude; then row "Claude Code" "있음" "$(claude --version 2>/dev/null | head -1)"
-  REG="$(find_rea_reg)"
-  if [ -n "$REG" ]; then row "REA MCP 등록" "등록됨" "$REG"
-  else row "REA MCP 등록" "없음" "(키트 설치 때 rea setup 으로 등록)"; [ "$NO_REG" = 0 ] && { printf '%s\n' "${TODO[@]}" | grep -qx kit || TODO+=("kit"); }; fi
-else row "Claude Code" "없음" "(직접 설치)"
-  NOTES+=("Claude Code 설치: curl -fsSL https://claude.ai/install.sh | bash  → 새 터미널에서 claude 로 로그인. 그 뒤 이 스크립트를 다시 실행하면 REA 를 등록합니다.")
+echo "[AI 도구 연결]"
+have codex && row "Codex" "있음" "$(codex --version 2>/dev/null | head -1)"
+have claude && row "Claude Code" "있음" "$(claude --version 2>/dev/null | head -1)"
+if [ -z "$CLIENTS" ]; then
+  row "Codex / Claude Code" "없음" "(직접 설치)"
+  NOTES+=("Codex 또는 Claude Code 를 먼저 설치·로그인하세요 (예: npm i -g @openai/codex 후 codex 실행해 로그인). 그 뒤 이 스크립트를 다시 실행하면 REA 를 등록합니다.")
+else
+  for c in $CLIENTS; do
+    REG="$(find_rea_reg "$c")"
+    if [ -n "$REG" ]; then row "REA MCP 등록 ($c)" "등록됨" "$REG"
+    else row "REA MCP 등록 ($c)" "없음" "(키트 설치 때 rea setup 으로 등록)"; [ "$NO_REG" = 0 ] && { printf '%s\n' "${TODO[@]}" | grep -qx kit || TODO+=("kit"); }; fi
+  done
 fi
 echo "[시스템 도구]"
 check "llvm-objdump"               "네이티브 .so 분석"               "$(find_objdump)" clt
@@ -129,7 +147,7 @@ fi
 echo
 if [ "${#TODO[@]}" -eq 0 ]; then echo "빠진 도구가 없습니다."; else echo "빠진 항목: ${TODO[*]}"; fi
 for n in "${NOTES[@]}"; do echo "※ $n"; done
-[ -f "$KIT/env.sh" ] && echo "※ 키트 도구를 쓰려면 분석 창에서 먼저: source \"$KIT/env.sh\"  (그 창에서 claude 실행)"
+[ -f "$KIT/env.sh" ] && echo "※ 키트 도구를 쓰려면 분석 창에서 먼저: source \"$KIT/env.sh\"  (그 창에서 codex 또는 claude 실행)"
 
 apt_install() { sudo apt-get install -y "$@"; }
 install_item() {
@@ -140,6 +158,7 @@ install_item() {
       [ "$ACCEPT_LIC" = 1 ] && args+=(--accept-android-licenses)
       [ "$GHIDRA" = 1 ] && args+=(--with-ghidra)
       [ "$NO_REG" = 1 ] && args+=(--no-rea-register)
+      [ -n "$CLIENT_OPT" ] && args+=("--client=$CLIENT_OPT")
       KIT_DIR="$KIT" bash "$SCRIPT_DIR/setup_kit.sh" "${args[@]}" ;;
     clt)
       if [ "$APT" = 1 ]; then apt_install llvm
@@ -179,15 +198,20 @@ if [ "$INSTALL" = 1 ] && [ "${#TODO[@]}" -gt 0 ]; then
   done
   echo; echo "== 설치 후 다시 점검 =="
   RE=(); [ "$GHIDRA" = 1 ] && RE+=(--with-ghidra); [ "$NO_REG" = 1 ] && RE+=(--no-rea-register)
-  [ "$SKILL" = 1 ] && RE+=(--skill); [ "$FORCE_SKILL" = 1 ] && RE+=(--force-skill)
+  [ "$SKILL" = 1 ] && RE+=(--skill); [ "$FORCE_SKILL" = 1 ] && RE+=(--force-skill); [ -n "$CLIENT_OPT" ] && RE+=("--client=$CLIENT_OPT")
   exec "$0" "${RE[@]}"
 elif [ "$INSTALL" = 0 ] && [ "${#TODO[@]}" -gt 0 ]; then
   echo "설치하려면: $0 --install   (Android SDK 라이선스에 동의한다면 --accept-android-licenses 도)"
 fi
 
 if [ "$SKILL" = 1 ]; then
-  SKILL_SRC="$(cd "$SCRIPT_DIR/.." && pwd)"; DEST="$HOME/.claude/skills/app-flow-analysis"
-  if [ -e "$DEST" ] && [ "$FORCE_SKILL" != 1 ]; then echo "스킬이 이미 있습니다: $DEST (덮어쓰려면 --force-skill)"
-  else mkdir -p "$HOME/.claude/skills"; rm -rf "$DEST"; cp -R "$SKILL_SRC" "$DEST" && echo "스킬을 설치했습니다: $DEST (새 Claude Code 세션부터 적용)"; fi
+  SKILL_SRC="$(cd "$SCRIPT_DIR/.." && pwd)"
+  [ -z "$CLIENTS" ] && echo "스킬 복사: codex/claude 가 없어 건너뜀 (--client= 로 지정 가능)"
+  for c in $CLIENTS; do
+    if [ "$c" = codex ]; then DIR="$HOME/.agents/skills"; else DIR="$HOME/.claude/skills"; fi
+    DEST="$DIR/app-flow-analysis"
+    if [ -e "$DEST" ] && [ "$FORCE_SKILL" != 1 ]; then echo "스킬이 이미 있습니다: $DEST (덮어쓰려면 --force-skill)"
+    else mkdir -p "$DIR"; rm -rf "$DEST"; cp -R "$SKILL_SRC" "$DEST" && echo "스킬을 설치했습니다 ($c): $DEST (새 세션부터 적용)"; fi
+  done
 fi
 exit $FAIL
