@@ -17,7 +17,8 @@ set -u
 PKG="${1:-}"; WORK="${2:-}"; SER="${3:-}"
 [ -z "$PKG" ] || [ -z "$WORK" ] && { sed -n 2,16p "$0"; exit 2; }
 
-SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+if [ "$(uname)" = Darwin ]; then DEF_SDK="$HOME/Library/Android/sdk"; else DEF_SDK="$HOME/Android/Sdk"; fi
+SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$DEF_SDK}}"
 ADB="$(command -v adb || echo "$SDK/platform-tools/adb")"
 [ -x "$ADB" ] || { echo "adb 를 찾지 못했습니다. setup_tools.sh 를 먼저 실행하세요."; exit 1; }
 DEXDUMP="$(command -v dexdump || ls "$SDK"/build-tools/*/dexdump 2>/dev/null | sort -V | tail -1)"

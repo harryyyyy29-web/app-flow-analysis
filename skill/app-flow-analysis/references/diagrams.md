@@ -24,6 +24,7 @@
 Meta AI 전용 문구가 코드 안에 박혀 있으니 **복사한 뒤 전부 새 앱 내용으로 교체**하고, 안 쓰는 부분은 지운다(남은 Meta AI 문구가 없는지 grep으로 확인).
 
 ## 렌더링과 확인 (반드시)
+Ubuntu에서는 Chrome 실행 파일이 `google-chrome`(또는 `chromium`), 이미지 자르기는 ImageMagick(`convert in.png -crop <너비>x<높이>+<x>+<y> out.png`), 한글 글꼴은 `fonts-noto-cjk`가 필요하다(없으면 한글이 네모로 나옴). 아래는 macOS 기준 명령.
 ```
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
   --hide-scrollbars --force-device-scale-factor=1 --window-size=<W>,<H> \

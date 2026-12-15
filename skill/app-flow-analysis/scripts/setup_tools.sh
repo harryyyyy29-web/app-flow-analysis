@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 앱 정적 분석 도구 점검·설치 스크립트 (macOS, Apple Silicon/Intel)
+# 앱 정적 분석 도구 점검·설치 스크립트 (macOS, Ubuntu/Debian 계열 Linux)
 #
 # 기본 동작은 "점검만" 입니다. 아무것도 설치하지 않습니다.
 #
@@ -17,6 +17,8 @@
 # 있으면 좋음: Google Chrome(도면 PNG 내보내기), draw.io(도면 편집)
 # 설치할 수 없고 점검만 함: REA(리버스 엔지니어링 MCP)
 # macOS 기본 제공: strings, sips, unzip
+# Ubuntu: apt 로 설치(sudo 필요). 단 dexdump(Android build-tools)와 Chrome 은 apt 로 깔 수 없어 안내만 함
+#         (build-tools 는 Google 명령줄 도구의 sdkmanager 가 있으면 자동 설치).
 
 INSTALL=0; YES=0; EXTRAS=0; ACCEPT_LIC=0; SKILL=0; FORCE_SKILL=0
 for a in "$@"; do
@@ -33,11 +35,15 @@ for a in "$@"; do
 done
 
 BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-36.0.0}"
-SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+OS="$(uname)"
+if [ "$OS" = Darwin ]; then DEF_SDK="$HOME/Library/Android/sdk"; else DEF_SDK="$HOME/Android/Sdk"; fi
+SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$DEF_SDK}}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-if [ "$(uname)" != "Darwin" ]; then
-  echo "이 스크립트는 macOS 기준입니다(현재: $(uname)). 점검 결과만 참고하고 설치는 직접 하세요."
+APT=0
+if [ "$OS" = Linux ] && command -v apt-get >/dev/null 2>&1; then APT=1; fi
+if [ "$OS" != Darwin ] && [ "$APT" = 0 ]; then
+  echo "지원하는 환경은 macOS 와 apt 기반 Linux(Ubuntu/Debian) 입니다(현재: $OS). 점검 결과만 참고하고 설치는 직접 하세요."
   [ "$INSTALL" = 1 ] && { echo "설치를 중단합니다."; exit 1; }
 fi
 
@@ -53,7 +59,8 @@ find_dexdump() {
 }
 find_objdump() {
   have llvm-objdump && { command -v llvm-objdump; return; }
-  [ -x /Library/Developer/CommandLineTools/usr/bin/llvm-objdump ] && echo /Library/Developer/CommandLineTools/usr/bin/llvm-objdump
+  [ -x /Library/Developer/CommandLineTools/usr/bin/llvm-objdump ] && { echo /Library/Developer/CommandLineTools/usr/bin/llvm-objdump; return; }
+  ls /usr/bin/llvm-objdump-* /usr/lib/llvm-*/bin/llvm-objdump 2>/dev/null | sort -V | tail -1
 }
 find_sdkmanager() {
   have sdkmanager && { command -v sdkmanager; return; }
@@ -66,7 +73,12 @@ find_java() {
   # macOS 의 /usr/bin/java 는 실제 JDK 가 없어도 존재하는 껍데기라 실행해서 확인한다
   java -version >/dev/null 2>&1 && echo "$(command -v java)"
 }
-find_chrome() { [ -d "/Applications/Google Chrome.app" ] && echo "/Applications/Google Chrome.app"; }
+find_chrome() {
+  [ -d "/Applications/Google Chrome.app" ] && { echo "/Applications/Google Chrome.app"; return; }
+  for c in google-chrome google-chrome-stable chromium chromium-browser; do command -v "$c" && return; done
+}
+find_fonts() { fc-list 2>/dev/null | grep -qi -E "Noto Sans CJK|Noto Sans KR|NanumGothic|Apple SD Gothic" && echo "한글 글꼴 있음"; }
+find_imgcrop() { command -v sips || command -v magick || command -v convert; }
 find_drawio() { [ -d "/Applications/draw.io.app" ] && echo "/Applications/draw.io.app"; }
 find_rea() {
   have claude || return
@@ -90,10 +102,17 @@ check "dexdump"             "필수" "$(find_dexdump)" buildtools
 check "llvm-objdump"        "필수" "$(find_objdump)" clt
 if have python3; then check "python3" "필수" "$(command -v python3) ($(python3 --version 2>&1))" ""
 else check "python3" "필수" "" python; fi
-for t in strings sips unzip; do check "$t (macOS 기본)" "필수" "$(command -v $t)" ""; done
+if [ "$OS" = Darwin ]; then
+  for t in strings sips unzip; do check "$t (macOS 기본)" "필수" "$(command -v $t)" ""; done
+else
+  check "strings (binutils)" "필수" "$(command -v strings)" binutils
+  check "unzip"              "필수" "$(command -v unzip)"   unzip
+  check "이미지 자르기(ImageMagick)" "도면 확인용" "$(find_imgcrop)" imagemagick
+  check "한글 글꼴(fonts-noto-cjk)" "도면 렌더링에 필요(없으면 한글이 네모로 나옴)" "$(find_fonts)" fonts
+fi
 echo "[있으면 좋음]"
-check "Google Chrome"       "도면 PNG 내보내기" "$(find_chrome)" chrome
-check "draw.io"             "도면 편집"         "$(find_drawio)" drawio
+check "Chrome/Chromium"     "도면 PNG 내보내기" "$(find_chrome)" chrome
+if [ "$OS" = Darwin ]; then check "draw.io"             "도면 편집"         "$(find_drawio)" drawio; fi
 if [ "$EXTRAS" = 1 ]; then
   echo "[추가 도구 (--extras)]"
   check "JDK"    "jadx/apktool/sdkmanager 에 필요" "$(find_java)" jdk
@@ -105,10 +124,12 @@ REA_INFO="$(find_rea)"
 if [ -n "$REA_INFO" ]; then row "REA (MCP)" "등록됨" "$(echo "$REA_INFO" | cut -c1-60)  (연결 상태는 claude 에서 /mcp 로 확인)"
 else row "REA (MCP)" "없음" "(Claude Code 에 'rea' MCP 서버로 등록 필요)"
   NOTES+=("REA 는 이 스크립트로 설치할 수 없습니다. 보유한 REA 키트의 경로를 확인한 뒤: claude mcp add rea -- <REA 실행파일 경로> mcp  (문제가 있으면 'rea doctor')"); fi
+if [ "$OS" = Darwin ]; then
 echo "[Homebrew]"
 if have brew; then row "brew" "있음" "$(command -v brew)"
 else row "brew" "없음" "(설치 도구가 필요하면 먼저 필요)"
   NOTES+=("Homebrew 가 없습니다. 공식 설치 방법은 https://brew.sh 에 있습니다(스크립트가 대신 실행하지 않습니다)."); fi
+fi
 
 # build-tools 는 SDK 만 있으면 되고 java 와 sdkmanager 가 필요할 수 있어 같이 계획한다
 if printf '%s\n' "${TODO[@]}" | grep -qx buildtools; then
@@ -127,7 +148,35 @@ if [ -n "$(find_dexdump)" ] && ! have dexdump; then
   echo "※ dexdump 는 PATH 에 없습니다. 스킬 스크립트는 자동으로 찾아 쓰지만, 직접 쓰려면: export PATH=\"$(dirname "$(find_dexdump)"):\$PATH\""
 fi
 
+apt_install() { sudo apt-get install -y "$@"; }
+install_item_linux() {
+  case "$1" in
+    clt)        apt_install llvm ;;
+    python)     apt_install python3 ;;
+    adb)        apt_install android-tools-adb ;;
+    binutils)   apt_install binutils ;;
+    unzip)      apt_install unzip ;;
+    imagemagick) apt_install imagemagick ;;
+    fonts)      apt_install fonts-noto-cjk ;;
+    jdk)        apt_install openjdk-17-jdk-headless ;;
+    jadx)       apt_install jadx ;;
+    apktool)    apt_install apktool ;;
+    chrome)     echo "※ Chrome 은 apt 로 깔 수 없습니다. https://www.google.com/chrome/ 의 .deb 를 직접 설치하거나 'sudo snap install chromium' 을 쓰세요." ; return 1 ;;
+    cmdtools)   echo "※ Android 명령줄 도구는 https://developer.android.com/studio#command-line-tools-only 에서 받아 $SDK/cmdline-tools/latest/ 에 풀어 주세요(라이선스 동의 필요). 그 뒤 이 스크립트를 다시 실행하면 build-tools 를 설치합니다."; return 1 ;;
+    buildtools) install_buildtools ;;
+  esac
+}
+install_buildtools() {
+  local sm; sm="$(find_sdkmanager)"
+  if [ -z "$sm" ]; then echo "sdkmanager 를 찾지 못해 build-tools 를 설치하지 못했습니다."; return 1; fi
+  if ! find_java >/dev/null; then echo "JDK 가 없어 build-tools 를 설치하지 못했습니다(--extras 로 JDK 설치 후 다시 실행)."; return 1; fi
+  mkdir -p "$SDK"
+  if [ "$ACCEPT_LIC" = 1 ]; then yes | "$sm" --sdk_root="$SDK" --licenses >/dev/null 2>&1
+  else echo "※ Android SDK 라이선스에 동의해야 설치됩니다. 내용을 읽어 본 뒤 --accept-android-licenses 를 붙이거나 직접 'sdkmanager --licenses' 를 실행하세요."; fi
+  "$sm" --sdk_root="$SDK" "build-tools;$BUILD_TOOLS_VERSION"
+}
 install_item() {
+  if [ "$APT" = 1 ]; then install_item_linux "$1"; return; fi
   case "$1" in
     clt)        echo "→ Xcode Command Line Tools 설치 창을 엽니다(설치는 창에서 직접 진행)"; xcode-select --install ;;
     python)     have brew && brew install python@3.13 ;;
@@ -152,7 +201,7 @@ install_item() {
 FAIL=0
 if [ "$INSTALL" = 1 ] && [ "${#TODO[@]}" -gt 0 ]; then
   # 설치 순서: JDK, 명령줄 도구, 나머지, build-tools 는 마지막
-  ORDER=(clt python adb jdk cmdtools chrome drawio jadx apktool buildtools)
+  ORDER=(clt python adb binutils unzip imagemagick fonts jdk cmdtools chrome drawio jadx apktool buildtools)
   PLAN=()
   for k in "${ORDER[@]}"; do printf '%s\n' "${TODO[@]}" | grep -qx "$k" && PLAN+=("$k"); done
   echo; echo "설치 계획: ${PLAN[*]}"
@@ -160,6 +209,7 @@ if [ "$INSTALL" = 1 ] && [ "${#TODO[@]}" -gt 0 ]; then
     read -r -p "이대로 설치할까요? [y/N] " ans
     case "$ans" in y|Y|yes) ;; *) echo "취소했습니다."; exit 0 ;; esac
   fi
+  [ "$APT" = 1 ] && { echo "(apt 패키지 목록 갱신: sudo apt-get update)"; sudo apt-get update -qq; }
   for k in "${PLAN[@]}"; do
     echo "---- 설치: $k"
     install_item "$k" || { echo "!! $k 설치 실패 또는 건너뜀"; FAIL=1; }
