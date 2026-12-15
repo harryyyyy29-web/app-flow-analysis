@@ -32,7 +32,7 @@ description: 안드로이드 앱(특히 AI·음성·카메라·기기 연동 앱
 
 - 분석할 **앱(패키지명, 여러 개일 수 있음)**, **시나리오**(한 문장: 무엇을 하면 → 앱 안에서 무슨 일이 일어나는지 알고 싶은가), **산출물을 둘 폴더**.
 - 연결된 **실기기/장치가 있는가**(예: 안경). 없으면 정적 분석만 가능하다고 처음부터 알린다.
-- 설치돼 있는 도구가 무엇인가 → `scripts/setup_tools.sh`로 점검(아무것도 설치하지 않음). 빠진 것이 있을 때만 사용자 동의를 받아 `--install`.
+- 설치돼 있는 도구가 무엇인가 → `scripts/setup_tools.sh`로 점검(아무것도 설치하지 않음). 빠진 것이 있을 때만 사용자 동의를 받아 `--install`. 키트(`~/app-flow-kit`)가 있으면 셸 명령 전에 `source ~/app-flow-kit/env.sh` (java·adb·dexdump·`jadx-dex`·apktool·rea 가 잡힘).
 
 ## 큰 흐름 (자세한 절차는 `references/workflow.md`)
 

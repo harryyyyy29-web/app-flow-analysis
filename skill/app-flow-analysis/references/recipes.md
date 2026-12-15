@@ -25,7 +25,7 @@
 ## jadx로 큰 앱 다루기 (Google 앱에서 검증)
 - 전체 디컴파일은 메모리가 모자라 실패하기 쉽다(16 GB).
   - `unzip base.apk 'classes*.dex'` 후 `grep -a -c '<문자열>' classes*.dex`로 **어느 dex에 있는지 먼저 찾고** 그 dex만 디컴파일한다.
-  - 명령: `java -Xmx4g -cp <jadx-all.jar>:<JadxDump 폴더> JadxDump <dex> <출력> 4`
+  - 명령: `jadx-dex <dex> <출력폴더> 4` (키트 설치 시. 메모리는 `JADX_XMX=6g`). 키트가 없으면 `java -Xmx4g -cp <jadx-all.jar>:<JadxDump 폴더> JadxDump <dex> <출력> 4`
   - 경로는 절대경로로, 한 번에 하나씩 실행한다.
 - 난독화된 이름 대신 쓸 실마리
   - **로그 태그**(`Ma-Robin-Ar-…` 같은 문자열)

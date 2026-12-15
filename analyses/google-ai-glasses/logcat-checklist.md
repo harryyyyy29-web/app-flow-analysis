@@ -2,7 +2,7 @@
 
 > 정적 분석으로 풀지 못한 것(서버 플래그 값, 실제 연결 규격, 기기 쪽 동작)을 안경을 연결해 확인하는 표입니다.
 > 아래 명령은 모두 **읽기 전용**입니다. `$SERIAL`은 `adb devices`로 확인한 시리얼입니다.
-> 상태 저장: `SERIAL=$SERIAL zsh tools/glasses_snapshot.sh <라벨>` → `runtime_logs/<시각>_<라벨>/SUMMARY.txt`
+> 상태 저장: `SERIAL=$SERIAL bash tools/glasses_snapshot.sh <라벨>` → `runtime_logs/<시각>_<라벨>/SUMMARY.txt`
 > ⚠️ logcat·dumpsys에는 계정·기기 정보가 섞일 수 있습니다. `runtime_logs/`는 저장소에 올리기 전에 반드시 확인하세요.
 
 ## 1. 확인 순서 (권장)

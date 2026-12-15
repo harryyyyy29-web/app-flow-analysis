@@ -1,6 +1,6 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # 안경 연동 확인용 상태 스냅샷 (읽기 전용: dumpsys / content query / logcat 덤프만 실행, 기기 설정 변경 없음)
-# 사용법: SERIAL=<adb 시리얼> zsh glasses_snapshot.sh <라벨>   예) SERIAL=XXXX zsh glasses_snapshot.sh q3_gemini_answer
+# 사용법: SERIAL=<adb 시리얼> bash glasses_snapshot.sh <라벨>   예) SERIAL=XXXX bash glasses_snapshot.sh q3_gemini_answer
 #         (기기가 1대면 SERIAL 생략 가능)  결과: $OUT_DIR(기본 ./runtime_logs)/<시각>_<라벨>/
 # 주의: logcat·dumpsys에는 계정·기기 정보가 섞일 수 있음 → 저장소에 올리기 전에 확인
 set -u

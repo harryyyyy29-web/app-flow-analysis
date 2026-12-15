@@ -1,7 +1,7 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # 실기기 상태 스냅샷 (읽기 전용: dumpsys / content query / logcat 덤프만, 기기 설정 변경 없음)
 #
-# 사용: SERIAL=<시리얼> zsh device_snapshot.sh <라벨> ["<logcat grep 패턴>"]
+# 사용: SERIAL=<시리얼> bash device_snapshot.sh <라벨> ["<logcat grep 패턴>"]
 #   환경변수
 #     SERIAL     adb 시리얼 (기기 1대면 생략 가능)
 #     OUT_DIR    결과 상위 폴더 (기본 ./runtime_logs)
@@ -21,7 +21,7 @@ for svc in audio media.audio_policy media.camera virtualdevice "activity activit
   "${A[@]}" shell dumpsys $svc > "$OUT/$f.txt" 2>&1
 done
 if [ -n "${PREFS_URI:-}" ]; then
-  for k in ${=PREF_KEYS:-}; do
+  for k in ${PREF_KEYS:-}; do
     printf "%s = " "$k" >> "$OUT/prefs.txt"
     "${A[@]}" shell content query --uri "$PREFS_URI/$k" >> "$OUT/prefs.txt" 2>&1
   done
