@@ -8,7 +8,7 @@
 #   setup_tools.sh --install --yes     확인 없이 설치
 #
 # 옵션
-#   --extras                   jadx 명령줄 디컴파일러도 점검/설치 (이번 분석에는 쓰지 않았음)
+#   --extras                   (예전 옵션. jadx 가 기본 목록에 들어가서 지금은 아무 영향 없음)
 #   --accept-android-licenses  Android SDK build-tools 설치에 필요한 라이선스에 동의 (직접 읽어 본 뒤에만 사용)
 #   --no-register              REA 를 Claude Code 에 등록하지 않음 (설치만 함)
 #   --only=a,b                 계획 중 지정한 항목만 설치 (항목 이름은 점검 결과 맨 아래 "빠진 항목" 참고)
@@ -16,12 +16,13 @@
 #   --force-skill              --skill 과 함께: 이미 있어도 덮어씀
 #
 # 이번 정적 분석에서 쓴 도구 전부:
-#   기본   adb, dexdump(Android build-tools), llvm-objdump, strings, unzip, python3, Chrome(도면 PNG), sips(macOS)
-#   REA    Node.js, REA(rea-agents), Ghidra 12.1.4, JADX 어댑터 jar, apktool, JDK 21  (+ REA 를 Claude Code 에 MCP 로 등록)
+#   기본   adb, dexdump(Android build-tools), llvm-objdump, strings, unzip, python3, Chrome(도면 PNG), sips(macOS), draw.io(CLI 내보내기)
+#   Java   JDK 21(javac 포함), jadx(디컴파일), apktool  (Meta AI·Google AI 안경 분석에서 사용)
+#   REA    Node.js, REA(rea-agents), Ghidra 12.1.4, JADX 어댑터 jar  (+ REA 를 Claude Code 에 MCP 로 등록)
 # 사용자 범위(관리자 권한 없음)로 $TOOLS_HOME 에 설치: Node.js, REA, Ghidra, JADX 어댑터, apktool
 #   TOOLS_HOME 기본값: ~/.local/share/app-flow-tools    이미 REA 키트(REA_KIT, 기본 ~/rea-class/kit)가 있으면 그것을 그대로 씀
 # 나머지는 macOS 는 Homebrew, Ubuntu 는 apt(sudo 필요)로 설치. 다운로드는 체크섬(SHA-256)을 확인함.
-# 직접 해야 하는 것: Ubuntu 의 Chrome 과 Android 명령줄 도구(안내만 함), Claude Code 자체 설치
+# 직접 해야 하는 것: Ubuntu 의 Chrome·draw.io 와 Android 명령줄 도구(안내만 함), Claude Code 자체 설치
 
 INSTALL=0; YES=0; EXTRAS=0; ACCEPT_LIC=0; SKILL=0; FORCE_SKILL=0; NOREG=0; ONLY=""
 for a in "$@"; do
@@ -89,7 +90,7 @@ java_major() { "$1" -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+)(\.[0-9]+)?.*
 find_jdk() {   # JDK 21 이상의 java 실행 파일 (macOS 의 /usr/bin/java 는 껍데기일 수 있어 실행해서 확인)
   local c m
   for c in "${JAVA_HOME:+$JAVA_HOME/bin/java}" "$(command -v java 2>/dev/null)" "$KIT/jdk/Contents/Home/bin/java" "$TH/jdk/bin/java"; do
-    [ -n "$c" ] && [ -x "$c" ] || continue
+    [ -n "$c" ] && [ -x "$c" ] && [ -x "$(dirname "$c")/javac" ] || continue   # javac 도 있어야 함(JadxDump.java 컴파일)
     m="$(java_major "$c" 2>/dev/null)"
     case "$m" in ''|*[!0-9]*) continue ;; esac
     [ "$m" -ge 21 ] && { echo "$c"; return; }
@@ -123,7 +124,7 @@ find_chrome() {
 }
 find_fonts() { fc-list 2>/dev/null | grep -qi -E "Noto Sans CJK|Noto Sans KR|NanumGothic|Apple SD Gothic" && echo "한글 글꼴 있음"; }
 find_imgcrop() { command -v sips || command -v magick || command -v convert; }
-find_drawio() { [ -d "/Applications/draw.io.app" ] && echo "/Applications/draw.io.app"; }
+find_drawio() { [ -d "/Applications/draw.io.app" ] && { echo "/Applications/draw.io.app"; return; }; command -v drawio || command -v draw.io; }
 
 # ---------- 점검 ----------
 TODO=(); NOTES=()
@@ -149,7 +150,7 @@ else
   check "한글 글꼴"          "없으면 도면의 한글이 네모로 나옴" "$(find_fonts)" fonts
 fi
 check "Chrome/Chromium"     "도면 PNG 내보내기" "$(find_chrome)" chrome
-[ "$OS" = Darwin ] && check "draw.io"  "도면 편집" "$(find_drawio)" drawio
+check "draw.io 데스크톱"    "도면 편집·CLI 내보내기" "$(find_drawio)" drawio
 echo "[REA 도구 묶음]"
 check "JDK 21 이상"         "Ghidra·sdkmanager 에 필요" "$(find_jdk)" jdk
 check "Node.js"             "REA 실행에 필요" "$(find_node)" node
@@ -157,17 +158,15 @@ check "REA (rea-agents)"    "리버스 엔지니어링 MCP" "$(find_rea_bin)" re
 check "Ghidra 12.1.x"       "네이티브 디컴파일(REA)" "$(find_ghidra)" ghidra
 check "JADX 어댑터 jar"     "Java 분석(REA)" "$(find_jadxjar)" jadxjar
 check "apktool"             "리소스 디코딩" "$(find_apktool)" apktool
+check "jadx"                "Java/Kotlin 디컴파일" "$(command -v jadx)" jadxcli
 if [ "$NOREG" = 0 ]; then
   check "REA → Claude Code 등록" "claude mcp 에 rea 서버" "$(find_rea_registered)" reareg
-fi
-if [ "$EXTRAS" = 1 ]; then
-  echo "[추가 (--extras)]"
-  check "jadx (명령줄)" "Java 디컴파일" "$(command -v jadx)" jadxcli
 fi
 [ "$OS" = Darwin ] && { echo "[Homebrew]"; if have brew; then row brew "있음" "$(command -v brew)"; else row brew "없음" "(설치에 필요)"; NOTES+=("Homebrew 가 없습니다. https://brew.sh 에서 설치하세요(스크립트가 대신 실행하지 않음)."); fi; }
 have claude || NOTES+=("Claude Code(claude)가 없어 REA 를 등록할 수 없습니다. 먼저 Claude Code 를 설치하세요: https://claude.ai/install.sh")
 
 # 의존 항목을 계획에 같이 넣는다
+for k in apktool jadxcli; do want $k && [ -z "$(find_jdk)" ] && add jdk; done
 want buildtools && { [ -z "$(find_sdkmanager)" ] && add cmdtools; [ -z "$(find_jdk)" ] && add jdk; }
 for k in ghidra apktool; do want $k && [ -z "$(find_jdk)" ] && add jdk; done
 want reareg && { [ -z "$(find_rea_bin)" ] && add rea; [ -z "$(find_ghidra)" ] && add ghidra; [ -z "$(find_jadxjar)" ] && add jadxjar; [ -z "$(find_jdk)" ] && add jdk; }
@@ -268,6 +267,7 @@ install_item() {
       clt) apt_install llvm ;; python) apt_install python3 ;; adb) apt_install android-tools-adb ;;
       binutils) apt_install binutils ;; unzip) apt_install unzip ;; imagemagick) apt_install imagemagick ;;
       fonts) apt_install fonts-noto-cjk ;; jdk) apt_install openjdk-21-jdk-headless ;; jadxcli) apt_install jadx ;;
+      drawio) echo "※ draw.io 데스크톱은 apt 로 깔 수 없습니다. https://github.com/jgraph/drawio-desktop/releases 에서 .deb 를 받아 'sudo apt install ./파일.deb' 로 설치하세요."; return 1 ;;
       chrome) echo "※ Chrome 은 apt 로 깔 수 없습니다. https://www.google.com/chrome/ 의 .deb 를 설치하거나 'sudo snap install chromium' 을 쓰세요."; return 1 ;;
       cmdtools) echo "※ Android 명령줄 도구는 https://developer.android.com/studio#command-line-tools-only 에서 받아 $SDK/cmdline-tools/latest/ 에 풀어 주세요(라이선스 동의 필요). 그 뒤 이 스크립트를 다시 실행하면 build-tools 를 설치합니다."; return 1 ;;
     esac
